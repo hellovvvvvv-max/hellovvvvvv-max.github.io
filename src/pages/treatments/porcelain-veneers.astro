@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ConciergeMatchForm from '../../components/ConciergeMatchForm.astro';
+import { SITE, buildWhatsAppUrl } from '../../config/site';
+
+const waVeneers = buildWhatsAppUrl(
+  `Hello ${SITE.brandName}, I would like a free remote smile assessment for 0.2mm Ultra-Thin Porcelain Veneers in Guangzhou.`
+);
+
+const smileStyles = [
+  {
+    name: 'Bunny & Natural',
+    tagline: 'Soft, youthful, effortlessly balanced proportions',
+    image: '/images/veneers/style-bunny-natural.webp',
+  },
+  {
+    name: 'Bespoke Shape Library',
+    tagline: 'Round · Square · Oval · Tailored contour geometry',
+    image: '/images/veneers/style-shape-library.webp',
+  },
+  {
+    name: 'Bunny + Character Accent',
+    tagline: 'Expressive, playful, naturally memorable smile line',
+    image: '/images/veneers/style-bunny-fang.webp',
+  },
+  {
+    name: 'Square-Round Executive',
+    tagline: 'Clean, refined, quietly polished photographic symmetry',
+    image: '/images/veneers/style-square-round.webp',
+  },
+];
+
+const veneerFaqs = [
+  {
+    q: 'Will 0.2mm porcelain veneers look unnaturally white or opaque?',
+    a: 'No. Layered artisan porcelain mimics the light translucency of natural enamel. Your dentist selects shade and contour around your facial proportions, lip line, and skin tone — avoiding flat opaque whiteness.',
+  },
+  {
+    q: 'Does the procedure require heavy tooth grinding?',
+    a: 'At 0.2mm thinness, our partner esthetic dentists follow an enamel-preserving philosophy requiring minimal to no tooth preparation depending on your individual clinical exam, bite alignment, and existing enamel condition.',
+  },
+  {
+    q: 'How many days do overseas clients need to stay in Guangzhou?',
+    a: 'You start remotely by sending smile photos for a complimentary feasibility overview. Once you fly into Guangzhou, most porcelain veneer journeys are completed within 4 to 6 days including digital scanning, trial mock-up approval, and final bonding.',
+  },
+  {
+    q: 'Can I still enjoy coffee, tea, and red wine afterward?',
+    a: 'High-grade glazed porcelain is strongly stain-resistant compared to composite resin or natural enamel. Routine brushing, flossing, and regular dental hygiene visits help maintain brightness for years.',
+  },
+  {
+    q: 'What if I want to verify the look before final bonding?',
+    a: 'Every smile journey includes a live trial-fit preview step so you can inspect contour, shade, and harmony in natural lighting and request adjustments before permanent bonding.',
+  },
+];
+
+const veneerSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalProcedure',
+    name: '0.2mm Ultra-Thin Porcelain Veneers (Esthetic Dentistry)',
+    procedureType: 'Cosmetic Dental Procedure',
+    howPerformed:
+      'Remote photo pre-assessment, 3D intraoral scanning, facial-harmony digital smile design, live trial-fit preview, and minimally invasive ceramic bonding.',
+    bodyLocation: 'Teeth / Anterior Smile Zone',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: veneerFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={`0.2mm Ultra-Thin Porcelain Veneers in Guangzhou — From ~$1,520 USD / 16 pcs | ${SITE.brandName}`}
+  description="Transparent 4-tier pricing for enamel-preserving 0.2mm porcelain veneers in Guangzhou, China. Remote smile assessment, live trial fit before bonding, and 65%–75% savings vs Singapore, Australia & the US."
+  canonicalPath="/treatments/porcelain-veneers"
+  ogImage="/images/veneers/hero-smile.webp"
+  schema={veneerSchema}
+  activeNav="veneers"
+>
+  <!-- Compliant Quiet-Luxury Dental Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><span>Dental Tours</span><span>/</span><span style="color:#f3d79b;">0.2mm Porcelain Veneers</span>
+      </nav>
+      <div class="grid-2" style="align-items:center;gap:42px;">
+        <div>
+          <span class="badge badge-dark" style="margin-bottom:16px;">✦ 0.2MM ULTRA-THIN · ENAMEL-PRESERVING · TRIAL FIT</span>
+          <h1>A naturally radiant smile, crafted around your face.</h1>
+          <p class="lead">
+            Layered 0.2mm artisan porcelain veneers in Guangzhou designed for natural translucency, minimal-prep comfort based on clinical assessment, and transparent 16-piece tier pricing — saving 65%–75% compared with Singapore, Australia &amp; the US.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;">
+            <a class="btn btn-gold btn-lg" href="#consult">Free Remote Smile Consult →</a>
+            <a class="btn btn-outline-light btn-lg" href="#tiers">See Transparent USD Pricing</a>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;font-size:13px;color:rgba(255,255,255,0.78);">
+            <span>✓ Remote photo pre-assessment</span>
+            <span>✓ Live trial fit before bonding</span>
+            <span>✓ 4–6 day Guangzhou itinerary</span>
+          </div>
+        </div>
+        <div class="card" style="border-color:rgba(198,159,89,0.5);max-width:460px;margin-left:auto;">
+          <img src="/images/veneers/hero-smile.webp" alt="Natural translucent porcelain veneer smile artistry" style="width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:center top;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Transparent Ceramic Tiers (USD + Reference CNY) -->
+  <section class="section section-ivory" id="tiers">
+    <div class="container">
+      <div class="sec-header-center reveal">
+        <span class="eyebrow">Transparent Ceramic Material Guide</span>
+        <h2>Four clearly priced porcelain tiers — zero guesswork.</h2>
+        <p class="lead">
+          All reference figures cover a 16-piece full smile arch. Estimated USD values are converted from partner clinic CNY schedules (~7.2 exchange rate) and confirmed in writing prior to travel.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        {SITE.pricing.veneersTiers.map((tier) => (
+          <article class={`card reveal veneer-tier-card ${tier.id === 'platinum' ? 'card-featured' : ''}`}>
+            <div style="flex:0 0 156px;height:96px;border-radius:12px;overflow:hidden;background:var(--mist);border:1px solid var(--border);">
+              <img src={tier.image} alt={`${tier.name} porcelain veneer material`} style="width:100%;height:100%;object-fit:cover;" loading="lazy" />
+            </div>
+            <div style="flex:1;min-width:0;">
+              <span class={`badge ${tier.id === 'platinum' ? 'badge-gold' : 'badge-teal'}`} style="font-size:11px;padding:3px 10px;">
+                {tier.badge}
+              </span>
+              <h3 style="font-size:22px;margin-top:6px;">{tier.name}</h3>
+              <p style="font-size:13.5px;color:var(--ink-soft);margin:4px 0 10px;">{tier.subtitle}</p>
+              <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;" class="tabular">
+                <strong style="font-size:24px;color:var(--teal-dark);">~${tier.usd.toLocaleString()} USD</strong>
+                <span style="font-size:13px;color:var(--ink-muted);">CNY {tier.cny.toLocaleString()} / {tier.pieces} pcs</span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div style="text-align:center;margin-top:28px;">
+        <a class="btn btn-primary" href="/tools/cost-calculator">Compare Against Your Home Country Clinic →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 0.2mm Craftsmanship & Clinical Philosophy -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;gap:42px;">
+        <div class="card reveal">
+          <img src="/images/veneers/tech-02mm-porcelain.webp" alt="0.2mm ultra-thin translucent porcelain craftsmanship" style="width:100%;display:block;" loading="lazy" />
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">0.2mm Ceramic Craftsmanship</span>
+          <h2>Thinner than a contact lens — layered to reflect light like real enamel.</h2>
+          <p class="lead">
+            Designed around facial symmetry, lip dynamics, and natural skin undertone so colleagues and friends notice a fresher, brighter confidence — never artificial bulk.
+          </p>
+          <div class="grid-2" style="gap:14px;margin-top:24px;">
+            <div style="background:var(--ivory);padding:18px;border-radius:14px;border:1px solid var(--border);">
+              <strong style="color:var(--teal-dark);font-size:15px;">01 · Enamel-Preserving</strong>
+              <p style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;">Minimal to no tooth preparation depending on individual clinical evaluation and alignment.</p>
+            </div>
+            <div style="background:var(--ivory);padding:18px;border-radius:14px;border:1px solid var(--border);">
+              <strong style="color:var(--teal-dark);font-size:15px;">02 · Natural Translucency</strong>
+              <p style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;">Multi-layer ceramic depth avoids flat opaque blocks and photographs naturally.</p>
+            </div>
+            <div style="background:var(--ivory);padding:18px;border-radius:14px;border:1px solid var(--border);">
+              <strong style="color:var(--teal-dark);font-size:15px;">03 · Stain Resistant</strong>
+              <p style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;">High-glaze porcelain resists daily coffee, tea, and red wine pigmentation.</p>
+            </div>
+            <div style="background:var(--ivory);padding:18px;border-radius:14px;border:1px solid var(--border);">
+              <strong style="color:var(--teal-dark);font-size:15px;">04 · Trial-Fit Preview</strong>
+              <p style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;">Preview contour and shade in-mouth and refine details before final bonding.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smile Design Style Menu -->
+  <section class="section section-mist" id="styles">
+    <div class="container">
+      <div class="sec-header-center reveal">
+        <span class="eyebrow">Smile Design Menu</span>
+        <h2>Tailored contour styles — never one-size-fits-all.</h2>
+        <p class="lead">Select a starting aesthetic direction below; your esthetic dentist calibrates final proportions during digital facial mapping.</p>
+      </div>
+
+      <div class="grid-4">
+        {smileStyles.map((st) => (
+          <article class="card reveal">
+            <div style="aspect-ratio:3/3.8;overflow:hidden;background:var(--white);">
+              <img src={st.image} alt={st.name} style="width:100%;height:100%;object-fit:cover;" loading="lazy" />
+            </div>
+            <div style="padding:18px;">
+              <h3 style="font-size:18px;margin-bottom:4px;">{st.name}</h3>
+              <p style="font-size:13px;color:var(--ink-soft);">{st.tagline}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Step Fly-In Patient Journey -->
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="sec-header-center reveal">
+        <span class="eyebrow">Seamless Cross-Border Process</span>
+        <h2>From remote smile photo to confident Guangzhou departure.</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card reveal" style="padding:24px;text-align:center;">
+          <div style="width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-weight:800;margin:0 auto 14px;">1</div>
+          <h3>Remote Assessment</h3>
+          <p style="font-size:13.8px;color:var(--ink-soft);margin-top:8px;">Share natural smile photos via WhatsApp or intake form for a complimentary feasibility &amp; tier estimate.</p>
+        </div>
+        <div class="card reveal" style="padding:24px;text-align:center;">
+          <div style="width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-weight:800;margin:0 auto 14px;">2</div>
+          <h3>3D Smile Mapping</h3>
+          <p style="font-size:13.8px;color:var(--ink-soft);margin-top:8px;">Arrive in Guangzhou with bilingual escort support for clinical examination and digital smile design.</p>
+        </div>
+        <div class="card reveal" style="padding:24px;text-align:center;">
+          <div style="width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-weight:800;margin:0 auto 14px;">3</div>
+          <h3>Live Trial Fit</h3>
+          <p style="font-size:13.8px;color:var(--ink-soft);margin-top:8px;">Preview your veneers in the mirror, verify shade and speech comfort, and fine-tune before bonding.</p>
+        </div>
+        <div class="card reveal" style="padding:24px;text-align:center;">
+          <div style="width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-weight:800;margin:0 auto 14px;">4</div>
+          <h3>Final Bonding &amp; Care</h3>
+          <p style="font-size:13.8px;color:var(--ink-soft);margin-top:8px;">Precision bonding, bite check, written care guide, and 90-day remote coordinator check-ins.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dental FAQ -->
+  <section class="section section-white">
+    <div class="container" style="max-width:860px;">
+      <div class="sec-header-center reveal">
+        <span class="eyebrow">Clinical Clarity</span>
+        <h2>Frequently asked questions about 0.2mm porcelain veneers.</h2>
+      </div>
+      <div class="faq-list">
+        {veneerFaqs.map((f, idx) => (
+          <details class="faq-item reveal" open={idx === 0}>
+            <summary>{f.q}</summary>
+            <div class="faq-body">{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Consultation CTA -->
+  <section class="section section-dark" id="consult">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;gap:40px;">
+        <div>
+          <span class="eyebrow">Complimentary Smile Assessment</span>
+          <h2 style="color:#fff;">Get your personalized ceramic recommendation &amp; travel timeline.</h2>
+          <p class="lead">
+            Available in English, Mandarin, Cantonese, Bahasa/Malay &amp; Thai-friendly remote coordination. All dental suitability and final plans are confirmed by a licensed dentist.
+          </p>
+          <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn btn-wa btn-lg" href={waVeneers} target="_blank" rel="noopener" data-track-wa="veneers-bottom">Send Smile Photo on WhatsApp →</a>
+            <a class="btn btn-outline-light btn-lg" href="/tools/cost-calculator">Calculate Savings</a>
+          </div>
+        </div>
+        <ConciergeMatchForm
+          formId="veneerMatch"
+          compact={true}
+          defaultTopic="Interested in 0.2mm Porcelain Veneers (Preferred tier: Platinum / Enamel Ceramic; Flying from: ...)"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

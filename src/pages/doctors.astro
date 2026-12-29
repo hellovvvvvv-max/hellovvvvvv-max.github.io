@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+import { DOCTORS } from '../data/doctors';
+
+const specialties = ['All', ...Array.from(new Set(DOCTORS.map((d) => d.specialty)))];
+---
+
+<BaseLayout
+  title={`Specialist Network — English-Supported Doctors in Guangzhou | ${SITE.brandName}`}
+  description="Browse senior preventive checkup physicians, Lingnan TCM masters, 0.2mm esthetic veneer directors, and tertiary specialists coordinated with bilingual interpretation in Guangzhou & Foshan."
+  canonicalPath="/doctors"
+  activeNav="hospitals"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span style="color:#f3d79b;">Specialist Network</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">Bilingual Appointment Coordination</span>
+      <h1>Consult Senior Specialists With Zero Language Barrier</h1>
+      <p class="lead">
+        Filter by specialty below. Our coordinators handle medical record translation, appointment booking, and live clinical interpretation.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;" id="docFilter">
+        {specialties.map((sp, i) => (
+          <button type="button" class={`chip ${i === 0 ? 'active' : ''}`} data-sp={sp}>{sp}</button>
+        ))}
+      </div>
+
+      <div class="grid-3" id="docGrid">
+        {DOCTORS.map((doc) => (
+          <article class="card" id={doc.id} data-sp={doc.specialty} style="padding:26px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+                <div style={`flex:0 0 58px;height:58px;border-radius:15px;background:${doc.accent};color:#fff;display:grid;place-items:center;font-family:var(--font-serif);font-size:21px;font-weight:600;border:1px solid rgba(198,159,89,0.5);`}>
+                  {doc.initials}
+                </div>
+                <div>
+                  <span class="badge badge-teal" style="font-size:11px;padding:3px 9px;">{doc.specialty}</span>
+                  <h2 style="font-size:20px;margin-top:5px;">{doc.name}</h2>
+                  <div style="font-size:12px;color:var(--ink-muted);">{doc.city}</div>
+                </div>
+              </div>
+              <div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:6px;">{doc.title}</div>
+              <div style="font-size:13px;color:var(--teal-dark);font-weight:600;margin-bottom:10px;">{doc.hospital}</div>
+              <p style="font-size:13.8px;color:var(--ink-soft);margin-bottom:12px;">{doc.focus}</p>
+              <div style="font-size:12.5px;color:var(--ink-muted);margin-bottom:14px;">Experience: {doc.experience}</div>
+            </div>
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
+                {doc.languages.map((l) => (
+                  <span style="font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--ivory);border:1px solid var(--border);">{l}</span>
+                ))}
+              </div>
+              <a class="btn btn-cta btn-sm" style="width:100%;" href="/#match-form">Request Specialist Match →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p style="margin-top:26px;font-size:12.5px;color:var(--ink-muted);">
+        Note: Representative specialty profiles illustrate our active clinical departments; specific attending physician credentials and appointment slots are confirmed in writing during your 48-hour care match.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const filter = document.getElementById('docFilter');
+    const cards = document.querySelectorAll<HTMLElement>('#docGrid article');
+    filter?.querySelectorAll<HTMLButtonElement>('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filter.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+        btn.classList.add('active');
+        const sp = btn.dataset.sp || 'All';
+        cards.forEach((card) => {
+          card.style.display = sp === 'All' || card.dataset.sp === sp ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

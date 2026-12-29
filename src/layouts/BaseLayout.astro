@@ -1,0 +1,446 @@
+---
+import '../styles/design-system.css';
+import { SITE, buildWhatsAppUrl } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  activeNav?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  ogImage = '/images/wellness/hero-guangzhou.webp',
+  schema,
+  activeNav = '',
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.siteUrl).toString();
+const fullOgImage = new URL(ogImage, SITE.siteUrl).toString();
+const waQuick = buildWhatsAppUrl(
+  `Hello ${SITE.brandName}, I am visiting your website and would like a free medical travel / dental veneer consultation.`
+);
+
+const baseOrgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.brandName,
+  url: SITE.siteUrl,
+  description: SITE.brandTagline,
+  email: SITE.contact.email,
+  areaServed: ['Singapore', 'Malaysia', 'Australia', 'United States', 'Russia', 'Global'],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Guangzhou',
+    addressRegion: 'Guangdong',
+    addressCountry: 'CN',
+  },
+};
+
+const schemas = Array.isArray(schema)
+  ? [baseOrgSchema, ...schema]
+  : schema
+    ? [baseOrgSchema, schema]
+    : [baseOrgSchema];
+
+const navItems = [
+  { key: 'checkup', label: 'Checkups', href: '/tours/guangzhou-wellness-6d' },
+  { key: 'veneers', label: '0.2mm Veneers', href: '/treatments/porcelain-veneers' },
+  { key: 'escort', label: 'Escort', href: '/services/medical-escort' },
+  { key: 'hospitals', label: 'Hospitals', href: '/hospitals' },
+  { key: 'tools', label: 'Visa & Cost', href: '/tools/cost-calculator' },
+  { key: 'guides', label: 'Guides', href: '/guides' },
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.brandName} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={fullOgImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={fullOgImage} />
+
+  <!-- Refined Editorial Serif + Clean Clinical Sans (non-blocking swap + crisp local fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  {schemas.map((s) => (
+    <script type="application/ld+json" set:html={JSON.stringify(s)} />
+  ))}
+
+  {SITE.analytics.cloudflareBeaconToken && (
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={JSON.stringify({ token: SITE.analytics.cloudflareBeaconToken })}
+    ></script>
+  )}
+
+  {SITE.analytics.ga4MeasurementId && (
+    <>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.analytics.ga4MeasurementId}`}></script>
+      <script
+        is:inline
+        define:vars={{ gaId: SITE.analytics.ga4MeasurementId, adsId: SITE.analytics.googleAdsId }}
+      >
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', gaId);
+        if (adsId) gtag('config', adsId);
+      </script>
+    </>
+  )}
+
+  {SITE.analytics.metaPixelId && (
+    <script is:inline define:vars={{ pixelId: SITE.analytics.metaPixelId }}>
+      !(function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', pixelId);
+      fbq('track', 'PageView');
+    </script>
+  )}
+</head>
+<body>
+  <!-- 01. Top Concierge Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <a class="utility-item" href={`mailto:${SITE.contact.email}`}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+          {SITE.contact.email}
+        </a>
+        <a class="utility-item" href={waQuick} target="_blank" rel="noopener" data-track-wa="topbar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          WhatsApp / WeChat: {SITE.contact.whatsappDisplay}
+        </a>
+        <span class="utility-pill">Class A Tertiary &amp; VIP Partner Network</span>
+      </div>
+      <div class="utility-right">
+        <a class="utility-item" href="/tools/china-visa-checker">2026 Visa-Free Checker</a>
+        <a class="utility-item" href="/faq">FAQ</a>
+        <label style="display:inline-flex;align-items:center;gap:6px;">
+          <span style="sr-only;display:none;">Region</span>
+          <select class="lang-select" aria-label="Select region guide" onchange="if(this.value) window.location.href=this.value">
+            <option value="">Region / Language</option>
+            {SITE.languages.map((l) => (
+              <option value={l.href}>{l.label}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Main Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v18M3 12h18" />
+            <circle cx="12" cy="12" r="9" stroke-opacity="0.55" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>{SITE.brandName}</strong>
+          <span>Guangzhou · Greater Bay Area</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        {navItems.map((item) => (
+          <a class={`nav-link ${activeNav === item.key ? 'active' : ''}`} href={item.href}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" data-open-modal="consult">
+          Free Consultation
+        </button>
+        <a class="btn btn-cta btn-sm" href="/#match-form">
+          Get Free Plan →
+        </a>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      {navItems.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+      <a href="/doctors">Specialist Directory</a>
+      <a href="/tools/china-visa-checker">2026 Visa-Free Checker</a>
+      <a href="/faq">FAQ &amp; Patient Guide</a>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+        <button type="button" class="btn btn-outline btn-sm" data-open-modal="consult">Contact Desk</button>
+        <a class="btn btn-cta btn-sm" href="/#match-form">Get Free Plan</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <!-- 16. Mega Footer (Full SEO Internal Link Architecture + Compliance Disclaimer) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/" style="margin-bottom:14px;">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3v18M3 12h18" />
+                <circle cx="12" cy="12" r="9" stroke-opacity="0.55" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <strong style="color:#fff;">{SITE.brandName}</strong>
+              <span style="color:rgba(255,255,255,0.6);">Cross-Border Healthcare Concierge</span>
+            </div>
+          </a>
+          <p style="font-size:13.8px;line-height:1.7;margin-bottom:16px;max-width:340px;">
+            Curated international patient coordination in Guangzhou, Foshan &amp; China’s Greater Bay Area — uniting VIP Western precision diagnostics, authentic Lingnan TCM wellness, and 0.2mm porcelain veneers.
+          </p>
+          <div style="display:grid;gap:6px;font-size:13px;margin-bottom:14px;">
+            <span><strong>Concierge Hours:</strong> {SITE.contact.serviceHours}</span>
+            <span><strong>WhatsApp:</strong> <a href={waQuick} target="_blank" rel="noopener" style="color:#f3d79b;text-decoration:underline;">{SITE.contact.whatsappDisplay}</a></span>
+            <span><strong>Email:</strong> <a href={`mailto:${SITE.contact.email}`} style="color:#f3d79b;text-decoration:underline;">{SITE.contact.email}</a></span>
+          </div>
+          <button type="button" class="btn btn-outline-light btn-sm" data-open-modal="consult">
+            Scan WhatsApp &amp; WeChat QR →
+          </button>
+        </div>
+
+        <div class="footer-col">
+          <h4>Core Programs</h4>
+          <ul>
+            <li><a href="/tours/guangzhou-wellness-6d">6-Day Guangzhou Wellness Tour</a></li>
+            <li><a href="/treatments/porcelain-veneers">0.2mm Porcelain Veneers</a></li>
+            <li><a href="/services/medical-escort">$399 Bilingual Medical Escort</a></li>
+            <li><a href="/hospitals">Partner Hospitals Directory</a></li>
+            <li><a href="/doctors">English-Speaking Specialists</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Free Planning Tools</h4>
+          <ul>
+            <li><a href="/tools/china-visa-checker">2026 China Visa-Free Checker</a></li>
+            <li><a href="/tools/cost-calculator">Medical &amp; Veneer Cost Calculator</a></li>
+            <li><a href="/guides/wechat-alipay-payment-guide-china-medical-travel">WeChat &amp; Alipay Setup Guide</a></li>
+            <li><a href="/guides/porcelain-veneers-china-cost-guide">Veneers Cost: China vs SG/AU/US</a></li>
+            <li><a href="/faq">Full Medical Travel FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>By Origin Country</h4>
+          <ul>
+            <li><a href="/from/singapore">🇸🇬 From Singapore</a></li>
+            <li><a href="/from/malaysia">🇲🇾 From Malaysia</a></li>
+            <li><a href="/from/australia">🇦🇺 From Australia</a></li>
+            <li><a href="/from/usa">🇺🇸 From United States</a></li>
+            <li><a href="/from/russia">🇷🇺 From Russia &amp; CIS</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Evidence &amp; Guides</h4>
+          <ul>
+            <li><a href="/guides">All Patient Guides</a></li>
+            <li><a href="/guides/guangzhou-executive-health-checkup-guide">Guangzhou Checkup Guide</a></li>
+            <li><a href="/guides/tcm-wellness-retreat-guangdong-guide">Lingnan TCM Wellness Guide</a></li>
+            <li><a href="/guides/china-visa-free-medical-travel-guangzhou-2026">240h &amp; 30-Day Visa-Free Guide</a></li>
+            <li><a href="/guides/how-to-choose-safe-hospital-china-jci-class-a">Class A &amp; JCI Hospital Guide</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <strong>Important Medical Coordination Notice:</strong> {SITE.disclaimerShort} Individual clinical outcomes vary; an in-person clinical evaluation by a licensed physician or dentist is required prior to any medical or esthetic procedure. All USD prices shown for reference are estimated conversions and confirmed in writing in an itemized quote before travel.
+      </div>
+
+      <div class="footer-bottom">
+        <span>© {SITE.foundedYear} {SITE.legalEntity}. All rights reserved.</span>
+        <div class="footer-legal-links">
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/medical-disclaimer">Medical Disclaimer</a>
+          <a href="/llms.txt">AI Index (llms.txt)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Desktop Collapsible Concierge Rail -->
+  <aside class="concierge-rail" aria-label="Quick concierge actions">
+    <button type="button" class="rail-btn" data-open-modal="consult" title="Direct Concierge & QR Codes">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>24/7 Desk</span>
+    </button>
+    <a class="rail-btn" href={waQuick} target="_blank" rel="noopener" data-track-wa="rail" title="WhatsApp Concierge">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a class="rail-btn" href="/tools/cost-calculator" title="Cost Savings Calculator">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8c783" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/></svg>
+      <span>Cost Calc</span>
+    </a>
+    <a class="rail-btn" href="/services/medical-escort" title="$399 Medical Escort">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>$399 Escort</span>
+    </a>
+  </aside>
+
+  <!-- Desktop Floating WhatsApp Pill -->
+  <a class="wa-float" href={waQuick} target="_blank" rel="noopener" data-track-wa="floating">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>Chat on WhatsApp</span>
+  </a>
+
+  <!-- Mobile Zero-Overlap Dual CTA Bar -->
+  <div class="mobile-sticky-bar" aria-label="Mobile quick actions">
+    <button type="button" class="btn btn-cta btn-sm" data-open-modal="consult">Free Care Plan</button>
+    <a class="btn btn-wa btn-sm" href={waQuick} target="_blank" rel="noopener" data-track-wa="mobile-bar">WhatsApp Us</a>
+  </div>
+
+  <!-- Refined Concierge Modal (Manually Triggered — Zero Intrusive Popups) -->
+  <div class="modal-backdrop" id="consultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">×</button>
+      <div class="eyebrow">Private Patient Concierge</div>
+      <h3 id="modalTitle" style="font-size:26px;margin-bottom:8px;">Start With a Free 15-Minute Consultation</h3>
+      <p style="font-size:14.5px;color:var(--ink-soft);margin-bottom:20px;">
+        Choose your fastest channel below. Our bilingual coordinators reply within 15 minutes during service hours ({SITE.contact.serviceHours}) and deliver written itemized plans within 48 hours.
+      </p>
+
+      <div class="grid-2" style="gap:14px;margin-bottom:20px;">
+        <div style="border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--ivory);text-align:center;">
+          <div style="font-size:12px;font-weight:700;color:var(--wa);text-transform:uppercase;letter-spacing:0.08em;">Fastest · WhatsApp</div>
+          <div style="font-weight:700;font-size:14.5px;margin:4px 0 10px;">{SITE.contact.whatsappDisplay}</div>
+          <div style="width:152px;height:152px;margin:0 auto 10px;border-radius:12px;overflow:hidden;border:1px solid var(--border-gold);background:#fff;padding:6px;">
+            <img src={SITE.contact.whatsappQr} alt="Scan WhatsApp QR code to chat with DAOPANDATOURING CARE" style="width:100%;height:100%;object-fit:contain;" />
+          </div>
+          <p style="font-size:12px;color:var(--ink-soft);margin-bottom:10px;">Scan or tap below to send smile photos &amp; checkup goals.</p>
+          <a class="btn btn-wa btn-sm" style="width:100%;" href={waQuick} target="_blank" rel="noopener" data-track-wa="modal">Open WhatsApp →</a>
+        </div>
+
+        <div style="border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--ivory);text-align:center;">
+          <div style="font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.08em;">WeChat &amp; Email Desk</div>
+          <div style="font-weight:700;font-size:14px;margin:4px 0 10px;word-break:break-all;">{SITE.contact.email}</div>
+          <div style="width:152px;height:152px;margin:0 auto 10px;border-radius:12px;overflow:hidden;border:1px solid var(--border-gold);background:#fff;padding:6px;">
+            <img src={SITE.contact.wechatQr} alt="Scan WeChat QR code to add DAOPANDATOURING CARE coordinator" style="width:100%;height:100%;object-fit:contain;" />
+          </div>
+          <p style="font-size:12px;color:var(--ink-soft);margin-bottom:10px;">Scan with WeChat to add our bilingual coordinator directly.</p>
+          <a class="btn btn-outline btn-sm" style="width:100%;" href={`mailto:${SITE.contact.email}?subject=Free%20Medical%20Travel%20Consultation`}>Email Concierge</a>
+        </div>
+      </div>
+
+      <div style="background:var(--mist);border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+        <div style="font-size:13px;color:var(--ink-70);">
+          <strong>Prefer a structured intake?</strong><br />
+          Fill in our 30-second smart matching form for a tailored 48h written proposal.
+        </div>
+        <a class="btn btn-cta btn-sm" href="/#match-form" id="modalGoForm">Go to Match Form →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import { captureAttribution, trackEvent } from '../scripts/tracking';
+
+    // Enable progressive reveal animations safely
+    document.documentElement.classList.add('js-enhanced');
+    const attribution = captureAttribution();
+
+    // IntersectionObserver for subtle editorial reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      );
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('in-view'));
+    }
+
+    // Mobile drawer
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const drawer = document.getElementById('mobileDrawer');
+    menuBtn?.addEventListener('click', () => {
+      const open = drawer?.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(Boolean(open)));
+    });
+
+    // Concierge modal
+    const modal = document.getElementById('consultModal');
+    const closeBtn = document.getElementById('closeModalBtn');
+    const openTriggers = document.querySelectorAll('[data-open-modal="consult"]');
+    const openModal = () => modal?.classList.add('open');
+    const closeModal = () => modal?.classList.remove('open');
+
+    openTriggers.forEach((btn) => btn.addEventListener('click', openModal));
+    closeBtn?.addEventListener('click', closeModal);
+    document.getElementById('modalGoForm')?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Track WhatsApp outbound clicks with UTM context
+    document.querySelectorAll<HTMLAnchorElement>('[data-track-wa]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const placement = el.dataset.trackWa || 'unknown';
+        trackEvent('contact_whatsapp', {
+          placement,
+          source: attribution.utm_source || 'organic',
+        });
+      });
+    });
+  </script>
+</body>
+</html>

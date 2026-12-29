@@ -1,0 +1,304 @@
+---
+import { SITE } from '../config/site';
+
+interface Props {
+  formId?: string;
+  compact?: boolean;
+  defaultTopic?: string;
+}
+
+const {
+  formId = 'heroMatch',
+  compact = false,
+  defaultTopic = '',
+} = Astro.props;
+
+const quickTopics = [
+  '0.2mm Porcelain Veneers',
+  'Guangzhou 6D Checkup & TCM',
+  'Medical Escort ($399)',
+  'Dental Implants',
+  'Sleep & Recovery',
+  'Cardiology / Longevity',
+  'Second Opinion',
+];
+---
+
+<div class="match-card" id={formId === 'heroMatch' ? 'match-form' : undefined}>
+  {!compact && (
+    <div class="match-tabs" role="tablist">
+      <button type="button" class="match-tab active" data-tab-target={`${formId}-describe`} role="tab" aria-selected="true">
+        Describe What You Need
+      </button>
+      <button type="button" class="match-tab" data-tab-target={`${formId}-browse`} role="tab" aria-selected="false">
+        Browse Program &amp; Origin
+      </button>
+    </div>
+  )}
+
+  <!-- Tab 1: Free Hospital / Clinic Match Form -->
+  <div class="match-panel active" id={`${formId}-describe`}>
+    <form
+      class="js-intake-form"
+      data-wa-digits={SITE.contact.whatsappDigits}
+      data-email={SITE.contact.email}
+      data-web3key={SITE.forms.web3FormsAccessKey}
+      data-formspree={SITE.forms.formspreeEndpoint}
+      data-brand={SITE.brandName}
+    >
+      <div class="form-field">
+        <label class="form-label" for={`${formId}-need`}>
+          Tell us your health goal, dental question, or preferred travel dates
+        </label>
+        <textarea
+          id={`${formId}-need`}
+          name="need"
+          class="textarea"
+          required
+          placeholder="Example: Visiting from Singapore next month — interested in 16-piece 0.2mm porcelain veneers (Platinum Ceramic) or the 6-day Guangzhou executive checkup & TCM trip."
+        >{defaultTopic}</textarea>
+      </div>
+
+      <div class="form-field">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+          <label class="form-label" style="margin:0;" for={`${formId}-contact`}>How should we reply?</label>
+          <div class="channel-switch" role="group" aria-label="Preferred reply channel">
+            <button type="button" class="channel-btn active" data-channel="WhatsApp">WhatsApp</button>
+            <button type="button" class="channel-btn" data-channel="Email">Email</button>
+            <button type="button" class="channel-btn" data-channel="WeChat">WeChat</button>
+          </div>
+        </div>
+        <input type="hidden" name="channel" value="WhatsApp" />
+        <input
+          id={`${formId}-contact`}
+          name="contact"
+          type="text"
+          class="input"
+          required
+          placeholder="Your WhatsApp number with country code (e.g. +65 9123 4567)"
+        />
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;">
+        <button type="submit" class="btn btn-cta" style="width:100%;">
+          Get My Free Match →
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" data-open-modal="consult">
+          Direct Chat
+        </button>
+      </div>
+
+      <div class="js-form-status" style="display:none;margin-top:12px;padding:12px 14px;border-radius:10px;font-size:13.5px;"></div>
+
+      <div class="chip-row" aria-label="Quick topic selectors">
+        {quickTopics.map((topic) => (
+          <button type="button" class="chip js-topic-chip" data-topic={topic}>{topic}</button>
+        ))}
+      </div>
+
+      <div class="trust-micro">
+        <span>✓ Free 30-min initial review</span>
+        <span>✓ Confidential · Privacy-first</span>
+        <span>✓ Written plan in 48h · Zero obligation</span>
+      </div>
+    </form>
+  </div>
+
+  <!-- Tab 2: Browse by Program & Country -->
+  {!compact && (
+    <div class="match-panel" id={`${formId}-browse`}>
+      <div class="form-field">
+        <label class="form-label" for={`${formId}-prog`}>Select Program / Specialty</label>
+        <select id={`${formId}-prog`} class="select">
+          <option value="/tours/guangzhou-wellness-6d">6-Day Guangzhou Executive Checkup + TCM Wellness</option>
+          <option value="/treatments/porcelain-veneers">0.2mm Ultra-Thin Porcelain Veneers (16 pcs)</option>
+          <option value="/services/medical-escort">$399 Bilingual Medical Escort (Guangzhou / Foshan)</option>
+          <option value="/tools/cost-calculator">Compare Treatment Costs (SG / MY / AU / US / RU)</option>
+          <option value="/tools/china-visa-checker">Check 2026 China Visa-Free Eligibility</option>
+          <option value="/hospitals">Browse Partner Hospitals</option>
+          <option value="/doctors">Browse Specialist Network</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for={`${formId}-origin`}>Where are you traveling from? (Optional)</label>
+        <select id={`${formId}-origin`} class="select">
+          <option value="">Go straight to selected program</option>
+          <option value="/from/singapore">🇸🇬 Singapore (30-Day Visa-Free · 4h direct)</option>
+          <option value="/from/malaysia">🇲🇾 Malaysia (Visa-Free · 4h direct)</option>
+          <option value="/from/australia">🇦🇺 Australia (30-Day Visa-Free · Direct overnight)</option>
+          <option value="/from/usa">🇺🇸 United States (240h Visa-Free Transit)</option>
+          <option value="/from/russia">🇷🇺 Russia &amp; CIS (Russian-English Bilingual Escort)</option>
+        </select>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        style="width:100%;"
+        data-browse-go={formId}
+      >
+        Explore Curated Pathway →
+      </button>
+
+      <div class="trust-micro">
+        <span>✓ Direct airport pickup at Guangzhou CAN</span>
+        <span>✓ Transparent USD &amp; CNY quotes</span>
+      </div>
+    </div>
+  )}
+</div>
+
+<script>
+  import { captureAttribution, trackEvent } from '../scripts/tracking';
+
+  // Tab switching
+  document.querySelectorAll<HTMLButtonElement>('.match-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const card = tab.closest('.match-card');
+      if (!card) return;
+      const targetId = tab.dataset.tabTarget;
+      card.querySelectorAll('.match-tab').forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      card.querySelectorAll('.match-panel').forEach((p) => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      if (targetId) card.querySelector(`#${targetId}`)?.classList.add('active');
+    });
+  });
+
+  // Channel switcher
+  document.querySelectorAll<HTMLButtonElement>('.channel-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const form = btn.closest('form');
+      if (!form) return;
+      const channel = btn.dataset.channel || 'WhatsApp';
+      form.querySelectorAll('.channel-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const hidden = form.querySelector<HTMLInputElement>('input[name="channel"]');
+      const contactInput = form.querySelector<HTMLInputElement>('input[name="contact"]');
+      if (hidden) hidden.value = channel;
+      if (contactInput) {
+        if (channel === 'Email') {
+          contactInput.type = 'email';
+          contactInput.placeholder = 'you@example.com';
+        } else if (channel === 'WeChat') {
+          contactInput.type = 'text';
+          contactInput.placeholder = 'Your WeChat ID or phone linked to WeChat';
+        } else {
+          contactInput.type = 'text';
+          contactInput.placeholder = 'Your WhatsApp number with country code (e.g. +65 9123 4567)';
+        }
+      }
+    });
+  });
+
+  // Quick topic chips
+  document.querySelectorAll<HTMLButtonElement>('.js-topic-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const form = chip.closest('form');
+      const ta = form?.querySelector<HTMLTextAreaElement>('textarea[name="need"]');
+      const topic = chip.dataset.topic || '';
+      if (!ta) return;
+      chip.classList.toggle('active');
+      if (!ta.value.includes(topic)) {
+        ta.value = ta.value.trim()
+          ? `${ta.value.trim()} | Interested in: ${topic}`
+          : `Interested in: ${topic}. Please share a transparent itinerary and itemized USD estimate.`;
+      }
+      ta.focus();
+    });
+  });
+
+  // Browse tab navigation
+  document.querySelectorAll<HTMLButtonElement>('[data-browse-go]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.browseGo;
+      const prog = document.querySelector<HTMLSelectElement>(`#${id}-prog`)?.value;
+      const origin = document.querySelector<HTMLSelectElement>(`#${id}-origin`)?.value;
+      window.location.href = origin || prog || '/tours/guangzhou-wellness-6d';
+    });
+  });
+
+  // Serverless intake submission (Web3Forms / Formspree / instant WhatsApp+Email fallback)
+  document.querySelectorAll<HTMLFormElement>('.js-intake-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = form.querySelector<HTMLDivElement>('.js-form-status');
+      const need = (form.querySelector<HTMLTextAreaElement>('textarea[name="need"]')?.value || '').trim();
+      const channel = (form.querySelector<HTMLInputElement>('input[name="channel"]')?.value || 'WhatsApp').trim();
+      const contact = (form.querySelector<HTMLInputElement>('input[name="contact"]')?.value || '').trim();
+      if (!need || !contact) return;
+
+      const attr = captureAttribution();
+      const waDigits = form.dataset.waDigits || '';
+      const emailTo = form.dataset.email || '';
+      const web3Key = form.dataset.web3key || '';
+      const formspree = form.dataset.formspree || '';
+      const brand = form.dataset.brand || 'DAOPANDATOURING CARE';
+
+      const summaryText = [
+        `Hello ${brand} Concierge,`,
+        `Preferred Channel: ${channel}`,
+        `My Contact: ${contact}`,
+        `Request: ${need}`,
+        `Page: ${window.location.pathname}`,
+        attr.utm_source ? `Source: ${attr.utm_source}/${attr.utm_campaign || '-'}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(summaryText)}`;
+      const mailUrl = `mailto:${emailTo}?subject=${encodeURIComponent(`${brand} Free Care Match Request`)}&body=${encodeURIComponent(summaryText)}`;
+
+      trackEvent('generate_lead', {
+        channel,
+        source: attr.utm_source || 'organic',
+        page: window.location.pathname,
+      });
+
+      let remoteSent = false;
+      if (web3Key) {
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              access_key: web3Key,
+              subject: `${brand} New Inquiry (${channel})`,
+              channel,
+              contact,
+              message: summaryText,
+            }),
+          });
+          remoteSent = res.ok;
+        } catch {
+          remoteSent = false;
+        }
+      } else if (formspree) {
+        try {
+          const res = await fetch(formspree, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ channel, contact, need, page: window.location.pathname, ...attr }),
+          });
+          remoteSent = res.ok;
+        } catch {
+          remoteSent = false;
+        }
+      }
+
+      if (statusEl) {
+        statusEl.style.display = 'block';
+        statusEl.style.background = '#e6f4f1';
+        statusEl.style.border = '1px solid #0f766e';
+        statusEl.style.color = '#072734';
+        statusEl.innerHTML = remoteSent
+          ? `<strong>Request received.</strong> Our coordinator will respond via <b>${channel}</b> within 15 minutes during GMT+8 service hours. Want an immediate chat? <a href="${waUrl}" target="_blank" rel="noopener" style="color:#0f766e;text-decoration:underline;font-weight:700;">Continue on WhatsApp →</a>`
+          : `<strong>Your tailored summary is ready!</strong> Tap below to send directly to our coordinator for a 15-minute response:<br/><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-wa btn-sm">Send via WhatsApp →</a><a href="${mailUrl}" class="btn btn-outline btn-sm">Send via Email</a></div>`;
+      }
+    });
+  });
+</script>

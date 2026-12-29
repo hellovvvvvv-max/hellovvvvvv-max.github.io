@@ -1,0 +1,634 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConciergeMatchForm from '../components/ConciergeMatchForm.astro';
+import { SITE, buildWhatsAppUrl } from '../config/site';
+import { DOCTORS } from '../data/doctors';
+import { HOSPITALS } from '../data/hospitals';
+import { TOURS, TREATMENT_TRAVEL_CATEGORIES } from '../data/tours';
+import { TESTIMONIALS, PATIENT_CASES } from '../data/testimonials';
+
+const checkupTours = TOURS.filter((t) => t.category === 'checkup');
+const dentalTours = TOURS.filter((t) => t.category === 'dental');
+const tcmSleepTours = TOURS.filter((t) => t.category === 'tcm-sleep');
+
+const waEscort = buildWhatsAppUrl(
+  `Hello ${SITE.brandName}, I would like to book the $${SITE.pricing.medicalEscortUsd} USD Bilingual Medical Escort in Guangzhou/Foshan.`
+);
+const waVideo = buildWhatsAppUrl(
+  `Hello ${SITE.brandName}, I would like to schedule a free 30-minute initial medical travel / dental veneer consultation.`
+);
+
+const homeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.brandName,
+  url: SITE.siteUrl,
+  description: SITE.brandTagline,
+};
+---
+
+<BaseLayout
+  title={`${SITE.brandName} — Medical Wellness, Executive Checkups & 0.2mm Veneers in Guangzhou, China`}
+  description="International medical travel concierge in Guangzhou & China's Greater Bay Area. VIP Western precision health checkups, Lingnan TCM wellness tours, 0.2mm ultra-thin porcelain veneers from ~$1,520 USD, and $399 bilingual medical escorts."
+  canonicalPath="/"
+  schema={homeSchema}
+>
+  <!-- 02. Immersive Quiet-Luxury Hero + Dual-Tab Smart Match Card -->
+  <section class="hero-shell">
+    <div class="hero-bg">
+      <img src="/images/wellness/hero-guangzhou.webp" alt="Guangzhou Pearl River twilight skyline" width="1440" height="863" />
+    </div>
+    <div class="container hero-grid">
+      <div>
+        <span class="badge badge-dark" style="margin-bottom:18px;">
+          ✦ Greater Bay Area · Guangzhou · Foshan · Shunde
+        </span>
+        <h1 class="hero-title">
+          Medical Wellness in China — <em>Elevated &amp; Effortless.</em>
+        </h1>
+        <p class="hero-sub">
+          VIP Western precision health checkups, master-led Traditional Chinese Medicine, and bespoke 0.2mm porcelain veneers — coordinated door-to-door in English, Mandarin, Cantonese &amp; Russian with transparent itemized pricing.
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;">
+          <a class="btn btn-gold btn-lg" href="/tours/guangzhou-wellness-6d">6-Day Guangzhou Wellness →</a>
+          <a class="btn btn-outline-light btn-lg" href="/treatments/porcelain-veneers">0.2mm Veneers Pricing</a>
+        </div>
+
+        <div class="hero-metrics tabular">
+          <div class="hero-metric">
+            <strong>65%–75%</strong>
+            <span>Typical savings vs SG / AU / US</span>
+          </div>
+          <div class="hero-metric">
+            <strong>48 Hours</strong>
+            <span>Written itemized plan before travel</span>
+          </div>
+          <div class="hero-metric">
+            <strong>30d / 240h</strong>
+            <span>Visa-free routes via Guangzhou CAN</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <ConciergeMatchForm formId="heroMatch" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Five Service Commitments Strip (Floating Architectural Bar) -->
+  <section class="promise-strip-wrap" aria-label="Service guarantees">
+    <div class="container">
+      <div class="promise-strip">
+        {SITE.trustPromises.map((p, i) => (
+          <div class="promise-item">
+            <div class="promise-num">0{i + 1}</div>
+            <strong>{p.title}</strong>
+            <span>{p.detail}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Medical Escort Service ($399) + 3-Step Workflow -->
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;gap:38px;">
+        <div class="reveal">
+          <span class="eyebrow">Medical Escort Service · Flexible Entry</span>
+          <h2>Never navigate a Chinese hospital on your own.</h2>
+          <p class="lead">
+            Whether you are flying in for a specialist second opinion, imaging scan, or full executive screening, your dedicated bilingual medical coordinator stays beside you from registration to translated follow-up.
+          </p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px;">
+            <span class="badge badge-teal">English</span>
+            <span class="badge badge-teal">Русский (Russian)</span>
+            <span class="badge badge-teal">Mandarin / Cantonese</span>
+            <span class="badge badge-gold">Bahasa / Thai (Pre-booked)</span>
+          </div>
+
+          <ul class="check-list" style="margin-bottom:26px;">
+            <li>Pre-visit specialist matching, VIP appointment booking &amp; hospital registration</li>
+            <li>Accurate clinical interpretation inside physician consultations &amp; diagnostic suites</li>
+            <li>Pharmacy, lab billing &amp; medical imaging coordination without queue confusion</li>
+            <li>Bilingual post-visit summary &amp; 90-day remote follow-up check-ins</li>
+          </ul>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a class="btn btn-cta" href="/services/medical-escort">Book Medical Escort →</a>
+            <a class="btn btn-wa" href={waEscort} target="_blank" rel="noopener" data-track-wa="home-escort">WhatsApp Coordinator</a>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="card card-featured" style="padding:30px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+              <div>
+                <span class="badge badge-gold">All-Inclusive Companion</span>
+                <h3 style="margin-top:10px;font-size:24px;">Guangzhou &amp; Foshan Medical Escort</h3>
+                <p style="font-size:13.5px;color:var(--ink-soft);margin-top:4px;">Flat transparent fee · No hospital markup</p>
+              </div>
+              <div style="text-align:right;" class="tabular">
+                <div style="font-family:var(--font-serif);font-size:38px;font-weight:600;color:var(--ink);line-height:1;">
+                  ${SITE.pricing.medicalEscortUsd}
+                </div>
+                <span style="font-size:12.5px;color:var(--ink-muted);">USD / session (up to {SITE.pricing.medicalEscortHours}h)</span>
+              </div>
+            </div>
+
+            <div style="display:grid;gap:14px;margin-top:22px;">
+              <div style="display:flex;gap:14px;align-items:flex-start;">
+                <div style="flex:0 0 34px;height:34px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:13px;">1</div>
+                <div>
+                  <strong style="font-size:15px;">Share your goal online</strong>
+                  <p style="font-size:13.5px;color:var(--ink-soft);">Send symptoms, past reports, or checkup priorities for a written 48h schedule.</p>
+                </div>
+              </div>
+              <div style="display:flex;gap:14px;align-items:flex-start;">
+                <div style="flex:0 0 34px;height:34px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:13px;">2</div>
+                <div>
+                  <strong style="font-size:15px;">Meet your dedicated escort</strong>
+                  <p style="font-size:13.5px;color:var(--ink-soft);">Your bilingual coordinator greets you at your hotel or hospital VIP entrance.</p>
+                </div>
+              </div>
+              <div style="display:flex;gap:14px;align-items:flex-start;">
+                <div style="flex:0 0 34px;height:34px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:13px;">3</div>
+                <div>
+                  <strong style="font-size:15px;">Go home with clear answers</strong>
+                  <p style="font-size:13.5px;color:var(--ink-soft);">Receive organized bilingual summaries ready to share with your family doctor.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Real Patient Scenarios & Cross-Border Clinical Highlights -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div>
+          <span class="eyebrow">Why International Patients Choose Guangzhou</span>
+          <h2>Faster access, deeper diagnostics, unmistakable value.</h2>
+        </div>
+        <a class="btn btn-outline" href="/guides">Read All Patient Guides →</a>
+      </div>
+
+      <div class="grid-3">
+        {PATIENT_CASES.map((item) => (
+          <article class="card reveal" style="padding:26px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <span class="badge badge-teal" style="margin-bottom:14px;">{item.badge}</span>
+              <h3 class="card-title">{item.title}</h3>
+              <p class="card-desc">{item.summary}</p>
+            </div>
+            <div style="padding-top:16px;border-top:1px solid var(--border);">
+              <div style="font-weight:700;font-size:13.5px;color:var(--ink);">{item.metric}</div>
+              <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">{item.sourceNote}</div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. Specialist Network Directory Preview -->
+  <section class="section section-mist">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div>
+          <span class="eyebrow">Our Specialist Network</span>
+          <h2>Consult senior specialists with full English support.</h2>
+          <p class="lead">Coordinated appointments across executive screening, Lingnan TCM, minimally invasive veneers, sleep medicine, cardiology, and orthopedics.</p>
+        </div>
+        <a class="btn btn-primary" href="/doctors">Browse Specialist Directory →</a>
+      </div>
+
+      <div class="grid-3">
+        {DOCTORS.map((doc) => (
+          <article class="card reveal" style="padding:24px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+                <div
+                  style={`flex:0 0 54px;height:54px;border-radius:14px;background:${doc.accent};color:#fff;display:grid;place-items:center;font-family:var(--font-serif);font-size:20px;font-weight:600;border:1px solid rgba(198,159,89,0.5);`}
+                >
+                  {doc.initials}
+                </div>
+                <div>
+                  <div style="font-size:12px;font-weight:700;color:var(--teal);">{doc.specialty}</div>
+                  <h3 style="font-size:19px;margin-top:2px;">{doc.name}</h3>
+                  <div style="font-size:12px;color:var(--ink-muted);">{doc.city}</div>
+                </div>
+              </div>
+              <p style="font-size:13px;font-weight:600;color:var(--ink-70);margin-bottom:8px;">{doc.hospital}</p>
+              <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:14px;">{doc.focus}</p>
+            </div>
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
+                {doc.languages.map((lang) => (
+                  <span style="font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--ivory);border:1px solid var(--border);color:var(--ink-70);">{lang}</span>
+                ))}
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <a class="btn btn-outline btn-sm" href={`/doctors#${doc.id}`}>Profile</a>
+                <a class="btn btn-primary btn-sm" href="/#match-form">Request Slot</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. Flagship #1: Health Checkup & Lingnan Wellness Tours -->
+  <section class="section section-ivory" id="checkup-tours">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div>
+          <span class="eyebrow">Signature Checkup Tours · Featured Program #1</span>
+          <h2>A precision full-body checkup, then experience Lingnan China.</h2>
+          <p class="lead">
+            Anchored by our flagship 6-Day Guangzhou, Foshan &amp; Shunde Wellness Journey at Foshan Fosun Chancheng Hospital and Four Points by Sheraton Bai’E Tan.
+          </p>
+        </div>
+        <a class="btn btn-cta" href="/tours/guangzhou-wellness-6d">View Full 6-Day Itinerary →</a>
+      </div>
+
+      <div class="grid-3">
+        {checkupTours.map((tour) => (
+          <article class={`card reveal ${tour.featured ? 'card-featured' : ''}`} style="display:flex;flex-direction:column;">
+            <div class="card-media">
+              <img src={tour.image} alt={tour.title} loading="lazy" />
+              {tour.featured && <span class="card-media-badge">★ FLAGSHIP SIGNATURE</span>}
+            </div>
+            <div class="card-body" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="card-meta">
+                  <span>{tour.city}</span>
+                  <span>{tour.duration}</span>
+                </div>
+                <h3 class="card-title">{tour.title}</h3>
+                <p class="card-desc">{tour.subtitle}</p>
+                <ul class="check-list" style="margin-bottom:18px;">
+                  {tour.highlights.map((h) => <li>{h}</li>)}
+                </ul>
+              </div>
+              <div style="padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span style="font-size:12.5px;font-weight:700;color:var(--gold-deep);">{tour.priceLabel}</span>
+                <a class="btn btn-primary btn-sm" href={tour.href}>Explore →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 08. Flagship #2: Dental & 0.2mm Ultra-Thin Porcelain Veneers -->
+  <section class="section section-white" id="dental-tours">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div>
+          <span class="eyebrow">Esthetic Dental Tours · Featured Program #2</span>
+          <h2>Refine your smile in 4–6 days — at transparent Guangzhou pricing.</h2>
+          <p class="lead">
+            Enamel-preserving 0.2mm ultra-thin porcelain veneers custom-designed around your face with a live trial fit before bonding, starting from ~$1,520 USD for 16 teeth.
+          </p>
+        </div>
+        <a class="btn btn-cta" href="/treatments/porcelain-veneers">See All 4 Ceramic Tiers →</a>
+      </div>
+
+      <div class="grid-3">
+        {dentalTours.map((tour) => (
+          <article class={`card reveal ${tour.featured ? 'card-featured' : ''}`} style="display:flex;flex-direction:column;">
+            <div class="card-media">
+              <img src={tour.image} alt={tour.title} loading="lazy" />
+              {tour.featured && <span class="card-media-badge">★ 0.2MM ULTRA-THIN</span>}
+            </div>
+            <div class="card-body" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="card-meta">
+                  <span>{tour.city}</span>
+                  <span>{tour.duration}</span>
+                </div>
+                <h3 class="card-title">{tour.title}</h3>
+                <p class="card-desc">{tour.subtitle}</p>
+                <ul class="check-list" style="margin-bottom:18px;">
+                  {tour.highlights.map((h) => <li>{h}</li>)}
+                </ul>
+              </div>
+              <div style="padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span style="font-size:13px;font-weight:800;color:var(--teal-dark);" class="tabular">{tour.priceLabel}</span>
+                <a class="btn btn-primary btn-sm" href={tour.href}>Details →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 09. TCM & Sleep Wellness Retreats -->
+  <section class="section section-mist">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div>
+          <span class="eyebrow">Integrative TCM &amp; Sleep Restoration</span>
+          <h2>Slow down, restore vitality, and rebalance with authentic Lingnan TCM.</h2>
+        </div>
+        <a class="btn btn-outline" href="/guides/tcm-wellness-retreat-guangdong-guide">Read TCM Wellness Guide →</a>
+      </div>
+
+      <div class="grid-2">
+        {tcmSleepTours.map((tour) => (
+          <article class="card reveal split-card">
+            <div style="min-height:260px;overflow:hidden;">
+              <img src={tour.image} alt={tour.title} style="width:100%;height:100%;object-fit:cover;" loading="lazy" />
+            </div>
+            <div class="card-body" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="card-meta">
+                  <span>{tour.city}</span>
+                  <span>{tour.duration}</span>
+                </div>
+                <h3 class="card-title">{tour.title}</h3>
+                <p class="card-desc">{tour.subtitle}</p>
+                <ul class="check-list" style="margin-bottom:16px;">
+                  {tour.highlights.map((h) => <li>{h}</li>)}
+                </ul>
+              </div>
+              <a class="btn btn-outline btn-sm" href={tour.href}>View Itinerary →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Treatment + Travel Curated Pathways -->
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="sec-header-center reveal">
+        <span class="eyebrow">Treatment + Travel Architecture</span>
+        <h2>Four clear pathways — tailored around your health priority.</h2>
+        <p class="lead">Every pathway includes pre-travel review, written USD/CNY estimates, bilingual care navigation, and private ground logistics.</p>
+      </div>
+
+      <div class="grid-4">
+        {TREATMENT_TRAVEL_CATEGORIES.map((cat) => (
+          <a class="card reveal" href={cat.href} style="padding:24px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <span class="badge badge-gold" style="margin-bottom:12px;">{cat.tag}</span>
+              <h3 style="font-size:20px;margin-bottom:6px;">{cat.title}</h3>
+              <div style="font-size:12.5px;font-weight:700;color:var(--teal);margin-bottom:10px;">{cat.count}</div>
+              <p style="font-size:14px;color:var(--ink-soft);">{cat.desc}</p>
+            </div>
+            <div style="margin-top:18px;font-size:13.5px;font-weight:700;color:var(--ink);">Explore pathway →</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Transparent Tiered Pricing & Cross-Border Comparison -->
+  <section class="section section-white" id="pricing">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div>
+          <span class="eyebrow">Transparent Pricing &amp; Savings Benchmark</span>
+          <h2>See exact tiers upfront — compare before you fly.</h2>
+          <p class="lead">Reference USD prices are converted from transparent CNY partner clinic schedules (~7.2 rate). Final clinical plans are confirmed in writing after assessment.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-cta" href="/tools/cost-calculator">Open Cost Calculator →</a>
+          <a class="btn btn-outline" href="/tools/china-visa-checker">Check 2026 Visa-Free</a>
+        </div>
+      </div>
+
+      <div class="table-scroll-hint">← Swipe horizontally to compare all columns →</div>
+      <div class="data-table-wrap reveal tabular">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Program / Material Tier</th>
+              <th>Guangzhou Reference</th>
+              <th>Singapore / Australia Typical</th>
+              <th>United States Typical</th>
+              <th>Estimated Savings</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SITE.pricing.veneersTiers.map((tier) => (
+              <tr>
+                <td>
+                  <strong>0.2mm Veneers · {tier.name}</strong>
+                  <div style="font-size:12.5px;color:var(--ink-muted);">{tier.pieces} pieces · {tier.subtitle}</div>
+                </td>
+                <td>
+                  <span class="price-highlight">~${tier.usd.toLocaleString()} USD</span>
+                  <div style="font-size:12px;color:var(--ink-muted);">CNY {tier.cny.toLocaleString()} / {tier.pieces} pcs</div>
+                </td>
+                <td>$14,000 – $26,000 USD</td>
+                <td>$22,000 – $38,000 USD</td>
+                <td><span class="savings-pill">Save 65% – 85%</span></td>
+              </tr>
+            ))}
+            <tr>
+              <td>
+                <strong>6-Day Guangzhou Checkup + TCM Wellness</strong>
+                <div style="font-size:12.5px;color:var(--ink-muted);">VIP Foshan Fosun Screening + TCM + 5N Sheraton Bai’E Tan</div>
+              </td>
+              <td>
+                <span class="price-highlight">Custom Quote (48h)</span>
+                <div style="font-size:12px;color:var(--ink-muted);">Optional screening tiers itemized</div>
+              </td>
+              <td>$4,500 – $8,500 (Checkup only)</td>
+              <td>$7,500 – $14,000 (Checkup only)</td>
+              <td><span class="savings-pill">All-in Luxury Value</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Bilingual Medical Escort (Guangzhou / Foshan)</strong>
+                <div style="font-size:12.5px;color:var(--ink-muted);">Up to 8 hours · Interpretation, registration &amp; summary</div>
+              </td>
+              <td>
+                <span class="price-highlight">${SITE.pricing.medicalEscortUsd} USD</span>
+                <div style="font-size:12px;color:var(--ink-muted);">Flat transparent session fee</div>
+              </td>
+              <td>N/A (Domestic)</td>
+              <td>N/A (Domestic)</td>
+              <td><span class="savings-pill">Zero Markup</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. China & Greater Bay Area Medical Excellence Briefing (Dark Editorial Band) -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div>
+          <span class="eyebrow">Greater Bay Area Clinical Capability, Documented</span>
+          <h2 style="color:#fff;">Why international patients fly straight into Guangzhou.</h2>
+          <p class="lead">Direct flights from Singapore, Kuala Lumpur, Sydney, Melbourne, Moscow &amp; major hubs meet world-class Class A tertiary diagnostic volume and Lingnan integrative medicine.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-gold" href="/guides/how-to-choose-safe-hospital-china-jci-class-a">Hospital Accreditation Guide</a>
+          <a class="btn btn-outline-light" href="/tools/china-visa-checker">2026 Visa-Free Tool</a>
+        </div>
+      </div>
+
+      <div class="grid-4 tabular">
+        <div class="hero-metric reveal" style="padding:24px;">
+          <strong style="font-size:36px;">240 Hours</strong>
+          <span style="font-size:14px;color:rgba(255,255,255,0.88);font-weight:600;margin-top:8px;">Visa-Free Transit at CAN</span>
+          <span style="margin-top:6px;">Plus 30-day visa-free entry for Singapore, Malaysia, Australia &amp; major European passports.</span>
+        </div>
+        <div class="hero-metric reveal" style="padding:24px;">
+          <strong style="font-size:36px;">0.2 mm</strong>
+          <span style="font-size:14px;color:rgba(255,255,255,0.88);font-weight:600;margin-top:8px;">Ultra-Thin Porcelain</span>
+          <span style="margin-top:6px;">Layered ceramic translucency crafted around your facial structure with trial-fit review.</span>
+        </div>
+        <div class="hero-metric reveal" style="padding:24px;">
+          <strong style="font-size:36px;">1 Morning</strong>
+          <span style="font-size:14px;color:rgba(255,255,255,0.88);font-weight:600;margin-top:8px;">VIP Precision Screening</span>
+          <span style="margin-top:6px;">Bypass public waiting rooms via green-channel diagnostics &amp; same-week physician debrief.</span>
+        </div>
+        <div class="hero-metric reveal" style="padding:24px;">
+          <strong style="font-size:36px;">90 Days</strong>
+          <span style="font-size:14px;color:rgba(255,255,255,0.88);font-weight:600;margin-top:8px;">Structured Aftercare</span>
+          <span style="margin-top:6px;">Scheduled follow-up milestones after you fly home plus translated clinical documentation.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Partner Hospitals Across Guangzhou & China (Zero Broken Images) -->
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div>
+          <span class="eyebrow">Accredited Clinical Partners</span>
+          <h2>Partner hospitals &amp; specialty centers you can verify.</h2>
+          <p class="lead">We coordinate strictly with licensed Class A tertiary hospitals, international VIP wings, and vetted esthetic dental studios.</p>
+        </div>
+        <a class="btn btn-outline" href="/hospitals">Browse All Hospitals →</a>
+      </div>
+
+      <div class="grid-2">
+        {HOSPITALS.map((h) => (
+          <article class={`card reveal split-card ${h.featured ? 'card-featured' : ''}`}>
+            <div style="min-height:240px;overflow:hidden;position:relative;">
+              <img src={h.image} alt={h.name} style="width:100%;height:100%;object-fit:cover;" loading="lazy" />
+              {h.featured && <span class="card-media-badge">FLAGSHIP PARTNER</span>}
+            </div>
+            <div class="card-body">
+              <div style="font-size:12px;font-weight:700;color:var(--teal);">{h.city} · {h.tier}</div>
+              <h3 class="card-title" style="margin-top:4px;">{h.name}</h3>
+              <p class="card-desc" style="font-size:13.8px;">{h.summary}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+                {h.accreditation.map((acc) => (
+                  <span class="badge badge-teal" style="font-size:11px;padding:3px 9px;">{acc}</span>
+                ))}
+              </div>
+              <div style="font-size:12.5px;color:var(--ink-muted);" class="tabular">
+                <strong>{h.beds}</strong> · {h.departments}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Patient Voices & Cost-Comparison Feedback -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="sec-header-center reveal">
+        <span class="eyebrow">Patient Perspectives</span>
+        <h2>What international travelers value most.</h2>
+        <p class="lead">Representative cross-border care journeys across Singapore, Malaysia, Australia, and Russia. Individual results vary by clinical assessment.</p>
+      </div>
+
+      <div class="grid-2">
+        {TESTIMONIALS.map((t) => (
+          <article class="card reveal" style="padding:28px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="color:var(--gold);font-size:17px;letter-spacing:0.12em;margin-bottom:12px;">★★★★★</div>
+              <blockquote style="font-family:var(--font-serif);font-size:18.5px;line-height:1.55;color:var(--ink);margin-bottom:18px;">
+                “{t.quote}”
+              </blockquote>
+            </div>
+            <div style="padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:700;font-size:14.5px;">{t.patientLabel} · {t.origin}</div>
+                <div style="font-size:12.5px;color:var(--teal);font-weight:600;">{t.program}</div>
+              </div>
+              <span class="badge badge-gold" style="font-size:11.5px;">{t.comparisonNote}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Interactive Tools Banner (AEO & Natural SEO Bridge) -->
+  <section class="section-sm section-mist">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card reveal" style="padding:28px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="badge badge-teal" style="margin-bottom:10px;">Free Interactive Tool</span>
+            <h3 style="font-size:24px;margin-bottom:8px;">2026 China Visa-Free &amp; 240h Transit Checker</h3>
+            <p class="card-desc">Check in 5 seconds whether your passport qualifies for 30-day visa-free entry or 240-hour visa-free transit through Guangzhou Baiyun Airport (CAN).</p>
+          </div>
+          <div><a class="btn btn-primary" href="/tools/china-visa-checker">Check My Passport →</a></div>
+        </div>
+
+        <div class="card reveal" style="padding:28px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="badge badge-gold" style="margin-bottom:10px;">Free Interactive Tool</span>
+            <h3 style="font-size:24px;margin-bottom:8px;">Medical &amp; Porcelain Veneers Cost Calculator</h3>
+            <p class="card-desc">Compare your local clinic pricing in Singapore, Malaysia, Australia, US, UK, or Russia against Guangzhou — factoring in flights and 5-star hotel stays.</p>
+          </div>
+          <div><a class="btn btn-cta" href="/tools/cost-calculator">Calculate My Savings →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Free 30-Minute Initial Consultation CTA + Bottom Intake Form -->
+  <section class="section section-dark" style="position:relative;overflow:hidden;">
+    <div class="hero-bg">
+      <img src="/images/wellness/cta-panorama.webp" alt="Guangzhou wellness panoramic view" loading="lazy" />
+    </div>
+    <div class="container" style="position:relative;z-index:2;">
+      <div class="grid-2" style="align-items:center;gap:42px;">
+        <div class="reveal">
+          <span class="eyebrow">Start With a Conversation · Not a Commitment</span>
+          <h2 style="color:#fff;">Receive a written Guangzhou care plan &amp; quote within 48 hours.</h2>
+          <p class="lead">
+            Not sure whether to prioritize a 6-day executive checkup + TCM retreat, 0.2mm porcelain veneers, or a single-day $399 bilingual escort? Tell us what matters most — zero pressure, 100% confidential.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;">
+            <a class="btn btn-wa btn-lg" href={waVideo} target="_blank" rel="noopener" data-track-wa="home-bottom">
+              Chat on WhatsApp Now →
+            </a>
+            <button type="button" class="btn btn-gold btn-lg" data-open-modal="consult">Scan WeChat / WhatsApp QR</button>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <ConciergeMatchForm formId="footerMatch" compact={true} />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

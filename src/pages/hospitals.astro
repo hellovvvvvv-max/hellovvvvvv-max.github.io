@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+import { HOSPITALS } from '../data/hospitals';
+---
+
+<BaseLayout
+  title={`Partner Hospitals in Guangzhou, Foshan & China | ${SITE.brandName}`}
+  description="Explore vetted Class A tertiary hospitals, VIP health checkup centers like Foshan Fosun Chancheng Hospital, and digital esthetic dental partner clinics coordinated by DAOPANDATOURING CARE."
+  canonicalPath="/hospitals"
+  activeNav="hospitals"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span style="color:#f3d79b;">Partner Hospitals</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">Verified Licensing &amp; VIP International Pathways</span>
+      <h1>Accredited Partner Hospitals &amp; Specialty Centers</h1>
+      <p class="lead">
+        We coordinate appointments exclusively with licensed Class A tertiary (3A) institutions, international VIP departments, and audited esthetic dental clinics.
+      </p>
+      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-gold btn-sm" href="/doctors">View Specialist Directory →</a>
+        <a class="btn btn-outline-light btn-sm" href="/guides/how-to-choose-safe-hospital-china-jci-class-a">How China’s 3A &amp; JCI Ratings Work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;" id="hospFilter">
+        <button type="button" class="chip active" data-city="all">All Locations</button>
+        <button type="button" class="chip" data-city="Foshan">Foshan / Guangzhou Metro</button>
+        <button type="button" class="chip" data-city="Guangzhou">Guangzhou</button>
+        <button type="button" class="chip" data-city="Beijing">Beijing &amp; Shanghai</button>
+      </div>
+
+      <div class="grid-2" id="hospGrid">
+        {HOSPITALS.map((h) => (
+          <article class={`card ${h.featured ? 'card-featured' : ''}`} data-city={h.city}>
+            <div class="card-media">
+              <img src={h.image} alt={h.name} />
+              {h.featured && <span class="card-media-badge">★ FLAGSHIP PARTNER</span>}
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span>{h.city}</span>
+                <span>{h.tier}</span>
+              </div>
+              <h2 class="card-title" style="font-size:24px;">{h.name}</h2>
+              <p class="card-desc">{h.summary}</p>
+              <p style="font-size:13.5px;color:var(--ink-70);background:var(--ivory);padding:12px 14px;border-radius:10px;margin-bottom:14px;">
+                <strong>International Patient Support:</strong> {h.internationalSupport}
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
+                {h.accreditation.map((a) => <span class="badge badge-teal">{a}</span>)}
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border);flex-wrap:wrap;gap:10px;">
+                <span style="font-size:13px;color:var(--ink-muted);" class="tabular"><strong>{h.beds}</strong> · {h.departments}</span>
+                <a class="btn btn-cta btn-sm" href="/#match-form">Request Hospital Match →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const filterWrap = document.getElementById('hospFilter');
+    const cards = document.querySelectorAll<HTMLElement>('#hospGrid article');
+    filterWrap?.querySelectorAll<HTMLButtonElement>('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterWrap.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+        btn.classList.add('active');
+        const city = btn.dataset.city || 'all';
+        cards.forEach((card) => {
+          const match = city === 'all' || (card.dataset.city || '').toLowerCase().includes(city.toLowerCase());
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

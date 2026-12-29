@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title={`Terms of Service & Cancellation Policy | ${SITE.brandName}`}
+  description={`Coordination service scope, transparent quotes, and booking terms for ${SITE.brandName}.`}
+  canonicalPath="/terms"
+>
+  <section class="page-hero">
+    <div class="container" style="max-width:860px;">
+      <h1>Terms of Service</h1>
+      <p class="lead">Transparent coordination terms, pricing clarity, and cancellation principles.</p>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container" style="max-width:860px;">
+      <div class="card" style="padding:36px;">
+        <div class="prose" style="max-width:100%;">
+          <h2>1. Coordination Scope</h2>
+          <p>{SITE.disclaimerShort}</p>
+
+          <h2>2. Quotes &amp; Currency Reference</h2>
+          <p>USD figures displayed on this website are transparent reference conversions from partner clinic CNY fee schedules. Before any booking or deposit, you receive a written itemized proposal detailing exact inclusions, optional clinical screening tiers, hotel dates, and cancellation timelines.</p>
+
+          <h2>3. Rescheduling &amp; Cancellations</h2>
+          <p>Initial consultations and written 48-hour care proposals are completely free with zero obligation. Confirmed private tour or escort bookings follow the exact written refund and rescheduling policy outlined on your confirmation invoice (partner hospital/hotel third-party rules apply where incurred).</p>
+
+          <h2>4. Travel Documents &amp; Insurance</h2>
+          <p>Travelers remain responsible for holding a valid passport, confirming visa-free or visa entry rules with official authorities, and carrying appropriate personal international travel/medical insurance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

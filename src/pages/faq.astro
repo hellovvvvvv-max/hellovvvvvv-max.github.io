@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const faqs = [
+  {
+    cat: 'About & Safety',
+    q: 'Is DAOPANDATOURING CARE a hospital or a medical coordination service?',
+    a: 'DAOPANDATOURING CARE is an international medical travel and patient coordination service based in China’s Greater Bay Area. We arrange appointments, bilingual medical interpreters, private transfers, and hospitality; all medical diagnoses, screenings, TCM treatments, and dental procedures are performed exclusively by licensed physicians at accredited partner institutions.',
+  },
+  {
+    cat: 'Pricing & Transparency',
+    q: 'How are hospital and dental clinic fees billed?',
+    a: 'We deliver a written itemized estimate in USD and CNY within 48 hours before you book flights. Partner clinic veneer tiers are fixed per 16 pieces (CNY 10,880 to CNY 36,800 / ~$1,520 to ~$5,100 USD), and medical escort sessions are a flat $399 USD. Hospital screening panels are chosen by you and billed transparently at hospital rates.',
+  },
+  {
+    cat: 'Porcelain Veneers',
+    q: 'Do 0.2mm porcelain veneers require grinding down healthy teeth?',
+    a: 'Our partner esthetic dentists emphasize enamel-preserving 0.2mm porcelain veneers requiring minimal to no tooth preparation depending on your individual clinical assessment, bite, and enamel alignment. You also complete a live trial-fit preview before permanent bonding.',
+  },
+  {
+    cat: 'Guangzhou Wellness Tour',
+    q: 'What happens during the 6-Day Guangzhou Executive Checkup & TCM Tour?',
+    a: 'Day 1 covers VIP airport pickup and check-in at Four Points by Sheraton Bai’E Tan; Day 2 delivers morning VIP Western precision screening at Foshan Fosun Chancheng Hospital plus Xiguan heritage; Day 3 focuses on senior TCM master pulse consultation, therapies (dragon-fire moxibustion/acupuncture/tuina), and a medicinal banquet; Day 4 includes 1-on-1 joint Western-TCM bilingual report debriefing and Foshan Ancestral Temple Lion Dance; Day 5 explores Shunde Qinghui Garden & gastronomy; Day 6 provides relaxed private airport drop-off.',
+  },
+  {
+    cat: 'Visa & Payments',
+    q: 'Can I travel to Guangzhou visa-free for medical wellness or veneers?',
+    a: 'Yes for many nationalities. Passports from Singapore, Malaysia, Australia, New Zealand, Thailand, Japan, South Korea, and major European countries benefit from 30-day visa-free policies, while US, UK, Canadian, Russian, and 50+ nationalities can use China’s 240-hour (10-day) visa-free transit via Guangzhou Baiyun Airport (CAN) on third-country itineraries.',
+  },
+  {
+    cat: 'Language & Aftercare',
+    q: 'Will I receive English medical reports and post-trip follow-up?',
+    a: 'Yes. Partner VIP checkups include bilingual official reports and 1-on-1 interpreted physician debriefing. Every concierge guest receives structured Day 1, 7, 30 & 90 coordinator check-ins once back home.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={`Frequently Asked Questions — Medical Travel & Veneers in Guangzhou | ${SITE.brandName}`}
+  description="Direct answers on Guangzhou VIP health checkups, 0.2mm porcelain veneers, $399 bilingual medical escorts, 2026 visa-free rules, payment methods, and safety verification."
+  canonicalPath="/faq"
+  schema={faqSchema}
+  activeNav="guides"
+>
+  <section class="page-hero">
+    <div class="container" style="max-width:900px;">
+      <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span style="color:#f3d79b;">FAQ</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">Clear &amp; Direct Answers</span>
+      <h1>Frequently Asked Questions</h1>
+      <p class="lead">Everything international guests ask before booking a Guangzhou executive checkup, Lingnan TCM retreat, or 0.2mm porcelain veneer trip.</p>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container" style="max-width:900px;">
+      <div class="faq-list">
+        {faqs.map((f, i) => (
+          <details class="faq-item" open={i < 2}>
+            <summary>
+              <span><span style="font-size:11.5px;color:var(--teal);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:2px;">{f.cat}</span>{f.q}</span>
+            </summary>
+            <div class="faq-body">{f.a}</div>
+          </details>
+        ))}
+      </div>
+
+      <div style="text-align:center;margin-top:36px;">
+        <a class="btn btn-cta btn-lg" href="/#match-form">Still Have Questions? Ask a Coordinator →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

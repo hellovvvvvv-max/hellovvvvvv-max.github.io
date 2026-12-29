@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ConciergeMatchForm from '../../components/ConciergeMatchForm.astro';
+import { SITE, buildWhatsAppUrl } from '../../config/site';
+
+const waUrl = buildWhatsAppUrl(
+  `Hello ${SITE.brandName}, I would like to book the $${SITE.pricing.medicalEscortUsd} USD Bilingual Medical Escort service in Guangzhou/Foshan.`
+);
+---
+
+<BaseLayout
+  title={`$399 Bilingual Medical Escort in Guangzhou & Foshan | ${SITE.brandName}`}
+  description="Flat $399 USD per 8-hour session bilingual medical escort in Guangzhou and Foshan. Hospital registration, English/Russian medical interpretation, imaging coordination, and 90-day remote follow-up."
+  canonicalPath="/services/medical-escort"
+  activeNav="escort"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span style="color:#f3d79b;">Medical Escort Service</span></nav>
+      <div class="grid-2" style="align-items:center;gap:40px;">
+        <div>
+          <span class="badge badge-dark" style="margin-bottom:14px;">On-Demand Hospital Support · Transparent Flat Fee</span>
+          <h1>Bilingual Medical Escort in Guangzhou &amp; Foshan</h1>
+          <p class="lead">
+            Already know which Guangzhou or Foshan hospital you wish to visit — or need a trusted medical interpreter beside you? Book a vetted bilingual coordinator for a flat <strong>${SITE.pricing.medicalEscortUsd} USD per session (up to {SITE.pricing.medicalEscortHours} hours)</strong>.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;">
+            <a class="btn btn-cta btn-lg" href="#book-escort">Book My Escort →</a>
+            <a class="btn btn-wa btn-lg" href={waUrl} target="_blank" rel="noopener" data-track-wa="escort-hero">WhatsApp Us</a>
+          </div>
+        </div>
+        <div class="card" style="padding:28px;color:var(--ink);">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:16px;">
+            <div>
+              <span class="badge badge-gold">Single Session</span>
+              <h2 style="font-size:24px;margin-top:6px;">Up to 8 Hours Full Support</h2>
+            </div>
+            <div style="text-align:right;" class="tabular">
+              <strong style="font-family:var(--font-serif);font-size:40px;line-height:1;">${SITE.pricing.medicalEscortUsd}</strong>
+              <div style="font-size:12px;color:var(--ink-muted);">USD · Zero hospital markup</div>
+            </div>
+          </div>
+          <ul class="check-list">
+            <li>Pre-visit hospital &amp; specialist appointment registration</li>
+            <li>English / Russian / Mandarin / Cantonese medical interpretation</li>
+            <li>Guided navigation across labs, imaging, billing &amp; pharmacy</li>
+            <li>Structured bilingual visit summary &amp; 90-day check-in support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="sec-header-center">
+        <span class="eyebrow">How It Works</span>
+        <h2>Three calm steps from inquiry to clear medical answers.</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card" style="padding:26px;">
+          <div class="badge badge-teal">Step 01</div>
+          <h3 style="margin:12px 0 8px;">Share Your Visit Goal</h3>
+          <p class="card-desc">Tell us your target specialty, hospital preference (e.g., Foshan Fosun Chancheng or Guangzhou tertiary wing), and preferred language.</p>
+        </div>
+        <div class="card" style="padding:26px;">
+          <div class="badge badge-gold">Step 02</div>
+          <h3 style="margin:12px 0 8px;">Meet Your Coordinator</h3>
+          <p class="card-desc">Your bilingual escort handles check-in, translates every clinical question with the physician, and keeps lab and scan workflows smooth.</p>
+        </div>
+        <div class="card" style="padding:26px;">
+          <div class="badge badge-teal">Step 03</div>
+          <h3 style="margin:12px 0 8px;">Translated Summary &amp; Aftercare</h3>
+          <p class="card-desc">Walk away with organized bilingual records ready for your home doctor, backed by 90-day remote message check-ins.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="book-escort">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;gap:40px;">
+        <div>
+          <span class="eyebrow">Reserve Your Coordinator</span>
+          <h2 style="color:#fff;">Confirm escort availability in Guangzhou or Foshan within 15 minutes.</h2>
+          <p class="lead">Include your preferred date, language requirement (English / Russian / Bahasa), and department so we match the best clinical coordinator.</p>
+        </div>
+        <ConciergeMatchForm
+          formId="escortMatch"
+          compact={true}
+          defaultTopic="I would like to book the $399 Bilingual Medical Escort in Guangzhou/Foshan (Date: ..., Language needed: English)."
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

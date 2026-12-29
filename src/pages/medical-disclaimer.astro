@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title={`Medical Disclaimer | ${SITE.brandName}`}
+  description={`Important clinical boundary and medical coordination notice for ${SITE.brandName}.`}
+  canonicalPath="/medical-disclaimer"
+>
+  <section class="page-hero">
+    <div class="container" style="max-width:860px;">
+      <h1>Medical Disclaimer</h1>
+      <p class="lead">Clear clinical boundaries and patient safety commitments.</p>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container" style="max-width:860px;">
+      <div class="card" style="padding:36px;">
+        <div class="prose" style="max-width:100%;">
+          <h2>Not a Medical Provider</h2>
+          <p>{SITE.disclaimerShort}</p>
+
+          <h2>Informational Content Only</h2>
+          <p>Guides, cost calculators, FAQ responses, and remote pre-assessments on this website are provided strictly for general educational and travel-planning purposes. They do not constitute medical advice, clinical diagnosis, or a guarantee of specific health or cosmetic outcomes.</p>
+
+          <h2>Individual Clinical Evaluation Required</h2>
+          <p>Suitability for 0.2mm minimal-prep porcelain veneers, executive diagnostic imaging, or Traditional Chinese Medicine therapies varies by individual anatomy, oral health, medical history, and contraindications. Final treatment plans are determined solely during in-person examination by licensed Chinese clinicians.</p>
+
+          <h2>Emergencies</h2>
+          <p>This service is intended exclusively for planned preventive checkups, wellness travel, and elective procedures — never for acute or life-threatening medical emergencies. In an emergency, contact local emergency services immediately.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

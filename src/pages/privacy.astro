@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title={`Privacy Policy | ${SITE.brandName}`}
+  description={`How ${SITE.brandName} handles international patient inquiry details, smile assessment photos, and confidentiality.`}
+  canonicalPath="/privacy"
+>
+  <section class="page-hero">
+    <div class="container" style="max-width:860px;">
+      <h1>Privacy Policy</h1>
+      <p class="lead">Effective {SITE.foundedYear} · Confidentiality standards for international medical &amp; dental inquiries.</p>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container" style="max-width:860px;">
+      <div class="card" style="padding:36px;">
+        <div class="prose" style="max-width:100%;">
+          <h2>1. Information You Choose to Share</h2>
+          <p>When you submit an inquiry form, WhatsApp message, or email to {SITE.brandName}, you may share your preferred contact channel, travel dates, wellness preferences, or optional clinical/smile photos solely for the purpose of preparing a non-binding coordination plan and hospital/clinic match.</p>
+
+          <h2>2. Strictly Limited Clinical Sharing</h2>
+          <p>Health records or smile photos you voluntarily provide are shared strictly with the specific licensed partner physician, hospital international department, or esthetic dental team needed to assess clinical feasibility and quote your requested care. We never sell, rent, or broker personal or health information to third-party marketers.</p>
+
+          <h2>3. Analytics &amp; Attribution</h2>
+          <p>This website may store temporary campaign attribution parameters (such as UTM source tags) inside browser session storage so we understand which informational guides help travelers find us. You may clear browser storage or disable cookies at any time.</p>
+
+          <h2>4. Data Deletion Requests</h2>
+          <p>You may request access to, correction of, or permanent deletion of your inquiry records at any time by emailing <strong>{SITE.contact.email}</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

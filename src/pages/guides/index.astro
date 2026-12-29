@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+
+const guides = (await getCollection('guides')).sort((a, b) =>
+  b.data.updatedDate.localeCompare(a.data.updatedDate)
+);
+---
+
+<BaseLayout
+  title={`China Medical Travel & Dental Guides (2026) | ${SITE.brandName}`}
+  description="Evidence-informed guides for international patients visiting Guangzhou & China: 0.2mm porcelain veneer costs, VIP health checkups, Lingnan TCM wellness, WeChat/Alipay payments, and 2026 visa-free rules."
+  canonicalPath="/guides"
+  activeNav="guides"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span style="color:#f3d79b;">Patient Guides &amp; Evidence</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">Practical International Patient Library</span>
+      <h1>Guangzhou Medical Travel, Dental &amp; Wellness Guides</h1>
+      <p class="lead">
+        Clear, direct answers on pricing, hospital standards, visa-free transit, TCM wellness, and cashless payments in China — built for overseas patients and families.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="grid-3">
+        {guides.map((g) => (
+          <article class="card" style="display:flex;flex-direction:column;">
+            <div class="card-media">
+              <img src={g.data.heroImage} alt={g.data.title} loading="lazy" />
+              <span class="card-media-badge">{g.data.category}</span>
+            </div>
+            <div class="card-body" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="card-meta">
+                  <span>Updated {g.data.updatedDate}</span>
+                  <span>{g.data.readTime}</span>
+                </div>
+                <h2 class="card-title">{g.data.title}</h2>
+                <p class="card-desc">{g.data.description}</p>
+              </div>
+              <a class="btn btn-outline btn-sm" href={`/guides/${g.slug}`}>Read Full Guide →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

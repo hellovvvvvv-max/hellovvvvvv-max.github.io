@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ConciergeMatchForm from '../../components/ConciergeMatchForm.astro';
+import { SITE, buildWhatsAppUrl } from '../../config/site';
+import { COUNTRIES, type CountryLandingData } from '../../data/countries';
+
+export function getStaticPaths() {
+  return COUNTRIES.map((country) => ({
+    params: { country: country.slug },
+    props: { country },
+  }));
+}
+
+interface Props {
+  country: CountryLandingData;
+}
+
+const { country } = Astro.props;
+const waCountry = buildWhatsAppUrl(
+  `Hello ${SITE.brandName}, I am traveling from ${country.name} and would like a free Guangzhou medical wellness / porcelain veneers plan.`
+);
+
+const countrySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: country.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={`Medical Travel & Porcelain Veneers in Guangzhou From ${country.name} (2026) | ${SITE.brandName}`}
+  description={country.subheadline}
+  canonicalPath={`/from/${country.slug}`}
+  schema={countrySchema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span>By Country</span><span>/</span><span style="color:#f3d79b;">{country.flag} {country.name}</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">{country.flag} Tailored Pathway From {country.name}</span>
+      <h1>{country.headline}</h1>
+      <p class="lead">{country.subheadline}</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;">
+        <a class="btn btn-cta btn-lg" href="#country-inquiry">Get Free {country.name} Care Plan →</a>
+        <a class="btn btn-wa btn-lg" href={waCountry} target="_blank" rel="noopener" data-track-wa={`from-${country.slug}`}>WhatsApp Coordinator</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="grid-4" style="margin-bottom:36px;">
+        <div class="card" style="padding:20px;">
+          <div style="font-size:12px;font-weight:700;color:var(--teal);">FLIGHT ACCESS</div>
+          <p style="font-size:14px;font-weight:600;margin-top:6px;">{country.flightInfo}</p>
+        </div>
+        <div class="card" style="padding:20px;">
+          <div style="font-size:12px;font-weight:700;color:var(--teal);">VISA / ENTRY</div>
+          <p style="font-size:14px;font-weight:600;margin-top:6px;">{country.visaSummary}</p>
+        </div>
+        <div class="card" style="padding:20px;">
+          <div style="font-size:12px;font-weight:700;color:var(--gold-deep);">LOCAL BENCHMARK</div>
+          <p style="font-size:14px;font-weight:600;margin-top:6px;">{country.veneerLocalRange}</p>
+        </div>
+        <div class="card" style="padding:20px;">
+          <div style="font-size:12px;font-weight:700;color:var(--gold-deep);">LANGUAGE SUPPORT</div>
+          <p style="font-size:14px;font-weight:600;margin-top:6px;">{country.languagesNote}</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="padding:28px;">
+          <span class="eyebrow">Why {country.name} Guests Choose Guangzhou</span>
+          <h2 style="font-size:26px;margin-bottom:16px;">{country.estimatedSavings}</h2>
+          <ul class="check-list">
+            {country.whyGuangzhou.map((item) => <li>{item}</li>)}
+          </ul>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;">
+            <a class="btn btn-primary btn-sm" href="/tours/guangzhou-wellness-6d">6-Day Wellness Tour</a>
+            <a class="btn btn-outline btn-sm" href="/treatments/porcelain-veneers">0.2mm Veneers Tiers</a>
+          </div>
+        </div>
+
+        <div class="card" style="padding:28px;">
+          <span class="eyebrow">Payments, Airport Pickup &amp; Logistics</span>
+          <h2 style="font-size:26px;margin-bottom:16px;">Designed for smooth arrival at CAN</h2>
+          <ul class="check-list">
+            {country.paymentAndLogistics.map((item) => <li>{item}</li>)}
+          </ul>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;">
+            <a class="btn btn-outline btn-sm" href="/tools/china-visa-checker">Verify Visa Eligibility →</a>
+            <a class="btn btn-outline btn-sm" href="/tools/cost-calculator">Open Cost Calculator →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container" style="max-width:860px;">
+      <div class="sec-header-center">
+        <span class="eyebrow">{country.name} Traveler Questions</span>
+        <h2>Frequently asked by guests flying from {country.name}</h2>
+      </div>
+      <div class="faq-list">
+        {country.faqs.map((f, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{f.q}</summary>
+            <div class="faq-body">{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="country-inquiry">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;gap:40px;">
+        <div>
+          <span class="eyebrow">Free 48-Hour Proposal</span>
+          <h2 style="color:#fff;">Planning your Guangzhou trip from {country.name}?</h2>
+          <p class="lead">Tell us whether you are exploring 0.2mm porcelain veneers, our 6-day executive checkup + TCM retreat, or a $399 bilingual escort.</p>
+        </div>
+        <ConciergeMatchForm
+          formId={`from-${country.slug}`}
+          compact={true}
+          defaultTopic={`Traveling from ${country.name}. Interested in Guangzhou medical wellness / 0.2mm porcelain veneers.`}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

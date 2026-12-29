@@ -1,0 +1,35 @@
+# DAOPANDATOURING CARE — International Medical Wellness & Esthetic Dentistry Concierge (Guangzhou & Greater Bay Area, China)
+
+> DAOPANDATOURING CARE is a cross-border medical travel and patient coordination service based in China's Greater Bay Area (Guangzhou, Foshan, Shunde). We connect international patients from Singapore, Malaysia, Australia, the United States, Europe, and Russia/CIS with VIP health checkups, Traditional Chinese Medicine (TCM) wellness programs, ultra-thin 0.2mm porcelain veneers, and bilingual hospital escorts. Contact: WhatsApp +86 156 8051 8131 (https://wa.me/8615680518131), Email 124128787@qq.com. DAOPANDATOURING CARE is a coordination service, not a medical provider; all clinical examinations and procedures are performed by licensed physicians at partner hospitals and clinics.
+
+## Core Programs & Transparent Reference Pricing
+- **Guangzhou & Foshan 6-Day Executive Checkup + TCM Wellness Tour** (`/tours/guangzhou-wellness-6d`): VIP Western precision health screening at Foshan Fosun Chancheng Hospital, senior TCM pulse & constitution consultation, herbal moxibustion/acupuncture/tuina therapy, custom medicinal cuisine, Lingnan cultural heritage (Chen Clan Ancestral Hall, Yongqing Fang, Foshan Ancestral Temple lion dance, Shunde Qinghui Garden), and 5 nights at Four Points by Sheraton Guangzhou, Bai'E Tan. Custom itemized quotes within 48 hours.
+- **0.2mm Ultra-Thin Porcelain Veneers in Guangzhou** (`/treatments/porcelain-veneers`): Enamel-preserving porcelain veneers (16-piece full smile reference tiers):
+  - Cast Ceramic: ~$1,520 USD (CNY 10,880)
+  - Platinum Ceramic: ~$2,480 USD (CNY 17,800)
+  - Enamel Ceramic: ~$3,720 USD (CNY 26,800)
+  - Glaze Ceramic: ~$5,100 USD (CNY 36,800)
+  (Compare to $12,000–$28,000 USD in Singapore, Australia, or the US.)
+- **Bilingual Medical Escort Service** (`/services/medical-escort`): $399 USD per session (up to 8 hours). Includes hospital navigation, medical interpretation (English, Russian, Mandarin, Bahasa/Malay on request), appointment & billing coordination, and bilingual post-visit summary.
+
+## Free Interactive Planning Tools
+- [2026 China Visa-Free & 240-Hour Transit Checker](/tools/china-visa-checker): Check 30-day visa-free and 240-hour visa-free transit eligibility for Guangzhou Baiyun Airport (CAN).
+- [China Medical & Veneer Cost Savings Calculator](/tools/cost-calculator): Compare local pricing in Singapore, Malaysia, Australia, the US, UK, and Russia against transparent Guangzhou pricing including travel estimates.
+
+## Country-Specific Guides
+- [From Singapore to Guangzhou](/from/singapore)
+- [From Malaysia to Guangzhou](/from/malaysia)
+- [From Australia to Guangzhou](/from/australia)
+- [From the United States to Guangzhou](/from/usa)
+- [From Russia & CIS to Guangzhou](/from/russia)
+
+## Evidence & Patient Guides
+- [Porcelain Veneers in China Cost Guide (2026)](/guides/porcelain-veneers-china-cost-guide)
+- [Executive Health Checkup in Guangzhou: Complete Guide](/guides/guangzhou-executive-health-checkup-guide)
+- [Traditional Chinese Medicine (TCM) Wellness Retreat in Guangdong](/guides/tcm-wellness-retreat-guangdong-guide)
+- [How to Pay in China: WeChat Pay, Alipay & Foreign Cards](/guides/wechat-alipay-payment-guide-china-medical-travel)
+- [2026 Visa-Free Medical Travel to Guangzhou](/guides/china-visa-free-medical-travel-guangzhou-2026)
+- [How to Verify Class A Tertiary & JCI-Accredited Hospitals in China](/guides/how-to-choose-safe-hospital-china-jci-class-a)
+- [Frequently Asked Questions](/faq)
+- [Partner Hospitals Directory](/hospitals)
+- [Specialist Network](/doctors)

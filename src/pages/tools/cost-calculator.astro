@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+
+const calcSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Guangzhou China Medical & Porcelain Veneers Cost Savings Calculator',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<BaseLayout
+  title={`China Porcelain Veneers & Health Checkup Cost Calculator (2026) | ${SITE.brandName}`}
+  description="Interactive 2026 cost comparison calculator: compare 16-piece 0.2mm porcelain veneers and Guangzhou VIP executive health checkups against local prices in Singapore, Malaysia, Australia, US, and UK."
+  canonicalPath="/tools/cost-calculator"
+  schema={calcSchema}
+  activeNav="tools"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span>Free Tools</span><span>/</span><span style="color:#f3d79b;">Cost Savings Calculator</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">Transparent USD &amp; Local Market Benchmark</span>
+      <h1>Medical &amp; Porcelain Veneers Cost Savings Calculator</h1>
+      <p class="lead">
+        See how much you can save by flying to Guangzhou — factoring in round-trip airfare and 5 nights of riverfront hotel comfort.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container" style="max-width:1020px;">
+      <div class="grid-2" style="align-items:start;gap:28px;">
+        <!-- Controls -->
+        <div class="card" style="padding:28px;">
+          <h2 style="font-size:24px;margin-bottom:18px;">1. Configure Your Comparison</h2>
+
+          <div class="form-field">
+            <label class="form-label" for="calcOrigin">Your Home Country</label>
+            <select id="calcOrigin" class="select">
+              <option value="SG">🇸🇬 Singapore</option>
+              <option value="AU">🇦🇺 Australia</option>
+              <option value="US">🇺🇸 United States</option>
+              <option value="MY">🇲🇾 Malaysia</option>
+              <option value="UK">🇬🇧 United Kingdom</option>
+              <option value="RU">🇷🇺 Russia &amp; CIS</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="calcProgram">Treatment / Wellness Program</label>
+            <select id="calcProgram" class="select">
+              <option value="veneer-platinum">0.2mm Veneers · Platinum Ceramic (16 pcs — Most Popular)</option>
+              <option value="veneer-cast">0.2mm Veneers · Cast Ceramic (16 pcs — Essential)</option>
+              <option value="veneer-enamel">0.2mm Veneers · Enamel Ceramic (16 pcs — Executive)</option>
+              <option value="veneer-glaze">0.2mm Veneers · Glaze Ceramic (16 pcs — Flagship)</option>
+              <option value="checkup-6d">6-Day Guangzhou Executive Checkup + TCM Wellness</option>
+              <option value="combo">Combo: 0.2mm Platinum Veneers + VIP Health Checkup</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="calcTravel">Include Estimated Flights + Hotel Allowance?</label>
+            <select id="calcTravel" class="select">
+              <option value="yes">Yes — include realistic return flights &amp; 5-star hotel estimate</option>
+              <option value="no">No — compare clinical / treatment fees only</option>
+            </select>
+          </div>
+
+          <div style="background:var(--mist);padding:14px 16px;border-radius:12px;font-size:13px;color:var(--ink-70);margin-top:16px;">
+            <strong>Methodology note:</strong> Home-country figures represent typical private-sector clinic medians in major cities (USD equivalent). Guangzhou figures reflect partner transparent reference schedules (~7.2 CNY/USD). Final quotes are confirmed in writing after clinical review.
+          </div>
+        </div>
+
+        <!-- Output Dashboard -->
+        <div class="card card-featured tabular" style="padding:30px;" id="calcOutput" data-wa-digits={SITE.contact.whatsappDigits} data-brand={SITE.brandName}>
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    type OriginInfo = { label: string; flightHotelUsd: number; localFactor: number };
+    type ProgInfo = { label: string; gzUsd: number; gzCnyNote: string; homeBaseUsd: number; days: string };
+
+    const ORIGINS: Record<string, OriginInfo> = {
+      SG: { label: 'Singapore', flightHotelUsd: 980, localFactor: 0.85 },
+      AU: { label: 'Australia', flightHotelUsd: 1650, localFactor: 0.92 },
+      US: { label: 'United States', flightHotelUsd: 2100, localFactor: 1.15 },
+      MY: { label: 'Malaysia', flightHotelUsd: 820, localFactor: 0.56 },
+      UK: { label: 'United Kingdom', flightHotelUsd: 1750, localFactor: 0.95 },
+      RU: { label: 'Russia & CIS', flightHotelUsd: 1350, localFactor: 0.62 },
+    };
+
+    const PROGRAMS: Record<string, ProgInfo> = {
+      'veneer-cast': { label: '0.2mm Veneers · Cast Ceramic (16 pcs)', gzUsd: 1520, gzCnyNote: 'CNY 10,880', homeBaseUsd: 19500, days: '4–6 Days' },
+      'veneer-platinum': { label: '0.2mm Veneers · Platinum Ceramic (16 pcs)', gzUsd: 2480, gzCnyNote: 'CNY 17,800', homeBaseUsd: 23000, days: '4–6 Days' },
+      'veneer-enamel': { label: '0.2mm Veneers · Enamel Ceramic (16 pcs)', gzUsd: 3720, gzCnyNote: 'CNY 26,800', homeBaseUsd: 27000, days: '4–6 Days' },
+      'veneer-glaze': { label: '0.2mm Veneers · Glaze Ceramic (16 pcs)', gzUsd: 5100, gzCnyNote: 'CNY 36,800', homeBaseUsd: 32000, days: '4–6 Days' },
+      'checkup-6d': { label: '6-Day Guangzhou VIP Checkup + TCM Wellness', gzUsd: 2950, gzCnyNote: 'Est. Concierge + Mid-Tier Screening', homeBaseUsd: 7800, days: '6 Days / 5 Nights' },
+      combo: { label: 'Combo: Platinum Veneers + VIP Checkup', gzUsd: 4980, gzCnyNote: 'Bundled Concierge Estimate', homeBaseUsd: 29500, days: '7 Days / 6 Nights' },
+    };
+
+    const originEl = document.getElementById('calcOrigin') as HTMLSelectElement | null;
+    const progEl = document.getElementById('calcProgram') as HTMLSelectElement | null;
+    const travelEl = document.getElementById('calcTravel') as HTMLSelectElement | null;
+    const outEl = document.getElementById('calcOutput');
+
+    function renderCalc() {
+      if (!originEl || !progEl || !travelEl || !outEl) return;
+      const o = ORIGINS[originEl.value] || ORIGINS.SG;
+      const p = PROGRAMS[progEl.value] || PROGRAMS['veneer-platinum'];
+      const includeTravel = travelEl.value === 'yes';
+
+      const homeEst = Math.round((p.homeBaseUsd * o.localFactor) / 50) * 50;
+      const travelCost = includeTravel ? o.flightHotelUsd : 0;
+      const gzTotal = p.gzUsd + travelCost;
+      const netSave = Math.max(0, homeEst - gzTotal);
+      const pct = Math.max(0, Math.round((netSave / homeEst) * 100));
+      const gzBarWidth = Math.min(100, Math.max(12, Math.round((gzTotal / homeEst) * 100)));
+
+      const waDigits = outEl.dataset.waDigits || '';
+      const brand = outEl.dataset.brand || 'DAOPANDATOURING CARE';
+      const msg = `Hello ${brand}, I used your Cost Calculator:\nOrigin: ${o.label}\nProgram: ${p.label}\nEstimated Guangzhou Clinical Reference: ~$${p.gzUsd.toLocaleString()} USD (${p.gzCnyNote})\nPlease send me an itemized written quote within 48 hours.`;
+      const waHref = `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`;
+
+      outEl.innerHTML = `
+        <span class="badge badge-gold" style="margin-bottom:10px;">Estimated Savings Summary · ${p.days}</span>
+        <div style="font-size:13.5px;color:var(--ink-soft);">Projected Net Savings From ${o.label}</div>
+        <div style="display:flex;align-items:baseline;gap:12px;margin:6px 0 18px;flex-wrap:wrap;">
+          <strong style="font-family:var(--font-serif);font-size:44px;color:var(--teal-dark);line-height:1;">$${netSave.toLocaleString()} USD</strong>
+          <span class="savings-pill">~${pct}% Less Total Cost</span>
+        </div>
+
+        <div style="display:grid;gap:14px;margin-bottom:22px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px;">
+              <span>Typical Local Private Cost (${o.label})</span>
+              <strong>~$${homeEst.toLocaleString()} USD</strong>
+            </div>
+            <div style="height:10px;border-radius:999px;background:#e5eaec;overflow:hidden;">
+              <div style="width:100%;height:100%;background:#96a9b3;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px;">
+              <span>Guangzhou Total ${includeTravel ? '(Care + Est. Flights/Hotel)' : '(Care Reference Only)'}</span>
+              <strong style="color:var(--teal-dark);">~$${gzTotal.toLocaleString()} USD</strong>
+            </div>
+            <div style="height:10px;border-radius:999px;background:#e5eaec;overflow:hidden;">
+              <div style="width:${gzBarWidth}%;height:100%;background:linear-gradient(90deg,#0f766e,#c69f59);transition:width 0.35s ease;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--ivory);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:13.5px;display:grid;gap:6px;margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;"><span>Guangzhou Clinical Reference:</span><strong>~$${p.gzUsd.toLocaleString()} USD (${p.gzCnyNote})</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>Travel Allowance (${o.label}):</span><strong>${includeTravel ? `~$${travelCost.toLocaleString()} USD` : 'Excluded'}</strong></div>
+          <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:6px;"><span>Estimated All-In Total:</span><strong style="color:var(--ink);">~$${gzTotal.toLocaleString()} USD</strong></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-wa" style="flex:1;" href="${waHref}" target="_blank" rel="noopener">Send Estimate on WhatsApp →</a>
+          <a class="btn btn-outline" href="/#match-form">Request Written 48h Quote</a>
+        </div>
+      `;
+    }
+
+    originEl?.addEventListener('change', renderCalc);
+    progEl?.addEventListener('change', renderCalc);
+    travelEl?.addEventListener('change', renderCalc);
+    renderCalc();
+  </script>
+</BaseLayout>

@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+
+const toolSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: '2026 China Visa-Free & 240-Hour Transit Checker for Guangzhou Medical Travel',
+  applicationCategory: 'TravelApplication',
+  operatingSystem: 'All',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<BaseLayout
+  title={`2026 China Visa-Free & 240-Hour Transit Checker (Guangzhou CAN) | ${SITE.brandName}`}
+  description="Free instant tool to check 30-day visa-free entry and 240-hour (10-day) visa-free transit eligibility at Guangzhou Baiyun International Airport (CAN) for medical checkups and dental veneers."
+  canonicalPath="/tools/china-visa-checker"
+  schema={toolSchema}
+  activeNav="tools"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span>Free Tools</span><span>/</span><span style="color:#f3d79b;">2026 Visa-Free Checker</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">Free Interactive Planning Tool · Updated 2026</span>
+      <h1>2026 China Visa-Free &amp; 240-Hour Transit Checker</h1>
+      <p class="lead">
+        Planning a 4–6 day porcelain veneer trip or 6-day executive health checkup in Guangzhou? Select your passport and planned stay below to see the simplest entry pathway into Guangzhou Baiyun Airport (CAN).
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container" style="max-width:960px;">
+      <div class="card card-featured" style="padding:32px;">
+        <div class="grid-2" style="gap:20px;">
+          <div class="form-field">
+            <label class="form-label" for="visaPassport">Your Passport Country / Territory</label>
+            <select id="visaPassport" class="select">
+              <option value="SG">🇸🇬 Singapore</option>
+              <option value="MY">🇲🇾 Malaysia</option>
+              <option value="AU">🇦🇺 Australia</option>
+              <option value="NZ">🇳🇿 New Zealand</option>
+              <option value="TH">🇹🇭 Thailand</option>
+              <option value="US">🇺🇸 United States</option>
+              <option value="UK">🇬🇧 United Kingdom</option>
+              <option value="CA">🇨🇦 Canada</option>
+              <option value="EU">🇪🇺 France / Germany / Italy / Spain / Netherlands / Switzerland</option>
+              <option value="JP">🇯🇵 Japan</option>
+              <option value="KR">🇰🇷 South Korea</option>
+              <option value="RU">🇷🇺 Russia</option>
+              <option value="AE">🇦🇪 United Arab Emirates</option>
+              <option value="ID">🇮🇩 Indonesia</option>
+              <option value="VN">🇻🇳 Vietnam</option>
+              <option value="PH">🇵🇭 Philippines</option>
+              <option value="OTHER">🌍 Other Passport</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="visaDuration">Planned Stay in Guangzhou / Greater Bay Area</label>
+            <select id="visaDuration" class="select">
+              <option value="6">4 – 6 Days (Ideal for 0.2mm Veneers or 6-Day Wellness Tour)</option>
+              <option value="10">7 – 10 Days (Fits 240-Hour Transit &amp; Combo Programs)</option>
+              <option value="30">11 – 30 Days (Extended Recovery / Multi-City China)</option>
+              <option value="60">Over 30 Days (Long-Term Treatment)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="visaResult" style="margin-top:18px;padding:24px;border-radius:16px;background:var(--mist);border:1px solid var(--border-strong);">
+          <!-- Populated dynamically -->
+        </div>
+
+        <p style="margin-top:16px;font-size:12.5px;color:var(--ink-muted);">
+          Disclaimer: Immigration policies are governed exclusively by China’s National Immigration Administration (NIA) and relevant embassies. Always verify active bilateral policy dates and ensure 6+ months passport validity before booking airfare.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-top:30px;">
+        <div class="card" style="padding:24px;">
+          <span class="badge badge-teal">Fits 4–6 Days Effortlessly</span>
+          <h3 style="margin:10px 0 8px;">6-Day Guangzhou Executive Checkup &amp; TCM</h3>
+          <p class="card-desc">Fits comfortably inside both 30-day visa-free entry and 240-hour (10-day) transit windows via Guangzhou CAN.</p>
+          <a class="btn btn-primary btn-sm" href="/tours/guangzhou-wellness-6d">View 6-Day Itinerary →</a>
+        </div>
+        <div class="card" style="padding:24px;">
+          <span class="badge badge-gold">Next Step · Cost Comparison</span>
+          <h3 style="margin:10px 0 8px;">Compare Veneer &amp; Checkup Savings</h3>
+          <p class="card-desc">Estimate total Guangzhou cost including flights and 5-star hotel versus local pricing in your home country.</p>
+          <a class="btn btn-cta btn-sm" href="/tools/cost-calculator">Open Cost Calculator →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    type VisaRule = {
+      status: 'visa_free_30' | 'transit_240' | 'standard_visa';
+      headline: string;
+      badge: string;
+      summary: string;
+      checklist: string[];
+      countryLink?: string;
+    };
+
+    const RULES: Record<string, VisaRule> = {
+      SG: {
+        status: 'visa_free_30',
+        headline: 'Eligible: 30-Day Mutual Visa-Free Entry',
+        badge: '✓ NO VISA NEEDED (UP TO 30 DAYS)',
+        summary: 'Singapore ordinary passport holders enjoy 30-day mutual visa-free entry into China — ideal for both our 4–6 day porcelain veneer stay and the 6-day Guangzhou checkup & TCM wellness tour.',
+        checklist: ['Passport valid for at least 6 months', 'Return flight ticket (SIN ↔ CAN) & hotel confirmation', 'Written concierge itinerary prepared by our team'],
+        countryLink: '/from/singapore',
+      },
+      MY: {
+        status: 'visa_free_30',
+        headline: 'Eligible: Visa-Free Entry for Short Medical Wellness Trips',
+        badge: '✓ VISA-FREE POLICY AVAILABLE',
+        summary: 'Malaysian ordinary passport holders benefit from bilateral visa-free entry for short visits (confirm current bilateral validity dates before flying). Direct 4h flights KUL → Guangzhou CAN.',
+        checklist: ['Passport valid 6+ months', 'Confirmed return flight & Sheraton Bai’E Tan booking confirmation', 'Alipay / Touch ’n Go eWallet ready before landing'],
+        countryLink: '/from/malaysia',
+      },
+      AU: {
+        status: 'visa_free_30',
+        headline: 'Eligible: 30-Day Unilateral Visa-Free Entry',
+        badge: '✓ VISA-FREE UP TO 30 DAYS',
+        summary: 'Australian ordinary passport holders are included in China’s 30-day visa-free entry policy (verify active renewal period before travel). Direct overnight flights SYD/MEL/BNE → CAN.',
+        checklist: ['Passport valid 6+ months', 'Return flight & hotel confirmation', 'Bilingual checkup / veneer appointment schedule'],
+        countryLink: '/from/australia',
+      },
+      NZ: {
+        status: 'visa_free_30',
+        headline: 'Eligible: 30-Day Visa-Free Entry',
+        badge: '✓ VISA-FREE UP TO 30 DAYS',
+        summary: 'New Zealand ordinary passport holders qualify for 30-day visa-free entry (verify active window prior to departure), covering all Guangzhou wellness and veneer timelines.',
+        checklist: ['Passport valid 6+ months', 'Return flight & hotel booking', 'Pre-arranged bilingual concierge pickup at CAN'],
+      },
+      TH: {
+        status: 'visa_free_30',
+        headline: 'Eligible: Permanent Mutual Visa-Free Entry (30 Days)',
+        badge: '✓ MUTUAL VISA-FREE (30 DAYS)',
+        summary: 'Thailand and China maintain mutual 30-day visa-free entry for ordinary passports, making short Guangzhou smile veneer or wellness checkup flights seamless.',
+        checklist: ['Passport valid 6+ months', 'Confirmed round-trip flight & accommodation', 'Pre-travel smile or checkup consultation summary'],
+      },
+      EU: {
+        status: 'visa_free_30',
+        headline: 'Eligible: 30-Day Visa-Free Entry (Major European Passports)',
+        badge: '✓ VISA-FREE UP TO 30 DAYS',
+        summary: 'Passports from France, Germany, Italy, Spain, Netherlands, Switzerland and other eligible European nations qualify for 30-day visa-free entry (verify current policy window before travel).',
+        checklist: ['Passport valid 6+ months', 'Confirmed onward/return flights & hotel reservation', 'Written itinerary & hospital appointment confirmation'],
+      },
+      JP: {
+        status: 'visa_free_30',
+        headline: 'Eligible: 30-Day Visa-Free Entry',
+        badge: '✓ VISA-FREE UP TO 30 DAYS',
+        summary: 'Japanese ordinary passport holders qualify for 30-day visa-free entry (verify active policy dates), easily covering 4–6 day dental or executive checkup visits.',
+        checklist: ['Passport valid 6+ months', 'Confirmed return ticket & hotel booking', 'Bilingual airport pickup arranged at CAN'],
+      },
+      KR: {
+        status: 'visa_free_30',
+        headline: 'Eligible: 30-Day Visa-Free Entry',
+        badge: '✓ VISA-FREE UP TO 30 DAYS',
+        summary: 'South Korean ordinary passport holders qualify for 30-day visa-free entry (verify active policy dates). Direct flights into Guangzhou Baiyun Airport (CAN).',
+        checklist: ['Passport valid 6+ months', 'Confirmed return flight & hotel confirmation', 'Alipay / WeChat Pay card linking before departure'],
+      },
+      AE: {
+        status: 'visa_free_30',
+        headline: 'Eligible: 30-Day Mutual Visa-Free Entry',
+        badge: '✓ MUTUAL VISA-FREE (30 DAYS)',
+        summary: 'UAE passport holders enjoy mutual 30-day visa-free access into China with direct Emirates/China Southern flights to Guangzhou.',
+        checklist: ['Passport valid 6+ months', 'Confirmed return flight & luxury hotel booking', 'Dietary preferences noted in advance with concierge'],
+      },
+      US: {
+        status: 'transit_240',
+        headline: 'Eligible: 240-Hour (10-Day) Visa-Free Transit via Guangzhou CAN',
+        badge: '✦ 240-HOUR (10-DAY) TRANSIT ELIGIBLE',
+        summary: 'US passport holders can stay up to 240 hours (10 full days) visa-free across Guangdong when transiting to a third country/region (e.g., US → Guangzhou → Hong Kong / Tokyo / Singapore). For direct round-trips or stays over 10 days, apply for an L/M visa.',
+        checklist: ['Confirmed onward ticket to a third country or region (including Hong Kong/Macau) within 240 hours', 'Entry via eligible port such as Guangzhou Baiyun (CAN) or Shenzhen', 'Hotel reservation & concierge written itinerary'],
+        countryLink: '/from/usa',
+      },
+      UK: {
+        status: 'transit_240',
+        headline: 'Eligible: 240-Hour (10-Day) Visa-Free Transit (Plus L-Visa Option)',
+        badge: '✦ 240-HOUR TRANSIT ELIGIBLE',
+        summary: 'UK citizens qualify for 240-hour (10-day) visa-free transit in Guangdong with a confirmed onward ticket to a third country/region (including Hong Kong). Direct UK ↔ Guangzhou round-trips require a standard visa.',
+        checklist: ['Confirmed onward ticket to a third region (e.g. Hong Kong/Singapore) within 240 hours', 'Passport valid 6+ months with blank page', 'Hotel booking & written clinic schedule'],
+      },
+      CA: {
+        status: 'transit_240',
+        headline: 'Eligible: 240-Hour (10-Day) Visa-Free Transit',
+        badge: '✦ 240-HOUR TRANSIT ELIGIBLE',
+        summary: 'Canadian citizens qualify for 240-hour (10-day) visa-free transit via Guangzhou CAN when flying onward to a third country/region (such as Hong Kong, Tokyo, or Seoul).',
+        checklist: ['Confirmed onward ticket to a third country/region within 240 hours', 'Passport valid 6+ months', 'Hotel confirmation & bilingual medical itinerary'],
+      },
+      RU: {
+        status: 'transit_240',
+        headline: '240-Hour Transit Eligible · Plus Dedicated Visa & Russia/CIS Concierge',
+        badge: '✦ RUSSIAN-ENGLISH SUPPORT AVAILABLE',
+        summary: 'Russian passport holders qualify for 240-hour visa-free transit on third-country itineraries, or standard L/medical visas for direct Moscow (SVO) ↔ Guangzhou (CAN) flights. We provide written hotel & itinerary invitation support plus Russian-English medical interpreters.',
+        checklist: ['Verify direct round-trip L-visa vs 240h third-country transit', 'Confirm Russian-English bilingual escort preference during booking', 'Review UnionPay / Alipay / cash payment guidance in advance'],
+        countryLink: '/from/russia',
+      },
+      ID: {
+        status: 'transit_240',
+        headline: 'Eligible: 240-Hour Visa-Free Transit or Standard L-Visa',
+        badge: '✦ 240H TRANSIT / L-VISA SUPPORT',
+        summary: 'Indonesian passport holders are included in China’s expanded 240-hour visa-free transit list for third-country routes, or may apply for a standard tourist visa for direct Jakarta ↔ Guangzhou round trips.',
+        checklist: ['Confirmed onward ticket if using 240h transit (e.g. via HK/SG)', 'Or standard Chinese L-visa for direct round-trip', 'We supply hotel & appointment confirmation letters'],
+      },
+      VN: {
+        status: 'standard_visa',
+        headline: 'Standard Tourist / Medical Visa Required (Fast Concierge Support)',
+        badge: 'DOCUMENT SUPPORT INCLUDED',
+        summary: 'Vietnamese passport holders generally apply for a Chinese tourist (L) visa prior to departure. Our concierge provides full hotel and clinic itinerary confirmations to streamline your application.',
+        checklist: ['Passport valid 6+ months', 'Written hotel & medical coordination confirmation from our desk', 'Round-trip flight reservation'],
+      },
+      PH: {
+        status: 'standard_visa',
+        headline: 'Standard Tourist / Medical Visa Required (Fast Concierge Support)',
+        badge: 'DOCUMENT SUPPORT INCLUDED',
+        summary: 'Philippine passport holders generally require a Chinese visa prior to travel. We provide clear written itinerary and accommodation documentation within 48 hours of consultation.',
+        checklist: ['Passport valid 6+ months', 'Chinese embassy/visa center appointment', 'Concierge itinerary & appointment letters'],
+      },
+      OTHER: {
+        status: 'standard_visa',
+        headline: 'Check Latest Bilateral Policy or Apply for Standard Visa',
+        badge: 'FREE CONCIERGE VERIFICATION',
+        summary: 'Over 50 countries qualify for China’s 30-day visa-free or 240-hour transit policies. Message our concierge with your passport nationality and we will verify your exact Guangzhou entry options free of charge.',
+        checklist: ['Passport valid 6+ months', 'Ask our concierge for latest NIA Guangzhou CAN entry verification', 'Written clinic/hotel documentation provided in 48 hours'],
+      },
+    };
+
+    const passportEl = document.getElementById('visaPassport') as HTMLSelectElement | null;
+    const durationEl = document.getElementById('visaDuration') as HTMLSelectElement | null;
+    const resultEl = document.getElementById('visaResult');
+
+    function renderVisa() {
+      if (!passportEl || !durationEl || !resultEl) return;
+      const code = passportEl.value;
+      const days = Number(durationEl.value);
+      const rule = RULES[code] || RULES.OTHER;
+
+      let durationNotice = '';
+      if (days > 30) {
+        durationNotice = 'Note: Stays over 30 days require an appropriate Chinese visa (L/S2/M) regardless of short-term visa-free waivers.';
+      } else if (days > 10 && rule.status === 'transit_240') {
+        durationNotice = 'Note: Your selected stay exceeds 10 days (240 hours), so a standard Chinese visa is recommended instead of 240-hour transit.';
+      }
+
+      const itemsHtml = rule.checklist.map((c) => `<li>${c}</li>`).join('');
+      const countryBtn = rule.countryLink
+        ? `<a class="btn btn-outline btn-sm" href="${rule.countryLink}">Open ${passportEl.options[passportEl.selectedIndex].text} Guide →</a>`
+        : '';
+
+      resultEl.innerHTML = `
+        <span class="badge ${rule.status === 'visa_free_30' ? 'badge-teal' : 'badge-gold'}" style="margin-bottom:10px;">${rule.badge}</span>
+        <h2 style="font-size:26px;margin-bottom:10px;">${rule.headline}</h2>
+        <p style="font-size:15px;color:var(--ink-70);margin-bottom:14px;">${rule.summary}</p>
+        ${durationNotice ? `<div style="background:#fff4ec;border:1px solid #f0b68d;color:#8a3810;padding:10px 14px;border-radius:10px;font-size:13.5px;margin-bottom:14px;"><strong>Stay Length Alert:</strong> ${durationNotice}</div>` : ''}
+        <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px;">Guangzhou Baiyun Airport (CAN) Arrival Checklist:</div>
+        <ul class="check-list" style="margin-bottom:18px;">${itemsHtml}</ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-cta btn-sm" href="/#match-form">Get Free Guangzhou Plan →</a>
+          ${countryBtn}
+        </div>
+      `;
+    }
+
+    passportEl?.addEventListener('change', renderVisa);
+    durationEl?.addEventListener('change', renderVisa);
+    renderVisa();
+  </script>
+</BaseLayout>

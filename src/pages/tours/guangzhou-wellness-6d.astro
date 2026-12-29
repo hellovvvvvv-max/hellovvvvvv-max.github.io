@@ -1,0 +1,369 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ConciergeMatchForm from '../../components/ConciergeMatchForm.astro';
+import { SITE, buildWhatsAppUrl } from '../../config/site';
+
+const waTour = buildWhatsAppUrl(
+  `Hello ${SITE.brandName}, I am interested in the 6-Day Guangzhou, Foshan & Shunde Executive Checkup + TCM Wellness Tour. Please share available dates and an itemized quote.`
+);
+
+const itinerary = [
+  {
+    day: 'DAY 01',
+    tag: 'Arrival Day',
+    title: 'Arrive in Guangzhou · VIP Chauffeur & Welcome Banquet',
+    image: '/images/wellness/arrival-guangzhou.webp',
+    meals: 'Breakfast: — · Lunch: — · Dinner: Authentic Cantonese Welcome Banquet',
+    note: 'Please refrain from eating or drinking after 22:00 to ensure accurate next-morning fasting lab results.',
+    slots: [
+      { time: 'Afternoon', title: 'Guangzhou Baiyun Airport (CAN) VIP Meet & Greet', desc: 'Private chauffeur awaiting with nameboard, smooth private transfer and assisted hotel check-in.' },
+      { time: 'Early Evening', title: 'Check-In: Four Points by Sheraton Guangzhou, Bai’E Tan', desc: 'Unwind by the Pearl River beside historic Shamian Island. Light rest advised prior to screening.' },
+      { time: 'Evening', title: 'Private Cantonese Welcome Dinner & Briefing', desc: 'Refined Cantonese hospitality while your coordinator reviews your personalized screening and wellness schedule.' },
+    ],
+  },
+  {
+    day: 'DAY 02',
+    tag: 'Medical + Heritage',
+    title: 'VIP Western Precision Screening · Old Xiguan Architecture',
+    image: '/images/wellness/hospital-vip.webp',
+    meals: 'Breakfast: Double Hotel Breakfast (Post-fasting) · Lunch & Dinner: Flexible / At Leisure',
+    note: 'VIP green channel at Foshan Fosun Chancheng Hospital with dedicated bilingual medical interpreter.',
+    slots: [
+      { time: '08:00–12:00', title: 'Comprehensive Western Precision Checkup', desc: 'Foshan Fosun Chancheng Hospital VIP channel — multi-system lab panels & diagnostic imaging with zero public queues.' },
+      { time: '12:00–13:30', title: 'Light Low-Sodium Cantonese Recovery Lunch', desc: 'Gentle nourishment and midday pause near the medical center.' },
+      { time: '14:00–15:30', title: 'Chen Clan Ancestral Hall (Guangdong Folk Art Museum)', desc: 'Masterpiece Lingnan wood carving, brick relief & ceramic sculpture (note: closed Tuesdays, reservation arranged).' },
+      { time: '15:45–19:30', title: 'Yongqing Fang Arcade Streets & Xiguan Evening', desc: 'Stroll Enning Road arcades, historic Xiguan residences, Cantonese Opera Art Museum, and authentic culinary alleys.' },
+    ],
+  },
+  {
+    day: 'DAY 03',
+    tag: 'TCM Restoration Day',
+    title: 'Senior TCM Master Consultation · Therapies & Medicinal Banquet',
+    image: '/images/wellness/tcm-consult.webp',
+    meals: 'Breakfast: Double Hotel Breakfast · Lunch: Light At Leisure · Dinner: Custom TCM Medicinal Banquet',
+    note: 'All TCM therapies and herbal formulas are individually tailored to your constitution and medical screening data.',
+    slots: [
+      { time: '09:00–11:30', title: 'TCM Constitution Assessment & Pulse Diagnosis', desc: 'Senior TCM physician integrates traditional observation and pulse reading with your Western checkup metrics.' },
+      { time: '11:30–14:00', title: 'Light Herbal Lunch & Restorative Quiet Time', desc: 'Unhurried recovery window designed to let your nervous system settle.' },
+      { time: '14:00–17:00', title: 'Personalized TCM Wellness Therapies', desc: 'Choose from dragon-fire moxibustion, classical acupuncture, or meridian tuina massage to restore circulation and balance.' },
+      { time: '18:30–20:00', title: 'Bespoke Medicinal Banquet (“Food as Medicine”)', desc: 'Herbal chef crafts gentle warming dishes matched to your personal TCM constitution profile.' },
+    ],
+  },
+  {
+    day: 'DAY 04',
+    tag: 'Medical + Culture',
+    title: 'Joint Western–TCM Report Debrief · Foshan Ancestral Temple Lion Dance',
+    image: '/images/wellness/lion-dance.webp',
+    meals: 'Breakfast: Double Hotel Breakfast · Lunch & Dinner: Curated Shunde & Lingnan Tiandi',
+    note: 'Receive official bilingual medical reports and long-term preventive guidance before afternoon Lingnan immersion.',
+    slots: [
+      { time: '09:00–11:30', title: '1-on-1 Joint Western & TCM Report Interpretation', desc: 'Line-by-line review of biomarkers plus integrated lifestyle and preventive plan with official bilingual reports.' },
+      { time: '12:00–13:30', title: 'Refined Shunde Homestyle Lunch', desc: 'Fresh, delicate Cantonese culinary traditions.' },
+      { time: '14:30–16:10', title: 'Foshan Ancestral Temple & Traditional Lion Dance', desc: 'Witness vibrant Southern Lion Dance (15:30–16:10, weather permitting) and centuries-old Lingnan carvings.' },
+      { time: '16:10–19:00', title: 'Ip Man Hall, Wong Fei-Hung Memorial & Lingnan Tiandi', desc: 'Explore China’s martial arts heritage followed by evening dining among blue-brick lanes.' },
+    ],
+  },
+  {
+    day: 'DAY 05',
+    tag: 'Garden & Gastronomy',
+    title: 'Qinghui Garden Heritage · Shunde UNESCO Gastronomy Discovery',
+    image: '/images/wellness/lingnan-garden.webp',
+    meals: 'Breakfast: Double Hotel Breakfast · Lunch & Dinner: Shunde Artisanal Tasting',
+    note: 'Optional evening Pearl River luxury cruise upon returning to Guangzhou.',
+    slots: [
+      { time: '09:00–10:40', title: 'Scenic Private Drive to Shunde Daliang', desc: 'Approx. 130 km private transfer through the Pearl River Delta.' },
+      { time: '11:00–12:20', title: 'Qinghui Garden (One of Guangdong’s Four Great Gardens)', desc: 'Ming-era scholar estate celebrated for Manchu stained-glass windows, koi courtyards, and serene boat pavilion.' },
+      { time: '12:20–15:00', title: 'Huagai Road & Jinbang Street Artisanal Stroll', desc: 'Taste freshly made Shunde double-skin milk custard, Lunjiao cake, Chencun rice noodles & browse local gifts.' },
+      { time: '16:00 onward', title: 'Return to Guangzhou Riverfront Hotel', desc: 'Relaxed evening with optional Pearl River night cruise.' },
+    ],
+  },
+  {
+    day: 'DAY 06',
+    tag: 'Farewell Day',
+    title: 'Unhurried Morning · Private Transfer to Guangzhou Baiyun Airport',
+    image: '/images/wellness/farewell-lounge.webp',
+    meals: 'Breakfast: Double Hotel Breakfast',
+    note: 'Recommended arrival at CAN 3 hours before international flights; private chauffeur schedules door-to-terminal drop-off.',
+    slots: [
+      { time: 'Morning', title: 'Sleep In & Leisurely Riverfront Breakfast', desc: 'Unhurried morning to pack bilingual health records and unwind.' },
+      { time: 'Midday', title: 'Flexible Curated Time', desc: 'Optional last-minute Cantonese wellness tea & souvenir shopping tailored to flight departure.' },
+      { time: 'Departure', title: 'Private VIP Airport Drop-Off (CAN)', desc: 'Seamless drop-off at Guangzhou Baiyun International Airport with 90-day remote concierge follow-up.' },
+    ],
+  },
+];
+
+const tourSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    name: '6-Day Guangzhou, Foshan & Shunde Executive Health Checkup & TCM Wellness Tour',
+    description:
+      'Private 6-day, 5-night luxury medical wellness itinerary combining VIP Western precision health checkups at Foshan Fosun Chancheng Hospital, senior TCM therapy, Five-Star-standard riverfront hospitality at Four Points by Sheraton Bai’E Tan, and Lingnan cultural heritage.',
+    touristType: 'International Medical & Wellness Travelers',
+    itinerary: {
+      '@type': 'ItemList',
+      numberOfItems: 6,
+      itemListElement: itinerary.map((d, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: `${d.day}: ${d.title}`,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Which hospital conducts the Western precision health checkup?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Screening is coordinated through the VIP green channel at Foshan Fosun Chancheng Hospital with bilingual medical interpreters, official bilingual reports, and 1-on-1 physician debriefing.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Are hospital checkup package fees included in the base concierge tour price?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Because each guest selects different diagnostic panels (cardiovascular, oncology markers, MRI/CT, or general executive tiers), hospital checkup package fees are quoted separately and transparently at hospital rates before travel.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`6-Day Guangzhou Executive Checkup & TCM Wellness Tour | ${SITE.brandName}`}
+  description="Private 6-day, 5-night Guangzhou, Foshan & Shunde medical wellness journey: VIP Western screening at Foshan Fosun Chancheng Hospital, senior TCM therapies, Four Points by Sheraton Bai’E Tan, and Lingnan heritage."
+  canonicalPath="/tours/guangzhou-wellness-6d"
+  ogImage="/images/wellness/hero-guangzhou.webp"
+  schema={tourSchema}
+  activeNav="checkup"
+>
+  <!-- Sub-Hero -->
+  <section class="page-hero">
+    <div class="hero-bg">
+      <img src="/images/wellness/hero-guangzhou.webp" alt="Guangzhou Pearl River medical wellness journey" />
+    </div>
+    <div class="container" style="position:relative;z-index:2;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><span>Checkup Tours</span><span>/</span><span style="color:#f3d79b;">Guangzhou 6-Day Wellness</span>
+      </nav>
+      <div class="grid-2" style="align-items:center;gap:38px;">
+        <div>
+          <span class="badge badge-dark" style="margin-bottom:16px;">★ Flagship Private Tour · 6 Days / 5 Nights</span>
+          <h1>Guangzhou · Foshan · Shunde Executive Checkup &amp; TCM Wellness</h1>
+          <p class="lead">
+            Where Western VIP precision diagnostics meet a thousand years of Lingnan Traditional Chinese Medicine, private chauffeur comfort, and serene Pearl River hospitality.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;">
+            <a class="btn btn-cta btn-lg" href="#inquiry">Request 48h Custom Quote →</a>
+            <a class="btn btn-wa btn-lg" href={waTour} target="_blank" rel="noopener" data-track-wa="tour-hero">WhatsApp Concierge</a>
+          </div>
+        </div>
+        <div class="hero-metrics" style="margin-top:0;">
+          <div class="hero-metric"><strong>06 Days</strong><span>Balanced medical &amp; cultural pace</span></div>
+          <div class="hero-metric"><strong>05 Nights</strong><span>Four Points by Sheraton Bai’E Tan</span></div>
+          <div class="hero-metric"><strong>1-on-1</strong><span>Bilingual medical escort &amp; chauffeur</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Core Highlights -->
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="sec-header-center reveal">
+        <span class="eyebrow">Four Signature Pillars</span>
+        <h2>Designed for guests who value both clinical rigor and cultural serenity.</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card reveal split-card">
+          <img src="/images/wellness/hospital-vip.webp" alt="Foshan Fosun Chancheng VIP screening" style="width:100%;height:100%;object-fit:cover;min-height:210px;" />
+          <div class="card-body">
+            <span class="badge badge-teal">01 · Western Diagnostics</span>
+            <h3 class="card-title" style="margin-top:10px;">VIP Precision Health Screening</h3>
+            <p class="card-desc">Foshan Fosun Chancheng Hospital VIP green channel — zero public queues, official bilingual lab &amp; imaging reports, and 1-on-1 specialist debriefing.</p>
+          </div>
+        </article>
+        <article class="card reveal split-card">
+          <img src="/images/wellness/tcm-consult.webp" alt="Senior TCM wellness consultation" style="width:100%;height:100%;object-fit:cover;min-height:210px;" />
+          <div class="card-body">
+            <span class="badge badge-gold">02 · Integrative TCM</span>
+            <h3 class="card-title" style="margin-top:10px;">Senior TCM Master &amp; Therapies</h3>
+            <p class="card-desc">Pulse &amp; constitution diagnosis cross-referenced with your lab data, followed by dragon-fire moxibustion, classical acupuncture, meridian tuina, and custom medicinal cuisine.</p>
+          </div>
+        </article>
+        <article class="card reveal split-card">
+          <img src="/images/wellness/lingnan-culture.webp" alt="Lingnan intangible cultural heritage" style="width:100%;height:100%;object-fit:cover;min-height:210px;" />
+          <div class="card-body">
+            <span class="badge badge-teal">03 · Lingnan Heritage</span>
+            <h3 class="card-title" style="margin-top:10px;">Authentic Intangible Heritage</h3>
+            <p class="card-desc">Private-paced visits to Chen Clan Ancestral Hall, Yongqing Fang arcades, Foshan Ancestral Temple Lion Dance, and Ming-era Qinghui Garden.</p>
+          </div>
+        </article>
+        <article class="card reveal split-card">
+          <img src="/images/wellness/medicinal-cuisine.webp" alt="Tailored Shunde and herbal gastronomy" style="width:100%;height:100%;object-fit:cover;min-height:210px;" />
+          <div class="card-body">
+            <span class="badge badge-gold">04 · Bespoke Gastronomy</span>
+            <h3 class="card-title" style="margin-top:10px;">Shunde Flavors &amp; Medicinal Banquet</h3>
+            <p class="card-desc">Tailored Cantonese and UNESCO-famed Shunde cuisine plus personalized herbal dining — adjusted smoothly for spice tolerance, allergens, and dietary needs.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Day-by-Day Interactive Timeline -->
+  <section class="section section-white" id="itinerary">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div>
+          <span class="eyebrow">Six-Day Private Itinerary</span>
+          <h2>Days 1–4 focus on medical restoration; Days 4–6 unfold Lingnan culture.</h2>
+        </div>
+        <a class="btn btn-outline" href="/tools/china-visa-checker">Verify 6-Day Visa-Free Fit →</a>
+      </div>
+
+      <div style="display:grid;gap:26px;">
+        {itinerary.map((d, idx) => (
+          <article class="card reveal split-card-itinerary" id={`day${idx + 1}`}>
+            <div style="position:relative;min-height:260px;overflow:hidden;">
+              <img src={d.image} alt={d.title} style="width:100%;height:100%;object-fit:cover;" loading="lazy" />
+              <span class="card-media-badge">{d.day} · {d.tag}</span>
+            </div>
+            <div class="card-body">
+              <h3 style="font-size:24px;margin-bottom:14px;">{d.title}</h3>
+              <div style="display:grid;gap:12px;margin-bottom:16px;">
+                {d.slots.map((slot) => (
+                  <div class="slot-row">
+                    <span style="font-size:12.5px;font-weight:800;color:var(--teal);" class="tabular">{slot.time}</span>
+                    <div>
+                      <strong style="font-size:14.8px;color:var(--ink);">{slot.title}</strong>
+                      <p style="font-size:13.8px;color:var(--ink-soft);margin-top:2px;">{slot.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;background:var(--ivory);padding:12px 14px;border-radius:10px;font-size:12.8px;color:var(--ink-70);">
+                <span><strong>Dining:</strong> {d.meals}</span>
+                <span style="color:var(--gold-deep);">✦ {d.note}</span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Riverfront Hospitality (Unified: Four Points by Sheraton Bai'E Tan) -->
+  <section class="section section-mist">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;gap:38px;">
+        <div class="card reveal" style="overflow:hidden;">
+          <img src="/images/wellness/hotel-baietan.webp" alt="Four Points by Sheraton Guangzhou Bai'E Tan" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="lazy" />
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">5-Night Riverfront Sanctuary</span>
+          <h2>Four Points by Sheraton Guangzhou, Bai’E Tan</h2>
+          <p class="lead">
+            Set gracefully along the Pearl River next to historic Shamian Island — offering calm morning water views, effortless access to Foshan and Xiguan, and daily double breakfast throughout all five nights.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin:20px 0;">
+            <span class="badge badge-teal">Pearl River Views</span>
+            <span class="badge badge-gold">Daily Double Breakfast Included</span>
+            <span class="badge badge-teal">Steps from Shamian Island</span>
+            <span class="badge badge-gold">International Card Friendly</span>
+          </div>
+          <p style="font-size:14px;color:var(--ink-soft);">
+            Upgrades to river-view suites or alternative luxury Guangzhou properties are available upon request during custom itinerary planning.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparent Inclusions vs Exclusions & Pre-Trip Tips -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="sec-header-center reveal">
+        <span class="eyebrow">Transparent Terms</span>
+        <h2>Clear Inclusions, Exclusions &amp; Practical Travel Notes</h2>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:36px;">
+        <div class="card reveal" style="padding:28px;border-top:4px solid var(--teal);">
+          <h3 style="margin-bottom:16px;color:var(--teal-dark);">✓ Included in Private Concierge Program</h3>
+          <ul class="check-list">
+            <li>Private VIP chauffeur transfers (airport pickup/drop-off + all 6 days of ground transport)</li>
+            <li>Dedicated bilingual companion &amp; professional hospital medical interpreter (English; Russian available for Russia/CIS departures)</li>
+            <li>5 nights accommodation at Four Points by Sheraton Guangzhou, Bai’E Tan with daily breakfast</li>
+            <li>VIP hospital checkup navigation, bilingual report coordination &amp; 1-on-1 expert debriefing</li>
+            <li>Senior TCM consultation &amp; personalized constitution assessment</li>
+            <li>Primary attraction tickets &amp; curated cultural experiences across Guangzhou, Foshan &amp; Shunde</li>
+            <li>Scheduled program highlight meals (Welcome Cantonese Banquet &amp; Custom TCM Medicinal Banquet)</li>
+            <li>Local travel accident coverage &amp; 90-day post-trip coordinator follow-up</li>
+          </ul>
+        </div>
+
+        <div class="card reveal" style="padding:28px;border-top:4px solid var(--cta);">
+          <h3 style="margin-bottom:16px;color:var(--cta);">— Quoted Transparently / Not Included</h3>
+          <ul class="check-list">
+            <li>International round-trip airfare &amp; visa fees (if applicable; check 30d/240h visa-free eligibility)</li>
+            <li>Hospital medical screening package fee — selected according to your age, gender &amp; clinical goals and billed transparently at hospital schedule</li>
+            <li>Optional add-on therapies, extra spa treatments, or self-guided meals during free leisure hours</li>
+            <li>Personal shopping &amp; expenses not listed in the confirmed written itinerary</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card reveal" style="padding:20px;">
+          <div style="font-size:12px;font-weight:800;color:var(--gold-deep);">TIP 01</div>
+          <h4 style="margin:6px 0;">Fasting Before Screening</h4>
+          <p style="font-size:13.5px;color:var(--ink-soft);">Please fast from food and beverages after 22:00 on Day 1 for accurate morning blood &amp; ultrasound panels.</p>
+        </div>
+        <div class="card reveal" style="padding:20px;">
+          <div style="font-size:12px;font-weight:800;color:var(--gold-deep);">TIP 02</div>
+          <h4 style="margin:6px 0;">Medical Disclosure</h4>
+          <p style="font-size:13.5px;color:var(--ink-soft);">Inform your coordinator in advance of chronic conditions, medications, allergies, or dietary restrictions.</p>
+        </div>
+        <div class="card reveal" style="padding:20px;">
+          <div style="font-size:12px;font-weight:800;color:var(--gold-deep);">TIP 03</div>
+          <h4 style="margin:6px 0;">Easy Payments</h4>
+          <p style="font-size:13.5px;color:var(--ink-soft);">Visa &amp; Mastercard work at major hotels and via Alipay/WeChat Pay. See our payment setup guide.</p>
+        </div>
+        <div class="card reveal" style="padding:20px;">
+          <div style="font-size:12px;font-weight:800;color:var(--gold-deep);">TIP 04</div>
+          <h4 style="margin:6px 0;">Gentle Customization</h4>
+          <p style="font-size:13.5px;color:var(--ink-soft);">All TCM therapies and herbal meals are calibrated gently to your personal comfort and tolerance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Inquiry -->
+  <section class="section section-dark" id="inquiry">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;gap:40px;">
+        <div>
+          <span class="eyebrow">Private Custom Proposal</span>
+          <h2 style="color:#fff;">Receive your itemized 6-Day Guangzhou Wellness plan within 48 hours.</h2>
+          <p class="lead">Share your preferred travel month, number of guests, and any health focus areas (cardiology, longevity, sleep, or TCM recovery). Zero commitment required.</p>
+          <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn btn-wa btn-lg" href={waTour} target="_blank" rel="noopener" data-track-wa="tour-bottom">WhatsApp Concierge →</a>
+            <a class="btn btn-outline-light btn-lg" href="/from/russia">Russian-Speaking Departure?</a>
+          </div>
+        </div>
+        <ConciergeMatchForm
+          formId="tourMatch"
+          compact={true}
+          defaultTopic="Interested in the 6-Day Guangzhou Executive Checkup + TCM Wellness Tour (Number of guests: 2, Preferred month: ...)"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
