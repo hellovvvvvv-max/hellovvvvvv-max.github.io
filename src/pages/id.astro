@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, buildWhatsAppUrl } from '../config/site';
+
+const waId = buildWhatsAppUrl(
+  `Halo ${SITE.brandName}, saya dari Indonesia ingin konsultasi veneer porselen 0.2mm / medical checkup VIP di Guangzhou, Tiongkok.`
+);
+
+const idSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Berapa biaya veneer porselen 0.2mm dan medical checkup VIP di Guangzhou dibanding Singapura?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Paket 16 veneer porselen ultra-tipis 0.2mm di Guangzhou berkisar $1,520–$5,100 USD (CNY 10,880–36,800), sedangkan medical checkup VIP eksekutif mulai $1,200–$4,500 USD—hemat sekitar 45%–70% dibandingkan rumah sakit swasta di Singapura.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Medical Checkup VIP & Veneer Gigi 0.2mm di Guangzhou Tiongkok (2026) | ${SITE.brandName}`}
+  description="Layanan pendampingan medis internasional di Guangzhou & Foshan untuk pasien Indonesia: Veneer porselen 0.2mm (16 gigi mulai ~$1,520 USD), Medical Checkup VIP + TCM 6 hari 5 malam, dan pendamping medis $399."
+  canonicalPath="/id"
+  lang="id"
+  schema={idSchema}
+  alternates={[
+    { hreflang: 'en', path: '/' },
+    { hreflang: 'id', path: '/id' },
+    { hreflang: 'ms', path: '/ms' },
+    { hreflang: 'zh', path: '/zh' },
+    { hreflang: 'th', path: '/th' },
+    { hreflang: 'vi', path: '/vi' },
+    { hreflang: 'ru', path: '/ru' },
+    { hreflang: 'ar', path: '/ar' },
+    { hreflang: 'ko', path: '/ko' },
+    { hreflang: 'ja', path: '/ja' },
+    { hreflang: 'x-default', path: '/' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="hero-bg"><img src="/images/wellness/arrival-guangzhou.webp" alt="Medical Checkup VIP dan Veneer Guangzhou Tiongkok" /></div>
+    <div class="container" style="position:relative;z-index:2;">
+      <nav class="breadcrumb"><a href="/">English</a><span>/</span><span style="color:#f3d79b;">Bahasa Indonesia</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">🇮🇩 Penerbangan Langsung Jakarta (CGK) → Guangzhou ~4.5 Jam · Transit Bebas Visa 240 Jam</span>
+      <h1>Medical Checkup VIP &amp; Veneer Porselen 0.2mm di Guangzhou, Tiongkok</h1>
+      <p class="lead">
+        Alternatif cerdas dari checkup Singapura dengan kedalaman rumah sakit Kelas 3A dan harga transparan tanpa markup broker. Veneer 0.2mm 16 gigi mulai ~$1,520 USD dan program Checkup VIP + TCM 6 hari 5 malam di hotel bintang 5.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+        <a class="btn btn-wa btn-lg" href={waId} target="_blank" rel="noopener">Konsultasi Gratis via WhatsApp →</a>
+        <button type="button" class="btn btn-gold btn-lg" data-open-modal="consult">Scan QR WhatsApp / WeChat</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card card-featured">
+          <div class="card-media"><img src="/images/veneers/hero-smile.webp" alt="Veneer 0.2mm Guangzhou" /><span class="card-media-badge">★ Selesai 4–6 Hari dalam 1 Trip</span></div>
+          <div class="card-body">
+            <h2 class="card-title">Veneer Porselen Ultra-Tipis 0.2mm (16 Gigi)</h2>
+            <p class="card-desc">Evaluasi foto senyum gratis via WhatsApp sebelum beli tiket. 4 kelas keramik transparan: Cast ~$1,520 · Platinum ~$2,480 · Enamel ~$3,720 · Glaze ~$5,100 USD termasuk uji coba langsung di depan cermin.</p>
+            <a class="btn btn-cta btn-sm" href="/treatments/porcelain-veneers">Lihat Detail &amp; Harga Veneer →</a>
+          </div>
+        </article>
+        <article class="card card-featured">
+          <div class="card-media"><img src="/images/wellness/hospital-vip.webp" alt="Medical Checkup VIP Foshan Guangzhou" /><span class="card-media-badge">★ 6 Hari 5 Malam · Privat VIP</span></div>
+          <div class="card-body">
+            <h2 class="card-title">Medical Checkup VIP + TCM &amp; Wisata Lingnan</h2>
+            <p class="card-desc">Jalur VIP RS Foshan Fosun Chancheng tanpa antre, laporan medis dwibahasa + diskusi dokter 1-on-1, terapi TCM autentik, 5 malam di Four Points by Sheraton Bai’E Tan, jemputan VIP bandara, dan opsi makanan Halal.</p>
+            <a class="btn btn-primary btn-sm" href="/tours/guangzhou-wellness-6d">Lihat Jadwal 6 Hari →</a>
+          </div>
+        </article>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a class="btn btn-outline btn-sm" href="/from/indonesia">Panduan Lengkap dari Indonesia →</a>
+        <a class="btn btn-outline btn-sm" href="/services/medical-escort">Pendamping Medis Dwibahasa ($399) →</a>
+        <a class="btn btn-outline btn-sm" href="/tools/cost-calculator">Kalkulator Penghematan Biaya →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -3,3 +3,5 @@ dist/
 .astro/
 .env
 .DS_Store
+offsite-articles/
+SOCIAL_MEDIA_HANDOFF.md

@@ -192,4 +192,233 @@ export const COUNTRIES: CountryLandingData[] = [
       },
     ],
   },
+  {
+    slug: 'uk',
+    name: 'United Kingdom',
+    flag: '🇬🇧',
+    currency: 'GBP',
+    flightInfo: 'Direct flights London Heathrow (LHR) → Guangzhou (CAN) ~12h 15m, or via Hong Kong + 47-min HSR',
+    visaSummary: '240-Hour (10-Day) Visa-Free Transit via CAN/HKG onward to a third country/region, or standard China L visa.',
+    veneerLocalRange: '£12,800 – £24,000 GBP (16 private Harley Street / UK porcelain veneers)',
+    checkupLocalRange: '£2,500 – £6,000 GBP (private screening; NHS waits often 8–20+ weeks)',
+    estimatedSavings: 'Save £10,000–£18,000+ GBP vs private UK clinics while skipping NHS queues',
+    languagesNote: 'Fluent English medical interpreters & structured bilingual reports for UK GPs.',
+    headline: 'Skip NHS Waits & Private UK Veneer Prices: Guangzhou Medical Wellness for UK Patients',
+    subheadline:
+      'Direct London–Guangzhou flights with 240-hour (10-day) visa-free transit eligibility. Half-day VIP hospital screening, 0.2mm porcelain veneers from ~$1,520 USD, and full English coordination.',
+    whyGuangzhou: [
+      'Private UK cosmetic dentistry typically charges £850–£1,500 per veneer; 16-piece 0.2mm porcelain packages in Guangzhou range from ~$1,520 to ~$5,100 USD (~£1,200–£4,000).',
+      'Bypass multi-month NHS diagnostic waitlists with a single-morning VIP screening at Foshan Fosun Chancheng Hospital or top Greater Bay Area centers.',
+      '240-hour visa-free transit allows UK passport holders routing London → Guangzhou → Hong Kong (or Singapore) to finish a complete 6-day care trip without a consular visa.',
+    ],
+    paymentAndLogistics: [
+      'UK Monzo, Revolut, Wise, and major Visa/Mastercard debit/credit cards link smoothly to Alipay and WeChat Pay.',
+      'Direct China Southern LHR–CAN flights or effortless Hong Kong Airport arrival plus 47-minute high-speed rail.',
+      'Written USD & CNY breakdown within 48 hours before booking flights.',
+    ],
+    faqs: [
+      {
+        q: 'Can British citizens use China’s 240-hour visa-free transit for dental veneers or a checkup?',
+        a: 'Yes, provided you enter via an eligible port such as Guangzhou Baiyun (CAN) and hold a confirmed onward ticket within 240 hours (10 days) to a third country or region—including Hong Kong or Macau.',
+      },
+      {
+        q: 'Are Guangzhou diagnostic reports accepted by UK private doctors or GPs?',
+        a: 'Partner VIP clinics provide standardized bilingual English/Chinese blood chemistry metrics, DICOM imaging files, and physician summaries that UK GPs can review directly.',
+      },
+    ],
+  },
+  {
+    slug: 'canada',
+    name: 'Canada',
+    flag: '🇨🇦',
+    currency: 'CAD',
+    flightInfo: 'Direct / 1-stop Pacific flights Vancouver (YVR) or Toronto (YYZ) → Guangzhou (CAN) or HKG',
+    visaSummary: '240-Hour (10-Day) Visa-Free Transit via CAN onward to a third country/region (incl. Hong Kong/Macau), or 10-year China visa.',
+    veneerLocalRange: 'CAD 24,000 – 42,000 (16 porcelain veneers in Toronto/Vancouver)',
+    checkupLocalRange: 'CAD 4,500 – 9,500 (private executive screening; public MRI/GI waits 3–8 months)',
+    estimatedSavings: 'Save CAD 18,000–32,000+ on veneers, implants & zero-wait MRI/endoscopy',
+    languagesNote: 'Fluent English, Mandarin & Cantonese coordinators tailored for Canadian guests.',
+    headline: 'Zero-Wait MRI, Executive Checkups & 0.2mm Veneers in Guangzhou for Canadians',
+    subheadline:
+      'Skip months-long provincial diagnostic waitlists and CAD $25,000+ dental bills. Complete comprehensive imaging, painless GI screening, or 16-tooth 0.2mm porcelain veneers in one 6-day Greater Bay Area trip.',
+    whyGuangzhou: [
+      'Complete painless gastroscopy/colonoscopy, cardiac CT, and full-body MRI within 1–2 days instead of waiting 4–9 months in provincial queues.',
+      'Full 16-piece 0.2mm porcelain veneers start around ~$1,520 USD (~CAD 2,100), saving 75%–85% compared to Vancouver or Toronto clinics.',
+      'Direct connections from YVR/YYZ via Guangzhou (CAN) or Hong Kong with 47-minute high-speed rail door-to-door pickup.',
+    ],
+    paymentAndLogistics: [
+      'Canadian Visa/Mastercard link cleanly to Alipay and WeChat Pay for zero-cash local transactions.',
+      'Private airport meet-and-greet at Guangzhou (CAN) or cross-border MPV from Hong Kong.',
+      '90-day post-visit remote coordinator follow-up once back in Canada.',
+    ],
+    faqs: [
+      {
+        q: 'Can Canadians use the 240-hour visa-free transit rule for a 6-day Guangzhou medical trip?',
+        a: 'Yes. Canadian passport holders entering Guangzhou Baiyun Airport (CAN) with a confirmed onward ticket within 240 hours (10 days) to a third country/region such as Hong Kong, Macau, Japan, or Singapore qualify for visa-free transit.',
+      },
+      {
+        q: 'Do you support Cantonese and Mandarin as well as English for Canadian families?',
+        a: 'Yes. Our Guangzhou and Foshan medical escorts are fluent in English, Mandarin, and Cantonese, making visits effortless for multi-generational Canadian families.',
+      },
+    ],
+  },
+  {
+    slug: 'new-zealand',
+    name: 'New Zealand',
+    flag: '🇳🇿',
+    currency: 'NZD',
+    flightInfo: '~11h direct flights Auckland (AKL) → Guangzhou Baiyun (CAN) via China Southern',
+    visaSummary: '30-Day Visa-Free Entry for New Zealand ordinary passport holders (confirm active policy window before flying).',
+    veneerLocalRange: 'NZD 25,000 – 44,000 (16 porcelain veneers in Auckland/Wellington)',
+    checkupLocalRange: 'NZD 4,800 – 9,500 (comprehensive private screening + specialist consults)',
+    estimatedSavings: 'Save NZD 20,000–35,000+ with direct Auckland–Guangzhou overnight flights',
+    languagesNote: 'Dedicated English medical coordinators & bilingual official diagnostic reports.',
+    headline: 'Direct From Auckland to Guangzhou: 30-Day Visa-Free Medical & Dental Care',
+    subheadline:
+      'One direct overnight flight from Auckland (AKL) straight into Guangzhou (CAN) with 30-day visa-free entry. Transparent 0.2mm porcelain veneers, Class 3A checkups, and Lingnan TCM wellness.',
+    whyGuangzhou: [
+      'Direct AKL → CAN flights eliminate layovers so you arrive rested with private airport pickup straight to Four Points by Sheraton Bai’E Tan.',
+      '30-day visa-free access gives generous time for dental veneers (4–6 days), implants, or our 6-day executive checkup + TCM journey.',
+      'Clear USD/CNY quotes issued within 48 hours—zero surprise private-hospital billing.',
+    ],
+    paymentAndLogistics: [
+      'NZ Visa/Mastercard and Wise cards work seamlessly via Alipay and WeChat Pay.',
+      'Bilingual medical escort accompanies you inside every consultation and pharmacy counter.',
+      'Digital DICOM scans and English lab summaries prepared for your New Zealand GP.',
+    ],
+    faqs: [
+      {
+        q: 'Do New Zealanders need a visa to travel to Guangzhou for dental veneers or a health checkup?',
+        a: 'New Zealand ordinary passport holders are eligible for China’s unilateral 30-day visa-free entry policy (always verify active dates and 6-month passport validity before departure).',
+      },
+    ],
+  },
+  {
+    slug: 'uae',
+    name: 'UAE & Middle East',
+    flag: '🇦🇪',
+    currency: 'AED / USD',
+    flightInfo: '~7h 45m direct flights Dubai (DXB) / Abu Dhabi (AUH) / Doha (DOH) → Guangzhou (CAN)',
+    visaSummary: '30-Day Visa-Free Entry for UAE & Qatar citizens; fast e-visa / 240h transit for eligible GCC residents.',
+    veneerLocalRange: 'AED 48,000 – 95,000 (16 ultra-thin porcelain veneers in Dubai/Abu Dhabi)',
+    checkupLocalRange: 'AED 14,000 – 32,000 (VIP executive screening + whole-body imaging)',
+    estimatedSavings: 'Save 60%–75% vs Dubai private medical hubs with 5-star riverfront hospitality',
+    languagesNote: 'Fluent English coordinators; Arabic-speaking medical escort available by advance request.',
+    headline: 'From Dubai, Abu Dhabi & GCC to Guangzhou: VIP Diagnostics & 0.2mm Veneers',
+    subheadline:
+      'Direct flights from Dubai (DXB) into Guangzhou (CAN) with 30-day visa-free entry for UAE citizens. Pair Canton Fair business trips or private family travel with Class 3A VIP screening and 0.2mm porcelain veneers.',
+    whyGuangzhou: [
+      'Guangzhou is the premier trade and hospitality gateway for GCC visitors, with direct Emirates and China Southern flights from DXB.',
+      'Halal-friendly dining options (Guangzhou has one of China’s oldest and richest halal culinary communities) and private VIP chauffeur service throughout your stay.',
+      '16-piece 0.2mm porcelain veneers ($1,520–$5,100 USD) and full VIP screenings with painless endoscopy ($2,500–$4,500 USD) at a fraction of Dubai private clinic fees.',
+    ],
+    paymentAndLogistics: [
+      'International Visa/Mastercard, Apple Pay via Alipay/WeChat Pay, and transparent bank/card payment guidance.',
+      'Female coordinator and privacy-first consultation arrangements available upon request.',
+      'Dedicated Arabic landing page available at /ar for GCC families.',
+    ],
+    faqs: [
+      {
+        q: 'Can you arrange Halal-conscious meals and female coordinators for UAE / GCC families?',
+        a: 'Yes. Guangzhou offers abundant authentic Halal restaurants near Bai’E Tan and Yuexiu, and our private itineraries customize all meals, hotel preferences, and female coordinator accompaniment in advance.',
+      },
+      {
+        q: 'Can I combine a Canton Fair business trip from Dubai with a 1-day VIP health checkup?',
+        a: 'Yes. We schedule half-day VIP green-channel screenings around your Pazhou exhibition calendar with private hotel pickup and bilingual physician debriefing.',
+      },
+    ],
+  },
+  {
+    slug: 'germany',
+    name: 'Germany & Europe',
+    flag: '🇩🇪',
+    currency: 'EUR',
+    flightInfo: 'Direct flights Frankfurt (FRA) / Amsterdam (AMS) / Paris (CDG) → Guangzhou (CAN) ~11h 30m',
+    visaSummary: '30-Day Visa-Free Entry for German, French, Italian, Spanish, Dutch & Swiss ordinary passports.',
+    veneerLocalRange: '€16,000 – €30,000 EUR (16 porcelain veneers in Germany/Switzerland)',
+    checkupLocalRange: '€3,500 – €7,500 EUR (executive private screening + whole-body MRI)',
+    estimatedSavings: 'Save €12,000–€24,000+ with 30-day visa-free entry across Western Europe',
+    languagesNote: 'Fluent English medical interpreters & international lab units (SI/conventional).',
+    headline: '30-Day Visa-Free Medical & Dental Travel From Germany & Europe to Guangzhou',
+    subheadline:
+      'Direct flights from Frankfurt, Paris, or Amsterdam into Guangzhou with zero visa paperwork for 30 days. Precision Class 3A diagnostics, 0.2mm porcelain veneers, and evidence-informed TCM recovery.',
+    whyGuangzhou: [
+      'Out-of-pocket porcelain veneers and dental implants in Germany and Switzerland routinely exceed €16,000–€30,000; Guangzhou 16-piece 0.2mm tiers run ~€1,400–€4,700.',
+      '30-day unilateral visa-free policy lets European travelers visit spontaneously for dental care, preventive MRI/CT screening, or Canton Fair business.',
+      'Direct hospital billing with official itemized receipts (Fapiao) and English medical summaries.',
+    ],
+    paymentAndLogistics: [
+      'European Visa/Mastercard link cleanly to Alipay and WeChat Pay before you board.',
+      'Private VIP airport pickup at Guangzhou Baiyun (CAN) straight to your riverfront 5-star hotel.',
+      'Transparent written itinerary and USD/CNY pricing within 48 hours.',
+    ],
+    faqs: [
+      {
+        q: 'Do German, French, Dutch, or Swiss citizens need a visa for a 6-day Guangzhou wellness trip?',
+        a: 'No. Ordinary passport holders from Germany, France, Italy, Spain, the Netherlands, Switzerland, and several other European nations currently enjoy 30-day visa-free entry to China.',
+      },
+    ],
+  },
+  {
+    slug: 'indonesia',
+    name: 'Indonesia',
+    flag: '🇮🇩',
+    currency: 'IDR / USD',
+    flightInfo: '~4h 50m direct flights Jakarta (CGK) / Bali (DPS) → Guangzhou (CAN)',
+    visaSummary: '240-Hour (10-Day) Visa-Free Transit (incl. routing via Hong Kong/Singapore) or standard tourist visa.',
+    veneerLocalRange: 'IDR 120M – 260M (16 premium veneers or Singapore medical checkup trips)',
+    checkupLocalRange: 'IDR 45M – 95M (comparable Singapore private hospital screenings)',
+    estimatedSavings: 'Save 40%–65% vs Singapore medical trips with Class 3A tertiary depth',
+    languagesNote: 'English, Mandarin & Cantonese coordinators; Bahasa Indonesia landing page at /id.',
+    headline: 'Jakarta & Surabaya to Guangzhou: Smarter Alternative to Singapore Checkups & Veneers',
+    subheadline:
+      'Direct 5-hour flights from Jakarta (CGK) to Guangzhou (CAN). Many Indonesian families who previously flew to Singapore or Penang now choose Guangzhou for faster VIP screening, 0.2mm veneers, and TCM care.',
+    whyGuangzhou: [
+      'Comprehensive VIP executive checkups ($1,200–$4,500 USD) cost 45%–60% less than comparable private Singapore packages while offering Class 3A hospital depth.',
+      '16-piece 0.2mm porcelain veneers start around ~$1,520 USD with live mirror trial-fit before final bonding.',
+      'Halal-conscious or Cantonese family dining customized for Indonesian travelers, plus dedicated airport-to-hospital chauffeur.',
+    ],
+    paymentAndLogistics: [
+      'Indonesian Visa/Mastercard link to Alipay/WeChat Pay; transparent pre-trip payment briefing.',
+      'Combine Guangzhou VIP checkup with Hong Kong or Macau on the same 240-hour visa-free transit routing.',
+      'Indonesian-language overview available at /id with direct WhatsApp consultation.',
+    ],
+    faqs: [
+      {
+        q: 'Why are Indonesian families comparing Guangzhou against Singapore for annual health checkups?',
+        a: 'Guangzhou offers direct flights from Jakarta, half-day VIP green-channel screening with painless endoscopy and CT/MRI, bilingual reports, and typical savings of 45%–60% compared to private Singapore executive checkup tiers.',
+      },
+    ],
+  },
+  {
+    slug: 'philippines',
+    name: 'Philippines',
+    flag: '🇵🇭',
+    currency: 'PHP / USD',
+    flightInfo: '~2h 30m direct flights Manila (MNL) → Guangzhou Baiyun (CAN)',
+    visaSummary: 'Standard Chinese tourist/medical visa (L/M) — full booking invitation support provided within 48h.',
+    veneerLocalRange: 'PHP 420,000 – 900,000 (16 ultra-thin porcelain veneers in Manila/BGC)',
+    checkupLocalRange: 'PHP 120,000 – 280,000 (executive imaging + painless endoscopy)',
+    estimatedSavings: 'Just 2.5 hours from Manila with Class 3A screening & master ceramic labs',
+    languagesNote: 'Fluent English medical interpreters & bilingual physician report debriefing.',
+    headline: '2.5 Hours From Manila to Guangzhou: 0.2mm Porcelain Veneers & VIP Checkups',
+    subheadline:
+      'One of the shortest international flights into China’s Greater Bay Area. Access Guangzhou’s top esthetic ceramic labs, Zhongshan Ophthalmic Center, and Foshan Fosun Chancheng VIP checkups with full English escort.',
+    whyGuangzhou: [
+      'Just 2.5 hours direct from Manila (MNL) into Guangzhou (CAN)—easy long-weekend or 5-day medical itinerary.',
+      'Transparent 16-piece 0.2mm porcelain veneer tiers ($1,520–$5,100 USD) and half-day VIP screening with bilingual physician debrief.',
+      'Dedicated English medical escort ($399 flat fee) handles registration, translation, and pharmacy navigation.',
+    ],
+    paymentAndLogistics: [
+      'GCash via Alipay+ and Philippine Visa/Mastercard work widely across Guangzhou.',
+      'Written hotel & itinerary confirmation documents supplied within 48 hours to streamline visa application.',
+      'Private VIP airport pickup and 90-day post-visit coordinator check-ins.',
+    ],
+    faqs: [
+      {
+        q: 'Can you provide hotel and itinerary documentation for Philippine travelers applying for a China visa?',
+        a: 'Yes. Once your itinerary is confirmed, our concierge supplies your full written schedule and partner booking details so your visa preparation is straightforward.',
+      },
+    ],
+  },
 ];

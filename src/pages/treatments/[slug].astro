@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ConciergeMatchForm from '../../components/ConciergeMatchForm.astro';
+import { SITE, buildWhatsAppUrl } from '../../config/site';
+import { PROCEDURES, type ProcedurePageData } from '../../data/procedures';
+
+export function getStaticPaths() {
+  return PROCEDURES.map((proc) => ({
+    params: { slug: proc.slug },
+    props: { proc },
+  }));
+}
+
+interface Props {
+  proc: ProcedurePageData;
+}
+
+const { proc } = Astro.props;
+const waProc = buildWhatsAppUrl(
+  `Hello ${SITE.brandName}, I am interested in ${proc.name} in China (${proc.chinaPriceUsd}). Please share a transparent 48-hour itemized plan.`
+);
+
+const procSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalProcedure',
+    name: proc.name,
+    description: proc.summary,
+    procedureType: proc.category,
+    howPerformed: `Coordinated at accredited Class 3A hospitals and partner centers across ${proc.recommendedCities.join(', ')}, China.`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: proc.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={`${proc.name} in China (2026 Cost & Hospital Guide) | ${SITE.brandName}`}
+  description={proc.summary}
+  canonicalPath={`/treatments/${proc.slug}`}
+  ogImage={proc.heroImage}
+  activeNav="checkup"
+  schema={procSchemas}
+>
+  <section class="page-hero">
+    <div class="hero-bg">
+      <img src={proc.heroImage} alt={proc.name} />
+    </div>
+    <div class="container" style="position:relative;z-index:2;">
+      <nav class="breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <span>Treatments</span><span>/</span>
+        <span style="color:#f3d79b;">{proc.name}</span>
+      </nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">{proc.category} · {proc.typicalStay}</span>
+      <h1>{proc.headline}</h1>
+      <p class="lead">{proc.summary}</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;">
+        <a class="btn btn-cta btn-lg" href="#proc-inquiry">Get Free 48-Hour Itemized Quote →</a>
+        <a class="btn btn-wa btn-lg" href={waProc} target="_blank" rel="noopener">WhatsApp Coordinator</a>
+        <a class="btn btn-outline-light btn-lg" href="/tools/cost-calculator">Calculate Net Savings</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2026 Cross-Border Cost Comparison Strip -->
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="grid-4" style="margin-bottom:32px;">
+        <div class="card card-featured" style="padding:22px;">
+          <div style="font-size:12px;font-weight:700;color:var(--teal);">CHINA CLASS 3A / VIP</div>
+          <div style="font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;">{proc.chinaPriceUsd}</div>
+          <div style="font-size:13px;color:var(--ink-soft);margin-top:4px;">{proc.chinaPriceCny}</div>
+        </div>
+        <div class="card" style="padding:22px;">
+          <div style="font-size:12px;font-weight:700;color:var(--ink-soft);">UNITED STATES</div>
+          <div style="font-size:20px;font-weight:700;margin-top:6px;">{proc.usPriceUsd}</div>
+          <div style="font-size:12.5px;color:var(--ink-soft);margin-top:4px;">Typical out-of-pocket</div>
+        </div>
+        <div class="card" style="padding:22px;">
+          <div style="font-size:12px;font-weight:700;color:var(--ink-soft);">SINGAPORE / AUSTRALIA</div>
+          <div style="font-size:20px;font-weight:700;margin-top:6px;">{proc.sgAuPriceUsd}</div>
+          <div style="font-size:12.5px;color:var(--ink-soft);margin-top:4px;">Private clinic benchmark</div>
+        </div>
+        <div class="card" style="padding:22px;">
+          <div style="font-size:12px;font-weight:700;color:var(--ink-soft);">THAILAND / TURKEY</div>
+          <div style="font-size:20px;font-weight:700;margin-top:6px;">{proc.thTrPriceUsd}</div>
+          <div style="font-size:12.5px;color:var(--ink-soft);margin-top:4px;">Medical travel benchmark</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="padding:28px;">
+          <span class="eyebrow">Clinical Highlights &amp; Coordination</span>
+          <h2 style="font-size:25px;margin-bottom:16px;">Why overseas patients coordinate this care in China</h2>
+          <ul class="check-list">
+            {proc.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" href={proc.relatedGuideHref}>{proc.relatedGuideLabel}</a>
+            <a class="btn btn-outline btn-sm" href="/services/medical-escort">Add $399 Bilingual Escort</a>
+          </div>
+        </div>
+
+        <div class="card" style="padding:28px;">
+          <span class="eyebrow">Recommended Medical Hubs</span>
+          <h2 style="font-size:25px;margin-bottom:16px;">Step-by-Step International Pathway ({proc.typicalStay})</h2>
+          <div style="display:grid;gap:14px;">
+            {proc.steps.map((s) => (
+              <div style="border-left:3px solid var(--teal);padding-left:14px;">
+                <div style="font-size:12px;font-weight:700;color:var(--teal);">{s.day} · {s.title}</div>
+                <p style="font-size:13.8px;color:var(--ink-soft);margin-top:3px;">{s.detail}</p>
+              </div>
+            ))}
+          </div>
+          <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;">
+            {proc.recommendedCities.map((c) => (
+              <a class="chip" href={`/cities/${c.toLowerCase()}`}>{c} Hub →</a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-white">
+    <div class="container" style="max-width:860px;">
+      <div class="sec-header-center">
+        <span class="eyebrow">Common Clinical &amp; Logistics Questions</span>
+        <h2>{proc.name} FAQ</h2>
+      </div>
+      <div class="faq-list">
+        {proc.faqs.map((f, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{f.q}</summary>
+            <div class="faq-body">{f.a}</div>
+          </details>
+        ))}
+      </div>
+      <div style="margin-top:28px;text-align:center;">
+        <a class="btn btn-outline" href="/aeo-seo">View All 2026 Transparent Pricing Benchmarks →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inquiry -->
+  <section class="section section-dark" id="proc-inquiry">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;gap:40px;">
+        <div>
+          <span class="eyebrow">Free 48-Hour Written Plan</span>
+          <h2 style="color:#fff;">Request a transparent {proc.name} quote</h2>
+          <p class="lead">
+            Share your preferred travel dates, origin country, and any prior scans or reports. DAOPANDATOURING CARE coordinates licensed Class 3A hospital options with itemized USD &amp; CNY billing and zero obligation.
+          </p>
+        </div>
+        <ConciergeMatchForm
+          formId={`proc-${proc.slug}`}
+          compact={true}
+          defaultTopic={`Interested in ${proc.name} (${proc.chinaPriceUsd}). Please share recommended hospitals and an itemized USD/CNY plan.`}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

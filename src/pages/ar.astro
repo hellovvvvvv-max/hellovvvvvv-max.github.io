@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, buildWhatsAppUrl } from '../config/site';
+
+const waAr = buildWhatsAppUrl(
+  `Hello ${SITE.brandName}, مرحباً، أرغب في الاستفسار عن فينير البورسلين 0.2mm أو الفحص الطبي الشامل VIP في قوانغتشو بالصين.`
+);
+
+const arSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'كم تكلفة فينير البورسلين فائق النحافة 0.2mm في قوانغتشو بالصين؟',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'تتراوح أسعار 16 قطعة من فينير البورسلين 0.2mm في قوانغتشو بشفافية كاملة بين 1,520 دولار أمريكي (CNY 10,880) و5,100 دولار أمريكي (CNY 36,800) حسب فئة السيراميك، بوفورات تصل إلى 65%–75% مقارنة بعيادات دبي أو أوروبا، وتنجز خلال 4 إلى 6 أيام في رحلة واحدة.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'هل تتوفر خيارات طعام حلال ومرافق طبي للمسافرين من الإمارات والخليج؟',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'نعم، تضم قوانغتشو خيارات واسعة من المطاعم الحلال الأصيلة، كما نوفر خدمة تنسيق طبية خاصة مع مترجم طبي ومرافقات نسائيات عند الطلب المسبق.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`السياحة العلاجية وفينير 0.2mm والفحص الطبي VIP في قوانغتشو الصين (2026) | ${SITE.brandName}`}
+  description="خدمة تنسيق طبي فاخرة في قوانغتشو وفوشان للمسافرين من الإمارات والسعودية وقطر والخليج: فينير بورسلين 0.2mm (16 سن ابتداءً من $1,520 USD)، فحص طبي شامل VIP، برنامج استشفاء 6 أيام، ومرافق طبي $399."
+  canonicalPath="/ar"
+  lang="ar"
+  schema={arSchema}
+  alternates={[
+    { hreflang: 'en', path: '/' },
+    { hreflang: 'ar', path: '/ar' },
+    { hreflang: 'zh', path: '/zh' },
+    { hreflang: 'ru', path: '/ru' },
+    { hreflang: 'th', path: '/th' },
+    { hreflang: 'ms', path: '/ms' },
+    { hreflang: 'vi', path: '/vi' },
+    { hreflang: 'id', path: '/id' },
+    { hreflang: 'ko', path: '/ko' },
+    { hreflang: 'ja', path: '/ja' },
+    { hreflang: 'x-default', path: '/' },
+  ]}
+>
+  <div dir="rtl" style="text-align:right;">
+    <section class="page-hero">
+      <div class="hero-bg"><img src="/images/wellness/hero-guangzhou.webp" alt="السياحة العلاجية والفحص الطبي VIP في قوانغتشو الصين" /></div>
+      <div class="container" style="position:relative;z-index:2;">
+        <nav class="breadcrumb"><a href="/">English</a><span>/</span><span style="color:#f3d79b;">العربية (الإمارات والخليج)</span></nav>
+        <span class="badge badge-dark" style="margin-bottom:14px;">🇦🇪 🇸🇦 🇶🇦 دخول بدون تأشيرة لمدة 30 يوماً لمواطني الإمارات وقطر · رحلات مباشرة إلى قوانغتشو</span>
+        <h1>فينير البورسلين 0.2mm والفحص الطبي الشامل VIP في قوانغتشو، الصين</h1>
+        <p class="lead">
+          تنسيق طبي خاص وشفاف في كبرى مستشفيات الدرجة الأولى (Class 3A) في قوانغتشو وفوشان — مثالي لزوار معرض كانتون والمسافرين من دبي والرياض والدوحة. خطة مكتوبة ومفصلة خلال 48 ساعة، طعام حلال متوفر، واستقبال خاص من المطار.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+          <a class="btn btn-wa btn-lg" href={waAr} target="_blank" rel="noopener">استشارة مجانية عبر واتساب ←</a>
+          <button type="button" class="btn btn-gold btn-lg" data-open-modal="consult">مسح رمز واتساب / ويتشات</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ivory">
+      <div class="container">
+        <div class="grid-2">
+          <article class="card card-featured">
+            <div class="card-media"><img src="/images/veneers/hero-smile.webp" alt="فينير 0.2mm في قوانغتشو" /><span class="card-media-badge">★ 4–6 أيام في رحلة واحدة</span></div>
+            <div class="card-body">
+              <h2 class="card-title">فينير بورسلين فائق النحافة 0.2mm (16 سن)</h2>
+              <p class="card-desc">تقييم مبدئي مجاني بالصور عبر واتساب قبل حجز السفر. 4 فئات سيراميك شفافة: Cast ~$1,520 · Platinum ~$2,480 · Enamel ~$3,720 · Glaze ~$5,100 USD مع تجربة مباشرة أمام المرآة قبل التثبيت النهائي.</p>
+              <a class="btn btn-cta btn-sm" href="/treatments/porcelain-veneers">تفاصيل الأسعار وتصميم الابتسامة ←</a>
+            </div>
+          </article>
+          <article class="card card-featured">
+            <div class="card-media"><img src="/images/wellness/hospital-vip.webp" alt="فحص طبي شامل VIP قوانغتشو" /><span class="card-media-badge">★ 6 أيام / 5 ليالٍ VIP</span></div>
+            <div class="card-body">
+              <h2 class="card-title">فحص طبي شامل VIP + طب صيني تقليدي وإقامة 5 نجوم</h2>
+              <p class="card-desc">مسار VIP سريع بدون انتظار في مستشفى Foshan Fosun Chancheng، تقارير طبية ثنائية اللغة، جلسة مناقشة فردية مع الطبيب، إقامة 5 ليالٍ في فندق Four Points by Sheraton Bai’E Tan مع سيارة خاصة وطعام حلال حسب الطلب.</p>
+              <a class="btn btn-primary btn-sm" href="/tours/guangzhou-wellness-6d">استعرض برنامج الـ 6 أيام ←</a>
+            </div>
+          </article>
+        </div>
+        <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="btn btn-outline btn-sm" href="/from/uae">دليل السفر العلاجي من الإمارات والخليج ←</a>
+          <a class="btn btn-outline btn-sm" href="/services/medical-escort">خدمة المرافق والمترجم الطبي ($399) ←</a>
+          <a class="btn btn-outline btn-sm" href="/tools/cost-calculator">حاسبة التوفير الطبية ←</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, buildWhatsAppUrl } from '../config/site';
+
+const waJa = buildWhatsAppUrl(
+  `Hello ${SITE.brandName}, 日本から広州VIP人間ドック・0.2mmポーセレンベニアについて無料相談を希望します。`
+);
+
+const jaSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '日本人が広州でVIP人間ドックや0.2mmポーセレンベニアを受ける場合の費用と滞在日数は？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '0.2mm超薄型ポーセレンベニア（16本）は$1,520〜$5,100 USD（CNY 10,880〜36,800）で4〜6日滞在、VIP精密人間ドック（無痛内視鏡・CT/MRI含む）は$1,200〜$4,500 USDです。日本パスポートは30日間ビザ免除対象です。',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`広州VIP人間ドック・0.2mmポーセレンベニア医療渡航ガイド（30日ビザ免除） | ${SITE.brandName}`}
+  description="日本からの広州・仏山医療ツーリズム＆コンシェルジュ：30日ビザ免除・直行便約4.5時間。0.2mmポーセレンベニア16本約$1,520 USD〜、VIP精密人間ドック＋中医学ウェルネス6日間、医療通訳同行$399。"
+  canonicalPath="/ja"
+  lang="ja"
+  schema={jaSchema}
+  alternates={[
+    { hreflang: 'en', path: '/' },
+    { hreflang: 'ja', path: '/ja' },
+    { hreflang: 'ko', path: '/ko' },
+    { hreflang: 'zh', path: '/zh' },
+    { hreflang: 'ru', path: '/ru' },
+    { hreflang: 'th', path: '/th' },
+    { hreflang: 'ms', path: '/ms' },
+    { hreflang: 'vi', path: '/vi' },
+    { hreflang: 'ar', path: '/ar' },
+    { hreflang: 'id', path: '/id' },
+    { hreflang: 'x-default', path: '/' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="hero-bg"><img src="/images/wellness/arrival-guangzhou.webp" alt="広州VIP人間ドックとポーセレンベニア" /></div>
+    <div class="container" style="position:relative;z-index:2;">
+      <nav class="breadcrumb"><a href="/">English</a><span>/</span><span style="color:#f3d79b;">日本語 (Japan)</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">🇯🇵 日本パスポート30日ビザ免除 · 東京/大阪 → 広州(CAN) 直行約4.5時間</span>
+      <h1>広州VIP精密人間ドック・中医学養生＆0.2mmポーセレンベニア</h1>
+      <p class="lead">
+        48時間以内にUSD・CNY併記の明朗見積りをご提示。中国トップクラスの三甲病院VIPレーンでの半日精密検診から、歯質保存を重視した0.2mmセラミックベニア（16本約$1,520 USD〜）まで専任コーディネーターがご案内します。
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+        <a class="btn btn-wa btn-lg" href={waJa} target="_blank" rel="noopener">WhatsAppで無料相談 →</a>
+        <button type="button" class="btn btn-gold btn-lg" data-open-modal="consult">WhatsApp / WeChat QRを表示</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card card-featured">
+          <div class="card-media"><img src="/images/veneers/hero-smile.webp" alt="0.2mmポーセレンベニア広州" /><span class="card-media-badge">★ 4〜6日間の1回渡航で完結</span></div>
+          <div class="card-body">
+            <h2 class="card-title">0.2mm超薄型ポーセレンベニア（16本セット）</h2>
+            <p class="card-desc">渡航前に写真で無料一次評価。4段階の透明価格：Cast ~$1,520 · Platinum ~$2,480 · Enamel ~$3,720 · Glaze ~$5,100 USD。最終装着前の鏡面試適付き。</p>
+            <a class="btn btn-cta btn-sm" href="/treatments/porcelain-veneers">ベニア詳細・4段階価格を見る →</a>
+          </div>
+        </article>
+        <article class="card card-featured">
+          <div class="card-media"><img src="/images/wellness/hospital-vip.webp" alt="広州仏山VIP人間ドック" /><span class="card-media-badge">★ 5泊6日・プライベートVIP</span></div>
+          <div class="card-body">
+            <h2 class="card-title">VIP精密人間ドック＋本格中医学＆嶺南ウェルネス</h2>
+            <p class="card-desc">仏山復星禅城病院VIPグリーンレーンでの半日精密検査＋バイリンガル報告書＆医師個別解説、中医学脈診・灸ケア、5つ星ホテル5泊、専用車送迎付き。</p>
+            <a class="btn btn-primary btn-sm" href="/tours/guangzhou-wellness-6d">6日間の全日程を見る →</a>
+          </div>
+        </article>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a class="btn btn-outline btn-sm" href="/guides/china-vs-south-korea-japan-medical-checkup-2026">中国 vs 日本 vs 韓国 人間ドック比較 →</a>
+        <a class="btn btn-outline btn-sm" href="/services/medical-escort">医療通訳同行サービス（$399） →</a>
+        <a class="btn btn-outline btn-sm" href="/tools/cost-calculator">費用比較シミュレーター →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

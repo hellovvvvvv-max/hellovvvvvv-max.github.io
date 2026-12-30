@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
+import { PROCEDURES } from '../data/procedures';
+import { COUNTRIES } from '../data/countries';
 
 const directAnswers = [
   {
@@ -135,7 +137,7 @@ const aeoSchema = {
       </div>
 
       <!-- Concise Q&A Blocks -->
-      <div style="display:grid;gap:20px;">
+      <div style="display:grid;gap:20px;margin-bottom:44px;">
         {directAnswers.map((item) => (
           <article class="card" style="padding:26px;">
             <h2 style="font-size:22px;margin-bottom:10px;">{item.q}</h2>
@@ -143,6 +145,42 @@ const aeoSchema = {
             <a class="btn btn-outline btn-sm" href={item.link}>{item.linkLabel} →</a>
           </article>
         ))}
+      </div>
+
+      <!-- Structured Crawl Hub: All 11 Treatment Pages & 12 Origin Country Pages -->
+      <div class="grid-2">
+        <div class="card" style="padding:26px;">
+          <span class="eyebrow">All 11 Procedure Pricing Hubs</span>
+          <h2 style="font-size:22px;margin-bottom:14px;">Transparent 2026 Treatment Guides</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a class="chip" href="/treatments/porcelain-veneers">0.2mm Porcelain Veneers →</a>
+            {PROCEDURES.map((p) => (
+              <a class="chip" href={`/treatments/${p.slug}`}>{p.name} →</a>
+            ))}
+          </div>
+        </div>
+        <div class="card" style="padding:26px;">
+          <span class="eyebrow">12 Origin Country Pathways &amp; 10 Languages</span>
+          <h2 style="font-size:22px;margin-bottom:14px;">Tailored Flights, Visa &amp; Cost Guides</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            {COUNTRIES.map((c) => (
+              <a class="chip" href={`/from/${c.slug}`}>{c.flag} {c.name} →</a>
+            ))}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);">
+            <a class="chip" href="/zh">中文</a>
+            <a class="chip" href="/zh/medical-escort">中文医疗陪诊</a>
+            <a class="chip" href="/ru">Русский</a>
+            <a class="chip" href="/ru/porcelain-veneers">Виниры 0.2 мм (RU)</a>
+            <a class="chip" href="/ar">العربية</a>
+            <a class="chip" href="/th">ภาษาไทย</a>
+            <a class="chip" href="/ms">Melayu</a>
+            <a class="chip" href="/id">Indonesia</a>
+            <a class="chip" href="/vi">Tiếng Việt</a>
+            <a class="chip" href="/ko">한국어</a>
+            <a class="chip" href="/ja">日本語</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>

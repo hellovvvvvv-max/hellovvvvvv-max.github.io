@@ -127,17 +127,23 @@ export const SITE = {
     ],
   },
 
-  // 语种导航标识（6 大语种入口 + 客源国页）
+  // 语种导航标识（10 大语种入口 + 核心客源国页）
   languages: [
     { code: 'en', label: 'English (Global)', href: '/' },
     { code: 'zh', label: '中文 (新加坡/大马/海外华人)', href: '/zh' },
     { code: 'ru', label: 'Русский (Россия / СНГ)', href: '/ru' },
+    { code: 'ar', label: 'العربية (UAE / GCC)', href: '/ar' },
     { code: 'th', label: 'ภาษาไทย (Thailand)', href: '/th' },
     { code: 'ms', label: 'Bahasa Melayu (Malaysia)', href: '/ms' },
+    { code: 'id', label: 'Bahasa Indonesia', href: '/id' },
     { code: 'vi', label: 'Tiếng Việt (Vietnam)', href: '/vi' },
+    { code: 'ko', label: '한국어 (Korea)', href: '/ko' },
+    { code: 'ja', label: '日本語 (Japan)', href: '/ja' },
     { code: 'sg', label: '🇸🇬 From Singapore', href: '/from/singapore' },
     { code: 'au', label: '🇦🇺 From Australia', href: '/from/australia' },
+    { code: 'uk', label: '🇬🇧 From United Kingdom', href: '/from/uk' },
     { code: 'us', label: '🇺🇸 From United States', href: '/from/usa' },
+    { code: 'ae', label: '🇦🇪 From UAE & GCC', href: '/from/uae' },
   ],
 
   disclaimerShort:
