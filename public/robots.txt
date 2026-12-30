@@ -14,4 +14,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://hellovvvvvv-max.github.io/sitemap-index.xml
+Sitemap: https://daopanda.vercel.app/sitemap-index.xml

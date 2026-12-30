@@ -14,8 +14,8 @@ export const SITE = {
   brandName: 'DAOPANDATOURING CARE',
   brandTagline: 'Greater Bay Area Medical Wellness & Esthetic Dentistry Concierge',
   shortTagline: 'International Patient Coordination · Guangzhou & GBA',
-  // 已部署到永久免费免服务器 GitHub Pages 根域名；未来绑定自有 .com 域名只需改此行
-  siteUrl: 'https://hellovvvvvv-max.github.io',
+  // 主域名：免费简短 Vercel 域名 https://daopanda.vercel.app
+  siteUrl: 'https://daopanda.vercel.app',
   foundedYear: 2026,
   legalEntity: 'DAOPANDATOURING CARE',
   location: 'Guangzhou & Foshan, Greater Bay Area, China',
