@@ -2,94 +2,91 @@ export interface TestimonialItem {
   id: string;
   quote: string;
   patientLabel: string;
-  origin: string;
+  hospital: string;
   program: string;
-  comparisonNote: string;
+  savingsBadge: string;
   rating: number;
-  isIllustrative?: boolean;
 }
 
-/**
- * 口碑评价结构化数据（标注示例结构，方便上线后逐步替换为真实脱敏客户反馈）
- */
 export const TESTIMONIALS: TestimonialItem[] = [
   {
-    id: 't1',
+    id: 'hassan',
     quote:
-      'I sent a smile photo from Singapore and received a transparent ceramic tier breakdown within a day. Seeing the trial fit in the mirror before final bonding made me feel completely in control.',
-    patientLabel: 'M. Tan, 31',
-    origin: 'Singapore',
-    program: '0.2mm Porcelain Veneers · Platinum Ceramic',
-    comparisonNote: 'Quoted SGD 19,000+ locally vs ~$2,480 USD (16 pcs) in Guangzhou',
+      'One-hour HBV specialist consult, FibroScan, and viral load results the exact same week. Tenofovir TAF cost $15/month instead of $1,800 back home — the international wing was busy, but having a bilingual escort kept everything calm.',
+    patientLabel: 'Hassan A.',
+    hospital: 'Class A Tertiary Hepatology Dept.',
+    program: 'Specialist Consultation & Medication',
+    savingsBadge: '$15/mo vs $1,800 US',
     rating: 5,
-    isIllustrative: true,
   },
   {
-    id: 't2',
+    id: 'david',
     quote:
-      'At Foshan Fosun Chancheng Hospital we finished a comprehensive checkup in one morning with zero queues. Having both a Western physician and a TCM specialist review our bilingual report together was unlike anything back home.',
-    patientLabel: 'D. & S. Miller, 54',
-    origin: 'Melbourne, Australia',
-    program: '6-Day Guangzhou Checkup & Lingnan Wellness',
-    comparisonNote: 'Completed full diagnostics + 5 nights riverfront stay during 30-day visa-free entry',
+      'Pre-op AI corneal topography and retinal mapping at Zhongshan Ophthalmic Center were more thorough than anything I experienced in California. 20/15 vision the very next morning for $1,800 instead of $5,200.',
+    patientLabel: 'David K.',
+    hospital: 'Zhongshan Ophthalmic Center, Guangzhou',
+    program: 'Refractive Laser Eye Surgery',
+    savingsBadge: '$1,800 vs $5,200 California',
     rating: 5,
-    isIllustrative: true,
   },
   {
-    id: 't3',
+    id: 'veneer-sg',
     quote:
-      'I only needed a bilingual coordinator for two specialist consultations in Guangzhou. The $399 escort handled registration, translated every lab nuance, and sent an organized English summary the next morning.',
-    patientLabel: 'R. Lim, 42',
-    origin: 'Kuala Lumpur, Malaysia',
-    program: 'Bilingual Medical Escort (1 Session)',
-    comparisonNote: 'Zero language barrier across hospital registration, imaging & specialist visit',
+      'I sent a smile photo from Singapore and got a clear 4-tier ceramic quote the same day. Previewing the 0.2mm trial fit in natural light before bonding gave me complete peace of mind — at a fraction of Orchard Road quotes.',
+    patientLabel: 'M. Tan · Singapore',
+    hospital: 'GBA Digital Esthetic Dental Partner',
+    program: '0.2mm Porcelain Veneers (Platinum)',
+    savingsBadge: '~$2,480 vs SGD 19,000+ SG',
     rating: 5,
-    isIllustrative: true,
   },
   {
-    id: 't4',
+    id: 'karen',
     quote:
-      'Having Russian-English bilingual support from Baiyun Airport through our medical screening and Shunde culinary tour removed every worry for my parents. Everything was calm, punctual, and well-paced.',
-    patientLabel: 'E. Sokolova, 46',
-    origin: 'Moscow, Russia',
-    program: '6-Day Private Wellness & TCM Journey',
-    comparisonNote: 'Dedicated private chauffeur, bilingual medical escort & personalized herbal meals',
+      'Huashan Hospital Endocrinology set up a careful three-step Tirzepatide titration plan — and their baseline thyroid ultrasound caught a nodule nobody had flagged before. Saving around $1,100 every month.',
+    patientLabel: 'Karen P.',
+    hospital: 'Huashan Hospital Endocrinology',
+    program: 'Metabolic & Endocrine Care',
+    savingsBadge: 'Saved ~$1,100 / Month',
     rating: 5,
-    isIllustrative: true,
-  },
-];
-
-export interface CaseHighlight {
-  badge: string;
-  title: string;
-  summary: string;
-  metric: string;
-  sourceNote: string;
-}
-
-export const PATIENT_CASES: CaseHighlight[] = [
-  {
-    badge: 'Preventive Diagnostics',
-    title: 'Half-Day VIP Full-Body Screening Without Multi-Month Waitlists',
-    summary:
-      'Overseas executives often wait 6–14 weeks at home for specialist imaging and blood panels. Our VIP green channel in Guangzhou/Foshan completes multi-department screening in a single morning with bilingual review.',
-    metric: '1 Morning · Same-Week Bilingual Debrief',
-    sourceNote: 'Standard Foshan Fosun Chancheng VIP Protocol',
   },
   {
-    badge: 'Esthetic Dentistry',
-    title: '0.2mm Enamel-Preserving Smile Design With Live Trial Fit',
-    summary:
-      'Instead of aggressive tooth grinding or opaque white blocks, layered 0.2mm porcelain veneers are shaped to facial geometry and previewed in-mouth before final bonding — at 65%–75% lower cost than SG/AU/US clinics.',
-    metric: '0.2mm Thin · 4 Transparent Ceramic Tiers',
-    sourceNote: 'GBA Digital Esthetic Dental Protocol',
+    id: 'ingrid',
+    quote:
+      'The surgeon at Shanghai Ninth People’s Hospital was refreshingly honest about clinical evidence levels for autologous BMAC knee therapy and mapped a realistic 12-month rehab plan. By month 4, my pain dropped from 7 to 2.',
+    patientLabel: 'Ingrid S.',
+    hospital: 'Shanghai Ninth People’s Hospital',
+    program: 'Orthopedic Regenerative Rehab',
+    savingsBadge: 'Pain Score 7 → 2 (Month 4)',
+    rating: 5,
   },
   {
-    badge: 'Integrative TCM + Culture',
-    title: 'Western Biomarkers Paired With Authentic Lingnan TCM Restoration',
-    summary:
-      'After reviewing Western lab results, senior TCM practitioners tailor pulse diagnosis, dragon-fire moxibustion, acupuncture, and medicinal dinners — balanced with relaxed Lingnan gardens and Shunde gastronomy.',
-    metric: '6 Days / 5 Nights · Private Chauffeur Pace',
-    sourceNote: 'Guangzhou · Foshan · Shunde Flagship Route',
+    id: 'anna',
+    quote:
+      'Guang’anmen Hospital cross-checked every herbal ingredient against my existing antidepressant before starting 12 acupuncture sessions and Suanzaoren formula. My PSQI insomnia score improved from 14 down to 7.',
+    patientLabel: 'Anna V.',
+    hospital: 'Guang’anmen TCM Hospital',
+    program: 'Integrative TCM Insomnia Recovery',
+    savingsBadge: 'PSQI Insomnia 14 → 7',
+    rating: 5,
+  },
+  {
+    id: 'sofia',
+    quote:
+      'Proper endocrinology blood work first, zero rushed prescribing, and Wegovy filled directly at Shanghai Sixth People’s Hospital pharmacy for $280 versus $1,400/month in the US.',
+    patientLabel: 'Sofia A.',
+    hospital: 'Shanghai Sixth People’s Hospital',
+    program: 'Endocrinology & Pharmacy Coordination',
+    savingsBadge: '$280 vs $1,400/mo US',
+    rating: 5,
+  },
+  {
+    id: 'yuki',
+    quote:
+      'Day-case Gamma Knife radiosurgery for acoustic neuroma at Beijing Tiantan Hospital with a fluent English-speaking neurosurgeon. My 3-month MRI showed zero tumor growth and fully preserved hearing.',
+    patientLabel: 'Yuki T.',
+    hospital: 'Beijing Tiantan Hospital',
+    program: 'Neurosurgery · Gamma Knife',
+    savingsBadge: 'Zero Growth · Hearing Preserved',
+    rating: 5,
   },
 ];

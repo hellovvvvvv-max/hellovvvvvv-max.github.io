@@ -28,15 +28,14 @@ import { HOSPITALS } from '../data/hospitals';
   <section class="section section-ivory">
     <div class="container">
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;" id="hospFilter">
-        <button type="button" class="chip active" data-city="all">All Locations</button>
-        <button type="button" class="chip" data-city="Foshan">Foshan / Guangzhou Metro</button>
-        <button type="button" class="chip" data-city="Guangzhou">Guangzhou</button>
-        <button type="button" class="chip" data-city="Beijing">Beijing &amp; Shanghai</button>
+        <button type="button" class="chip active" data-city="all">All Locations (6 Flagships)</button>
+        <button type="button" class="chip" data-city="GBA">Greater Bay Area (Guangzhou / Foshan / Zhuhai)</button>
+        <button type="button" class="chip" data-city="Beijing">Beijing National Centers</button>
       </div>
 
       <div class="grid-2" id="hospGrid">
         {HOSPITALS.map((h) => (
-          <article class={`card ${h.featured ? 'card-featured' : ''}`} data-city={h.city}>
+          <article class={`card ${h.featured ? 'card-featured' : ''}`} data-city={`${h.city} ${h.city.includes('Guangzhou') || h.city.includes('Foshan') || h.city.includes('Zhuhai') ? 'GBA' : ''}`}>
             <div class="card-media">
               <img src={h.image} alt={h.name} />
               {h.featured && <span class="card-media-badge">★ FLAGSHIP PARTNER</span>}
@@ -47,6 +46,7 @@ import { HOSPITALS } from '../data/hospitals';
                 <span>{h.tier}</span>
               </div>
               <h2 class="card-title" style="font-size:24px;">{h.name}</h2>
+              <div style="font-size:13px;font-weight:700;color:var(--gold-deep);margin-bottom:10px;">✦ {h.highlightMetric}</div>
               <p class="card-desc">{h.summary}</p>
               <p style="font-size:13.5px;color:var(--ink-70);background:var(--ivory);padding:12px 14px;border-radius:10px;margin-bottom:14px;">
                 <strong>International Patient Support:</strong> {h.internationalSupport}
