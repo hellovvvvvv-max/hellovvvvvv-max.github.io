@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, buildWhatsAppUrl } from '../config/site';
+
+const waVi = buildWhatsAppUrl(
+  `Xin chào ${SITE.brandName}, tôi từ Việt Nam muốn tư vấn dán sứ Veneer 0.2mm hoặc gói khám sức khỏe VIP 6 ngày tại Quảng Châu.`
+);
+---
+
+<BaseLayout
+  title={`Dán Sứ Veneer 0.2mm & Khám Sức Khỏe VIP Tại Quảng Châu, Trung Quốc (2026) | ${SITE.brandName}`}
+  description="Dịch vụ hỗ trợ du lịch y tế & thẩm mỹ nha khoa tại Quảng Châu cho khách hàng Việt Nam: Dán sứ Veneer 0.2mm 16 răng giá minh bạch từ ~$1,520 USD, tầm soát sức khỏe VIP + Đông y 6 ngày 5 đêm và phiên dịch y tế $399."
+  canonicalPath="/vi"
+  lang="vi"
+  alternates={[
+    { hreflang: 'en', path: '/' },
+    { hreflang: 'vi', path: '/vi' },
+    { hreflang: 'th', path: '/th' },
+    { hreflang: 'ms', path: '/ms' },
+    { hreflang: 'zh', path: '/zh' },
+    { hreflang: 'x-default', path: '/' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="hero-bg"><img src="/images/wellness/arrival-guangzhou.webp" alt="Du lịch y tế Quảng Châu Trung Quốc" /></div>
+    <div class="container" style="position:relative;z-index:2;">
+      <nav class="breadcrumb"><a href="/">English</a><span>/</span><span style="color:#f3d79b;">Tiếng Việt (Vietnam)</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">🇻🇳 Bay Thẳng Hà Nội / TP.HCM → Quảng Châu (2–3 Giờ)</span>
+      <h1>Dán Sứ Veneer 0.2mm &amp; Khám Sức Khỏe VIP Tại Quảng Châu</h1>
+      <p class="lead">
+        Báo giá minh bạch 4 phân khúc cho 16 răng sứ siêu mỏng 0.2mm (từ ~$1,520 USD / CNY 10,880), xem trước nụ cười trước khi gắn cố định, cùng tour tầm soát VIP + Đông y Lĩnh Nam 6 ngày 5 đêm chuẩn 5 sao.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+        <a class="btn btn-wa btn-lg" href={waVi} target="_blank" rel="noopener">Tư Vấn Miễn Phí Qua WhatsApp →</a>
+        <button type="button" class="btn btn-gold btn-lg" data-open-modal="consult">Quét Mã QR WhatsApp / WeChat</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card card-featured">
+          <div class="card-media"><img src="/images/veneers/hero-smile.webp" alt="Dán sứ Veneer 0.2mm Quảng Châu" /><span class="card-media-badge">★ 4–6 Ngày · Thử Răng Trước Khi Gắn</span></div>
+          <div class="card-body">
+            <h2 class="card-title">Mặt Dán Sứ Siêu Mỏng 0.2mm (16 Răng)</h2>
+            <p class="card-desc">Gửi ảnh nụ cười để bác sĩ đánh giá miễn phí trước khi bay. 4 gói vật liệu công khai: Cast ~$1,520 · Platinum ~$2,480 · Enamel ~$3,720 · Glaze ~$5,100 USD.</p>
+            <a class="btn btn-cta btn-sm" href="/treatments/porcelain-veneers">Xem Bảng Giá &amp; Dáng Răng →</a>
+          </div>
+        </article>
+        <article class="card card-featured">
+          <div class="card-media"><img src="/images/wellness/hospital-vip.webp" alt="Khám sức khỏe VIP Quảng Châu" /><span class="card-media-badge">★ 6 Ngày 5 Đêm · Xe Riêng VIP</span></div>
+          <div class="card-body">
+            <h2 class="card-title">Tầm Soát VIP Bệnh Viện Hạng 3A + Đông Y Quảng Đông</h2>
+            <p class="card-desc">Luồng VIP không xếp hàng tại Bệnh viện Foshan Fosun Chancheng, báo cáo song ngữ, trị liệu Đông y chuyên sâu và 5 đêm nghỉ dưỡng Four Points by Sheraton Bai’E Tan.</p>
+            <a class="btn btn-primary btn-sm" href="/tours/guangzhou-wellness-6d">Xem Lịch Trình 6 Ngày →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

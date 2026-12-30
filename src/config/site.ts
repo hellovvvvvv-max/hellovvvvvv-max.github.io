@@ -125,13 +125,15 @@ export const SITE = {
     ],
   },
 
-  // 语种导航标识（英文主站 + 海外华人中文版 + 俄语版 + 5 大客源国页）
+  // 语种导航标识（6 大语种入口 + 客源国页）
   languages: [
     { code: 'en', label: 'English (Global)', href: '/' },
     { code: 'zh', label: '中文 (新加坡/大马/海外华人)', href: '/zh' },
     { code: 'ru', label: 'Русский (Россия / СНГ)', href: '/ru' },
+    { code: 'th', label: 'ภาษาไทย (Thailand)', href: '/th' },
+    { code: 'ms', label: 'Bahasa Melayu (Malaysia)', href: '/ms' },
+    { code: 'vi', label: 'Tiếng Việt (Vietnam)', href: '/vi' },
     { code: 'sg', label: '🇸🇬 From Singapore', href: '/from/singapore' },
-    { code: 'my', label: '🇲🇾 From Malaysia', href: '/from/malaysia' },
     { code: 'au', label: '🇦🇺 From Australia', href: '/from/australia' },
     { code: 'us', label: '🇺🇸 From United States', href: '/from/usa' },
   ],

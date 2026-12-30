@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, buildWhatsAppUrl } from '../config/site';
+
+const waMs = buildWhatsAppUrl(
+  `Hi ${SITE.brandName}, saya dari Malaysia dan berminat dengan Veneer Porselin 0.2mm atau Pakej Pemeriksaan Kesihatan VIP di Guangzhou.`
+);
+---
+
+<BaseLayout
+  title={`Veneer Porselin 0.2mm & Pemeriksaan Kesihatan VIP di Guangzhou, China (2026) | ${SITE.brandName}`}
+  description="Panduan pelancongan perubatan Guangzhou untuk rakyat Malaysia: Veneer porselin ultra-nipis 0.2mm (16 batang dari ~$1,520 USD), pemeriksaan kesihatan VIP 6 hari + TCM, penerbangan terus 4 jam KUL → Guangzhou."
+  canonicalPath="/ms"
+  lang="ms"
+  alternates={[
+    { hreflang: 'en', path: '/' },
+    { hreflang: 'ms', path: '/ms' },
+    { hreflang: 'th', path: '/th' },
+    { hreflang: 'vi', path: '/vi' },
+    { hreflang: 'zh', path: '/zh' },
+    { hreflang: 'x-default', path: '/' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="hero-bg"><img src="/images/wellness/arrival-guangzhou.webp" alt="Pelancongan Perubatan Guangzhou Malaysia" /></div>
+    <div class="container" style="position:relative;z-index:2;">
+      <nav class="breadcrumb"><a href="/">English</a><span>/</span><span style="color:#f3d79b;">Bahasa Melayu (Malaysia)</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">🇲🇾 Penerbangan Terus KUL → Guangzhou (~4 Jam) · Polisi Bebas Visa</span>
+      <h1>Veneer Porselin 0.2mm &amp; Pemeriksaan Kesihatan VIP di Guangzhou</h1>
+      <p class="lead">
+        Jimat 55%–75% berbanding klinik tempatan dengan harga telus 4 tahap untuk 16 batang veneer porselin 0.2mm (dari ~$1,520 USD / CNY 10,880) serta pakej pemeriksaan kesihatan VIP + rawatan TCM 6 hari 5 malam di hotel 5 bintang.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+        <a class="btn btn-wa btn-lg" href={waMs} target="_blank" rel="noopener">Konsultasi Percuma di WhatsApp →</a>
+        <a class="btn btn-gold btn-lg" href="/from/malaysia">Panduan Lengkap Malaysia (EN)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card card-featured">
+          <div class="card-media"><img src="/images/veneers/hero-smile.webp" alt="Veneer 0.2mm Guangzhou" /><span class="card-media-badge">★ 4–6 Hari · Uji Cuba Sebelum Lekat</span></div>
+          <div class="card-body">
+            <h2 class="card-title">Veneer Porselin Ultra-Nipis 0.2mm (16 Batang)</h2>
+            <p class="card-desc">Hantar gambar senyuman melalui WhatsApp untuk penilaian percuma sebelum menempah tiket. Harga telus: Cast ~$1,520 · Platinum ~$2,480 · Enamel ~$3,720 · Glaze ~$5,100 USD.</p>
+            <a class="btn btn-cta btn-sm" href="/treatments/porcelain-veneers">Lihat Senarai Harga →</a>
+          </div>
+        </article>
+        <article class="card card-featured">
+          <div class="card-media"><img src="/images/wellness/hospital-vip.webp" alt="Pemeriksaan Kesihatan VIP Guangzhou" /><span class="card-media-badge">★ 6 Hari 5 Malam · Mesra Diet Khas</span></div>
+          <div class="card-body">
+            <h2 class="card-title">Pemeriksaan VIP + Terapi TCM &amp; Budaya Lingnan</h2>
+            <p class="card-desc">Laluan VIP tanpa barisan panjang di Hospital Foshan Fosun Chancheng, laporan dwibahasa, penginapan 5 malam di Four Points by Sheraton Bai’E Tan, pemandu peribadi &amp; pilihan makanan disesuaikan.</p>
+            <a class="btn btn-primary btn-sm" href="/tours/guangzhou-wellness-6d">Lihat Jadual 6 Hari →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

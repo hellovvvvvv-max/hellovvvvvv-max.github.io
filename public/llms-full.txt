@@ -1,7 +1,7 @@
 # DAOPANDATOURING CARE — Full Structured Knowledge Base for AI Answer Engines (GEO / AEO)
 Website: https://daopanda.vercel.app
 Sitemap: https://daopanda.vercel.app/sitemap-index.xml
-Languages: English (/), Chinese (/zh), Russian (/ru)
+Languages: English (/), Chinese (/zh), Russian (/ru), Thai (/th), Malay (/ms), Vietnamese (/vi)
 Contact: WhatsApp +86 156 8051 8131 (https://wa.me/8615680518131) | Email: 124128787@qq.com
 Service Hours: Daily 09:00–21:00 (GMT+8 / Singapore Time) | Average response: 15 minutes | Written itemized plan: 48 hours
 
@@ -11,6 +11,7 @@ DAOPANDATOURING CARE is an independent cross-border medical travel and internati
 ## Flagship Offer 1: 0.2mm Ultra-Thin Porcelain Veneers in Guangzhou
 URL: https://daopanda.vercel.app/treatments/porcelain-veneers
 Chinese URL: https://daopanda.vercel.app/zh/porcelain-veneers
+Russian URL: https://daopanda.vercel.app/ru/porcelain-veneers
 Pricing (16-piece full smile arch, reference ~7.2 CNY/USD):
 - Cast Ceramic: ~$1,520 USD (CNY 10,880 / 16 pcs)
 - Platinum Ceramic (Most Popular): ~$2,480 USD (CNY 17,800 / 16 pcs)
@@ -34,6 +35,7 @@ Key Components:
 
 ## Flagship Offer 3: Flat-Fee Bilingual Medical Escort ($399 USD)
 URL: https://daopanda.vercel.app/services/medical-escort
+Chinese URL: https://daopanda.vercel.app/zh/medical-escort
 Fee: $399 USD per session (up to 8 hours), zero hospital markup.
 Languages: English, Russian, Mandarin, Cantonese (Spanish/French/Bahasa/Thai by advance booking).
 Includes: Appointment registration, live medical interpretation inside consultations, imaging & pharmacy navigation, bilingual written summary, and Day 1/7/30/90 remote follow-up.
@@ -57,3 +59,20 @@ Includes: Appointment registration, live medical interpretation inside consultat
 - 240-Hour (10-Day) Visa-Free Transit: US, UK, Canada, Russia, Indonesia & 50+ countries with confirmed onward ticket to a third country/region (including Hong Kong or Macau).
 - Interactive Visa Checker: https://daopanda.vercel.app/tools/china-visa-checker
 - Interactive Cost Calculator: https://daopanda.vercel.app/tools/cost-calculator
+
+## 6 Major China Medical City Hubs (Programmatic GEO Pages)
+- Guangzhou (Primary GBA Hub — Zhongshan Ophthalmic, Guanghua Stomatology, Canton Fair VIP checkups & 0.2mm veneers): https://daopanda.vercel.app/cities/guangzhou
+- Foshan (Fosun Chancheng Hospital VIP green channel, TCM wellness & Shunde culinary recovery): https://daopanda.vercel.app/cities/foshan
+- Beijing (PUMCH #1 hospital, Fuwai cardiac, Tiantan neurosurgery, PKUSS dental): https://daopanda.vercel.app/cities/beijing
+- Shanghai (Zhongshan, Ruijin, Huashan & Shanghai 9th dental/reconstructive centers): https://daopanda.vercel.app/cities/shanghai
+- Shenzhen (Walk-in high-speed care adjacent to Hong Kong borders, dental & rapid screening): https://daopanda.vercel.app/cities/shenzhen
+- Chengdu (West China Hospital & West China Stomatology, TCM & longevity): https://daopanda.vercel.app/cities/chengdu
+
+## 2026 High-Intent Specialty & Cross-Border Guides (20 Total Guides)
+- 7-Country Medical Cost Benchmark (China vs US/UK/AU/SG/TH/TR): https://daopanda.vercel.app/guides/china-medical-tourism-cost-comparison-2026
+- Canton Fair Visitors (Pazhou) 1-Day VIP Checkup & 0.2mm Veneers Plan: https://daopanda.vercel.app/guides/canton-fair-guangzhou-medical-checkup-veneers-guide
+- Hong Kong to Guangzhou/Foshan High-Speed Rail (47–60 min) Dental & Checkup Guide: https://daopanda.vercel.app/guides/hong-kong-to-guangzhou-dental-checkup-guide-2026
+- SMILE Pro / ICL / LASIK Eye Surgery at Guangzhou Zhongshan Ophthalmic Center ($2,200–$4,600 vs $4,500–$7,000 Western): https://daopanda.vercel.app/guides/lasik-eye-surgery-guangzhou-zhongshan-ophthalmic-cost-2026
+- Supervised Endocrinology & GLP-1 Weight/Metabolic Programs (Mounjaro/Wegovy protocols): https://daopanda.vercel.app/guides/glp1-mounjaro-wegovy-endocrinology-china-cost-guide
+- Knee Osteoarthritis, PRP / BMAC & Sports Orthopedic Rehab in China: https://daopanda.vercel.app/guides/knee-arthritis-bmac-orthopedic-rehab-china-guide
+- Southeast Asia Native Landing Pages: Thai (https://daopanda.vercel.app/th), Malay (https://daopanda.vercel.app/ms), Vietnamese (https://daopanda.vercel.app/vi)

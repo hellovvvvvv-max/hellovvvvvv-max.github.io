@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, buildWhatsAppUrl } from '../../config/site';
+
+const waUrl = buildWhatsAppUrl(
+  `你好 ${SITE.brandName}，我需要预约广州/佛山/北上广 $399 USD 双语医疗陪诊与三甲医院挂号服务。`
+);
+---
+
+<BaseLayout
+  title={`广州/佛山三甲医院双语医疗陪诊与挂号翻译 ($399 一口价) | ${SITE.brandName}`}
+  description="面向海外华人、外籍高管及跨国患者的广州/佛山及全国三甲医院双语陪诊服务：一口价 $399 USD（最长 8 小时），含预约挂号、英俄双语医疗口译、检查取药陪同及双语报告整理，医院账单 0 加价。"
+  canonicalPath="/zh/medical-escort"
+  lang="zh-Hans"
+  alternates={[
+    { hreflang: 'en', path: '/services/medical-escort' },
+    { hreflang: 'zh', path: '/zh/medical-escort' },
+    { hreflang: 'x-default', path: '/services/medical-escort' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/zh">中文首页</a><span>/</span><span style="color:#f3d79b;">$399 双语医疗陪诊</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">一口价透明收费 · 医院账单直付 0 加价</span>
+      <h1>广州 / 佛山及全国三甲医院双语医疗陪诊（$399 / 场）</h1>
+      <p class="lead">如果您或您的外籍家人/伴侣已订好机票酒店，只需专业双语协调员搞定三甲预约、诊室精准医学翻译、检查取药导航与英文报告总结，单场（最长 8 小时）透明一口价 $399 USD。</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+        <a class="btn btn-wa btn-lg" href={waUrl} target="_blank" rel="noopener">WhatsApp 预约陪诊 →</a>
+        <button type="button" class="btn btn-gold btn-lg" data-open-modal="consult">微信扫码咨询</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container" style="max-width:900px;">
+      <div class="card" style="padding:30px;">
+        <h2 style="margin-bottom:16px;">$399 USD（最长 8 小时）全包服务清单</h2>
+        <ul class="check-list">
+          <li>诊前病历双语整理、匹配对口三甲专科及提前预约号源（覆盖中山眼科、复星禅城、协和、华山、瑞金、九院等）</li>
+          <li>现场全程陪同挂号、缴费、影像 CT/MRI/抽血与药房取药，彻底告别中文小程序迷茫</li>
+          <li>诊室内精准医学口译（支持英文、俄文、普通话、粤语；西语/法语/马来语可提前预约）</li>
+          <li>诊后整理清晰可读的双语就医总结，并提供回国后第 1 / 7 / 30 / 90 天随访跟进</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

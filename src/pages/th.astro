@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, buildWhatsAppUrl } from '../config/site';
+
+const waTh = buildWhatsAppUrl(
+  `Hello ${SITE.brandName}, สอบถามข้อมูลทำวีเนียร์ 0.2mm หรือแพ็กเกจตรวจสุขภาพ VIP ที่กว่างโจว ประเทศจีนครับ/ค่ะ`
+);
+
+const thSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'ทำวีเนียร์พอร์ซเลน 0.2mm ที่กว่างโจว ราคาเท่าไหร่?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'แพ็กเกจวีเนียร์พอร์ซเลนบางพิเศษ 0.2mm แบบ 16 ซี่ที่กว่างโจว เริ่มต้นประมาณ $1,520 USD (CNY 10,880) ถึง $5,100 USD (CNY 36,800) ประหยัดกว่าคลินิกเอกชนในกรุงเทพฯ หรือสิงคโปร์ 40%–75% โดยคนไทยบินตรงฟรีวีซ่า 30 วัน',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`ทำวีเนียร์ 0.2mm และตรวจสุขภาพ VIP กว่างโจว ประเทศจีน (ฟรีวีซ่า 30 วัน) | ${SITE.brandName}`}
+  description="บริการผู้ช่วยส่วนตัวด้านสุขภาพและทันตกรรมความงามในกว่างโจว ประเทศจีน สำหรับคนไทย: วีเนียร์พอร์ซเลน 0.2mm 16 ซี่เริ่มต้น ~$1,520 USD และทริปตรวจสุขภาพ VIP + แพทย์แผนจีน 6 วัน 5 คืน บินตรงฟรีวีซ่า 30 วัน"
+  canonicalPath="/th"
+  lang="th"
+  schema={thSchema}
+  alternates={[
+    { hreflang: 'en', path: '/' },
+    { hreflang: 'th', path: '/th' },
+    { hreflang: 'ms', path: '/ms' },
+    { hreflang: 'vi', path: '/vi' },
+    { hreflang: 'zh', path: '/zh' },
+    { hreflang: 'ru', path: '/ru' },
+    { hreflang: 'x-default', path: '/' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="hero-bg"><img src="/images/wellness/arrival-guangzhou.webp" alt="ตรวจสุขภาพ VIP และวีเนียร์กว่างโจว ประเทศจีน" /></div>
+    <div class="container" style="position:relative;z-index:2;">
+      <nav class="breadcrumb"><a href="/">English</a><span>/</span><span style="color:#f3d79b;">ภาษาไทย (Thailand)</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">🇹🇭 คนไทยเข้าจีนฟรีวีซ่าถาวร 30 วัน · บินตรงกรุงเทพฯ → กว่างโจว ~2.5 ชม.</span>
+      <h1>วีเนียร์พอร์ซเลน 0.2mm และตรวจสุขภาพ VIP ที่กว่างโจว ประเทศจีน</h1>
+      <p class="lead">
+        ราคาโปร่งใสชัดเจน 4 ระดับสำหรับวีเนียร์ 16 ซี่เริ่มต้นเพียง ~$1,520 USD (CNY 10,880) พร้อมทดลองสวมก่อนติดจริง และโปรแกรมตรวจสุขภาพ VIP + ศาสตร์แพทย์แผนจีน 6 วัน 5 คืน พักโรงแรม 5 ดาวริมแม่น้ำจูเจียง
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+        <a class="btn btn-wa btn-lg" href={waTh} target="_blank" rel="noopener">แชท WhatsApp ประเมินฟรี →</a>
+        <button type="button" class="btn btn-gold btn-lg" data-open-modal="consult">สแกน QR WhatsApp / WeChat</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card card-featured">
+          <div class="card-media"><img src="/images/veneers/hero-smile.webp" alt="วีเนียร์ 0.2mm กว่างโจว" /><span class="card-media-badge">★ 4–6 วันเสร็จในทริปเดียว</span></div>
+          <div class="card-body">
+            <h2 class="card-title">วีเนียร์พอร์ซเลนบางพิเศษ 0.2mm (16 ซี่)</h2>
+            <p class="card-desc">ส่งรูปยิ้มประเมินเบื้องต้นฟรีผ่าน WhatsApp ก่อนจองตั๋วเครื่องบิน มี 4 เกรดเซรามิกโปร่งใส: Cast ~$1,520 · Platinum ~$2,480 · Enamel ~$3,720 · Glaze ~$5,100 USD</p>
+            <a class="btn btn-cta btn-sm" href="/treatments/porcelain-veneers">ดูรายละเอียดและแบบฟัน →</a>
+          </div>
+        </article>
+        <article class="card card-featured">
+          <div class="card-media"><img src="/images/wellness/hospital-vip.webp" alt="ตรวจสุขภาพ VIP กว่างโจว" /><span class="card-media-badge">★ 6 วัน 5 คืน · VIP ส่วนตัว</span></div>
+          <div class="card-body">
+            <h2 class="card-title">ตรวจสุขภาพ VIP + แพทย์แผนจีน &amp; เที่ยวหลิ่งหนาน</h2>
+            <p class="card-desc">ช่องทาง VIP รพ. Foshan Fosun Chancheng ไม่ต้องรอคิว รายงานสองภาษา + แพทย์แผนจีนจับชีพจร ฝังเข็ม อาหารสมุนไพร พัก Four Points by Sheraton Bai’E Tan พร้อมรถรับส่งส่วนตัว</p>
+            <a class="btn btn-primary btn-sm" href="/tours/guangzhou-wellness-6d">ดูโปรแกรมทั้ง 6 วัน →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

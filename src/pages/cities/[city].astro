@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ConciergeMatchForm from '../../components/ConciergeMatchForm.astro';
+import { SITE, buildWhatsAppUrl } from '../../config/site';
+import { CITIES, type CityPageData } from '../../data/cities';
+
+export function getStaticPaths() {
+  return CITIES.map((city) => ({
+    params: { city: city.slug },
+    props: { city },
+  }));
+}
+
+interface Props {
+  city: CityPageData;
+}
+
+const { city } = Astro.props;
+const waCity = buildWhatsAppUrl(
+  `Hello ${SITE.brandName}, I am interested in medical checkups / dental care / concierge coordination in ${city.name}, China.`
+);
+
+const citySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: city.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={`${city.headline} | ${SITE.brandName}`}
+  description={city.description}
+  canonicalPath={`/cities/${city.slug}`}
+  ogImage={city.heroImage}
+  schema={citySchema}
+  activeNav="hospitals"
+>
+  <section class="page-hero">
+    <div class="hero-bg"><img src={city.heroImage} alt={`${city.name} medical travel hub`} /></div>
+    <div class="container" style="position:relative;z-index:2;">
+      <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span>Cities</span><span>/</span><span style="color:#f3d79b;">{city.name}</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">{city.regionLabel} · {city.airportCode}</span>
+      <h1>{city.headline}</h1>
+      <p class="lead">{city.description}</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+        <a class="btn btn-cta btn-lg" href="#city-inquiry">Get Free {city.name} Plan →</a>
+        <a class="btn btn-wa btn-lg" href={waCity} target="_blank" rel="noopener">WhatsApp Concierge</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="grid-2" style="margin-bottom:34px;">
+        <div class="card" style="padding:28px;">
+          <span class="eyebrow">Why Choose {city.name}</span>
+          <h2 style="font-size:26px;margin-bottom:14px;">Clinical strengths &amp; international access</h2>
+          <ul class="check-list">
+            {city.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+          <div style="margin-top:18px;padding:12px 14px;background:var(--mist);border-radius:10px;font-size:13.2px;color:var(--ink-70);">
+            <strong>Visa &amp; Transit:</strong> {city.visaNote}
+          </div>
+        </div>
+
+        <div class="card" style="padding:28px;">
+          <span class="eyebrow">Flagship Institutions in {city.name}</span>
+          <h2 style="font-size:26px;margin-bottom:14px;">Key partner hospitals &amp; specialty centers</h2>
+          <div style="display:grid;gap:12px;">
+            {city.flagshipHospitals.map((h) => (
+              <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--ivory);">
+                <strong style="font-size:15px;color:var(--ink);">{h.name}</strong>
+                <div style="font-size:13.5px;color:var(--ink-soft);margin-top:4px;">{h.focus}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-header" style="margin-bottom:24px;">
+        <div>
+          <span class="eyebrow">Popular Programs in {city.name}</span>
+          <h2>Transparent pathways coordinated door-to-door</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href="/tools/cost-calculator">Compare Your Country →</a>
+      </div>
+
+      <div class="grid-3">
+        {city.popularPrograms.map((p) => (
+          <a class="card" href={p.href} style="padding:24px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <span class="badge badge-teal">{p.days}</span>
+              <h3 style="font-size:20px;margin:10px 0 6px;">{p.title}</h3>
+              <strong style="color:var(--gold-deep);font-size:15px;" class="tabular">{p.price}</strong>
+            </div>
+            <div style="margin-top:16px;font-size:13.5px;font-weight:700;color:var(--ink);">View Details →</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {city.faqs.length > 0 && (
+    <section class="section section-white">
+      <div class="container" style="max-width:860px;">
+        <div class="sec-header-center">
+          <span class="eyebrow">{city.name} Patient FAQ</span>
+          <h2>Common questions about medical travel to {city.name}</h2>
+        </div>
+        <div class="faq-list">
+          {city.faqs.map((f, i) => (
+            <details class="faq-item" open={i === 0}>
+              <summary>{f.q}</summary>
+              <div class="faq-body">{f.a}</div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section-dark" id="city-inquiry">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;gap:40px;">
+        <div>
+          <span class="eyebrow">48-Hour Written Plan</span>
+          <h2 style="color:#fff;">Planning a medical or dental visit to {city.name}?</h2>
+          <p class="lead">Tell us your specialty focus and preferred dates. We respond within 15 minutes during GMT+8 service hours.</p>
+        </div>
+        <ConciergeMatchForm
+          formId={`city-${city.slug}`}
+          compact={true}
+          defaultTopic={`Interested in medical care / checkup / dental veneers in ${city.name}, China.`}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
