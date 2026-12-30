@@ -38,18 +38,20 @@ export const SITE = {
    * 即使留空，用户提交表单也会自动拼接完整结构化需求并一键打开 WhatsApp + 邮件备用，零故障开箱即用。
    */
   forms: {
-    web3FormsAccessKey: '',
+    // Web3Forms 公开前端表单标识符（非私密密钥，支持 PUBLIC_WEB3FORMS_KEY 环境变量覆盖）
+    web3FormsAccessKey: import.meta.env.PUBLIC_WEB3FORMS_KEY || '14d71a9a-5227-4863-ad66-5cdeaa3d4978',
     formspreeEndpoint: '',
   },
 
   /**
-   * 免费流量分析与广告转化追踪开关（留空则不注入，保证 0 报错与隐私洁净）
+   * 搜索引擎站长验证与免费流量分析（留空则不注入，保证 0 报错与隐私洁净）
    */
   analytics: {
-    cloudflareBeaconToken: '', // Cloudflare Web Analytics 免费 Token
-    ga4MeasurementId: '',      // 例如 G-XXXXXXXXXX
-    metaPixelId: '',           // 例如 123456789012345
-    googleAdsId: '',           // 例如 AW-XXXXXXXXXX
+    googleSiteVerification: '', // Google Search Console HTML 标记 content 值
+    cloudflareBeaconToken: '',  // Cloudflare Web Analytics 免费 Token
+    ga4MeasurementId: '',       // 例如 G-XXXXXXXXXX
+    metaPixelId: '',            // 例如 123456789012345
+    googleAdsId: '',            // 例如 AW-XXXXXXXXXX
   },
 
   // 复刻对标站 5 大核心信任承诺

@@ -70,6 +70,9 @@ const navItems = [
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  {SITE.analytics.googleSiteVerification && (
+    <meta name="google-site-verification" content={SITE.analytics.googleSiteVerification} />
+  )}
   <link rel="canonical" href={canonicalUrl} />
   {alternates.map((alt) => (
     <link rel="alternate" hreflang={alt.hreflang} href={new URL(alt.path, SITE.siteUrl).toString()} />
