@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, buildWhatsAppUrl } from '../../config/site';
+
+const waUrl = buildWhatsAppUrl(
+  `你好 ${SITE.brandName}，我想了解「广州·佛山·顺德 6 天 5 晚中西医精密体检康养尊享之旅」的排期与报价。`
+);
+
+const days = [
+  { day: 'DAY 01', title: '抵达广州 · 白云机场 VIP 接机 · 欢迎晚宴', desc: 'VIP 专车举牌接机入住广州白鹅潭福朋喜来登，品鉴正宗广府欢迎晚宴并核对次日体检事项（22:00 后禁食禁饮）。', img: '/images/wellness/arrival-guangzhou.webp' },
+  { day: 'DAY 02', title: '佛山复星禅城医院 VIP 精密体检 · 西关寻韵', desc: '上午 VIP 绿色通道免排队完成全身精密体检（含专业医疗翻译），午餐后游览陈家祠、永庆坊骑楼老街与粤剧艺术博物馆。', img: '/images/wellness/hospital-vip.webp' },
+  { day: 'DAY 03', title: '资深中医名家问诊 · 火龙灸/针灸推拿 · 专属药膳晚宴', desc: '结合西医体检数据开展中医望闻问切体质辨识，下午任选火龙灸、古法针灸或中式经络推拿，晚间尊享定制温补药膳晚宴。', img: '/images/wellness/tcm-consult.webp' },
+  { day: 'DAY 04', title: '中西医联合双语报告解读 · 佛山祖庙醒狮 · 岭南天地', desc: '上午西医逐项拆解体检指标、中医综合研判出具双语报告与管理方案；下午观祖庙醒狮、叶问堂、黄飞鸿纪念馆并漫步岭南天地。', img: '/images/wellness/lion-dance.webp' },
+  { day: 'DAY 05', title: '顺德清晖园 · 华盖路与金榜上街寻味顺德', desc: '专车赴世界美食之都顺德大良，探访岭南四大名园清晖园，打卡现做双皮奶、伦教糕、陈村粉，傍晚返广州可选珠江夜游。', img: '/images/wellness/lingnan-garden.webp' },
+  { day: 'DAY 06', title: '睡到自然醒 · 机动采购广府养生伴手礼 · VIP 送机', desc: '含酒店双人早餐，视国际航班时间专车提前 3 小时送抵广州白云国际机场，享回国后 90 天健康顾问随访。', img: '/images/wellness/farewell-lounge.webp' },
+];
+---
+
+<BaseLayout
+  title={`广州·佛山·顺德 6 天 5 晚中西医体检康养尊享之旅 | ${SITE.brandName}`}
+  description="海外华人及国际高净值客群定制：佛山复星禅城医院 VIP 精密体检、中医名家火龙灸与定制药膳、5 晚广州白鹅潭福朋喜来登、祖庙醒狮与顺德清晖园私家团。"
+  canonicalPath="/zh/guangzhou-wellness"
+  lang="zh-Hans"
+  alternates={[
+    { hreflang: 'en', path: '/tours/guangzhou-wellness-6d' },
+    { hreflang: 'zh', path: '/zh/guangzhou-wellness' },
+    { hreflang: 'ru', path: '/ru/guangzhou-wellness' },
+    { hreflang: 'x-default', path: '/tours/guangzhou-wellness-6d' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="hero-bg"><img src="/images/wellness/hero-guangzhou.webp" alt="广州康养尊享六日之旅" /></div>
+    <div class="container" style="position:relative;z-index:2;">
+      <nav class="breadcrumb"><a href="/zh">中文首页</a><span>/</span><span style="color:#f3d79b;">广州 6 日康养之旅</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">★ 广州 · 佛山 · 顺德 ｜ 六天五晚私人定制</span>
+      <h1>西医精密体检 × 千年中医康养 × 岭南文化尊享六日游</h1>
+      <p class="lead">全程入住珠江畔广州白鹅潭福朋喜来登酒店，VIP 专车接送与专业双语医疗翻译随行，从容兼顾深度健康管理与广府美食非遗。</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+        <a class="btn btn-wa btn-lg" href={waUrl} target="_blank" rel="noopener">WhatsApp 获取 48h 定制报价 →</a>
+        <button type="button" class="btn btn-gold btn-lg" data-open-modal="consult">微信扫码咨询</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="sec-header-center">
+        <span class="eyebrow">六天五晚逐日精粹</span>
+        <h2>前四天聚焦康养医疗，第四天下午起衔接岭南深度文旅</h2>
+      </div>
+      <div style="display:grid;gap:22px;">
+        {days.map((d) => (
+          <article class="card split-card-itinerary">
+            <div style="position:relative;min-height:220px;overflow:hidden;">
+              <img src={d.img} alt={d.title} style="width:100%;height:100%;object-fit:cover;" loading="lazy" />
+              <span class="card-media-badge">{d.day}</span>
+            </div>
+            <div class="card-body">
+              <h2 style="font-size:22px;margin-bottom:10px;">{d.title}</h2>
+              <p style="font-size:15px;color:var(--ink-70);line-height:1.75;">{d.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="grid-2" style="margin-top:36px;">
+        <div class="card" style="padding:26px;border-top:4px solid var(--teal);">
+          <h3 style="color:var(--teal-dark);margin-bottom:12px;">✓ 费用包含</h3>
+          <ul class="check-list">
+            <li>全程 VIP 专属专车接送（机场接送及 6 天全程用车）</li>
+            <li>全程专业双语陪同与医院医疗翻译服务（可选英文或俄文）</li>
+            <li>5 晚广州白鹅潭福朋喜来登住宿（含每日双人早餐）</li>
+            <li>医院双语体检报告及一对一专家解读协调、中医名家问诊</li>
+            <li>全程景点首道门票、欢迎晚宴与定制药膳晚宴、意外险与专属管家</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:26px;border-top:4px solid var(--cta);">
+          <h3 style="color:var(--cta);margin-bottom:12px;">— 透明自选 / 费用不含</h3>
+          <ul class="check-list">
+            <li>往返国际机票及签证费用（新马澳等享 30 天免签，美英加俄享 240h 过境免签）</li>
+            <li>医院体检套餐费用（按个人年龄与检查重点透明自选，按医院标准直付）</li>
+            <li>行程外额外增加的理疗、自由活动餐饮及个人消费</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

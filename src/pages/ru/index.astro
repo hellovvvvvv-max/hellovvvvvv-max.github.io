@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, buildWhatsAppUrl } from '../../config/site';
+
+const waRu = buildWhatsAppUrl(
+  `Здравствуйте ${SITE.brandName}, я из России/СНГ. Интересует чекап и ТКМ тур в Гуанчжоу (6 дней) или медицинский переводчик.`
+);
+
+const ruSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Сколько стоит VIP чекап и тур ТКМ в Гуанчжоу на 6 дней?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Частная программа «Гуанчжоу · Фошань · Шуньдэ» на 6 дней / 5 ночей включает VIP-чекап в больнице Foshan Fosun Chancheng, диагностику и процедуры ТКМ, 5 ночей в отеле Four Points by Sheraton Bai’E Tan, индивидуальный трансфер и русско-английское медицинское сопровождение. Базовые пакеты стартуют от $2,899 USD с детальной сметой за 48 часов.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Предоставляется ли русскоязычный медицинский переводчик в клиниках Гуанчжоу?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Да. Мы предоставляем русскоязычное и англоязычное медицинское сопровождение на всех этапах — от встречи в аэропорту Гуанчжоу Байюнь (CAN) и консультаций врачей до перевода заключений. Отдельная услуга медицинского сопровождения (до 8 часов) стоит $399 USD.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Медицинский туризм в Гуанчжоу и Китае: VIP чекап, ТКМ и виниры 0.2 мм | ${SITE.brandName}`}
+  description="Премиальный медицинский консьерж в Гуанчжоу (Китай) для гостей из России и СНГ: VIP-чекап в больнице Foshan Fosun Chancheng, традиционная китайская медицина (ТКМ), ультратонкие виниры 0.2 мм и русскоязычное сопровождение."
+  canonicalPath="/ru"
+  lang="ru"
+  schema={ruSchema}
+  alternates={[
+    { hreflang: 'en', path: '/' },
+    { hreflang: 'zh', path: '/zh' },
+    { hreflang: 'ru', path: '/ru' },
+    { hreflang: 'x-default', path: '/' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="hero-bg"><img src="/images/wellness/hero-guangzhou.webp" alt="Гуанчжоу медицинский туризм и чекап в Китае" /></div>
+    <div class="container" style="position:relative;z-index:2;">
+      <nav class="breadcrumb"><a href="/">English</a><span>/</span><span style="color:#f3d79b;">Русская версия (Россия / СНГ)</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">🇷🇺 Прямые рейсы Москва (SVO) → Гуанчжоу (CAN) · Русскоязычное сопровождение</span>
+      <h1>VIP-чекап, традиционная китайская медицина (ТКМ) и виниры в Гуанчжоу</h1>
+      <p class="lead">
+        Персональная координация лечения и оздоровления в ведущих клиниках Китая (103 партнерские больницы). Прозрачная смета за 48 часов, VIP-трансфер, русско-английский медицинский переводчик и отель 5★ на набережной Жемчужной реки.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;">
+        <a class="btn btn-gold btn-lg" href="/ru/guangzhou-wellness">Тур Чекап + ТКМ в Гуанчжоу (6 дней) →</a>
+        <a class="btn btn-wa btn-lg" href={waRu} target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <button type="button" class="btn btn-outline-light btn-lg" data-open-modal="consult">QR-код WeChat / WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="grid-3">
+        <article class="card card-featured">
+          <div class="card-media">
+            <img src="/images/wellness/hospital-vip.webp" alt="VIP чекап в Гуанчжоу и Фошане" />
+            <span class="card-media-badge">★ Флагман · 6 дней / 5 ночей</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">VIP-чекап + ТКМ и культура Линнань (Гуанчжоу · Фошань · Шуньдэ)</h2>
+            <p class="card-desc">Зеленый VIP-коридор без очередей в больнице Foshan Fosun Chancheng, пульсовая диагностика мастера ТКМ, огненная моксотерапия, иглоукалывание, лечебный банкет и 5 ночей в Four Points by Sheraton Bai’E Tan.</p>
+            <a class="btn btn-cta btn-sm" href="/ru/guangzhou-wellness">Подробная программа по дням →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media">
+            <img src="/images/veneers/hero-smile.webp" alt="Ультратонкие керамические виниры 0.2 мм в Китае" />
+            <span class="card-media-badge">4–6 дней · от ~$1,520 / 16 шт</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Ультратонкие керамические виниры 0.2 мм в Гуанчжоу</h2>
+            <p class="card-desc">Щадящая эстетическая стоматология с предварительной оценкой по фото и обязательной примеркой улыбки до финальной фиксации. 4 прозрачных ценовых уровня (CNY 10,880 – 36,800 за 16 виниров).</p>
+            <a class="btn btn-primary btn-sm" href="/treatments/porcelain-veneers">Смотреть 4 уровня цен →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media">
+            <img src="/images/wellness/tcm-consult.webp" alt="Медицинский переводчик и сопровождение в Китае" />
+            <span class="card-media-badge">$399 USD / до 8 часов</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Медицинское сопровождение и переводчик в клиниках Китая</h2>
+            <p class="card-desc">Запись к профильным специалистам, регистрация, точный перевод на приеме врача, навигация по обследованиям и переведенное медицинское заключение без наценок на счета больницы.</p>
+            <a class="btn btn-outline btn-sm" href="/services/medical-escort">Подробнее об услуге →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

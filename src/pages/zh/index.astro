@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, buildWhatsAppUrl } from '../../config/site';
+import { DOCTORS } from '../../data/doctors';
+import { VIDEO_STORIES } from '../../data/videos';
+
+const waZh = buildWhatsAppUrl(
+  `你好 ${SITE.brandName}，我从海外中文官网咨询广州康养体检 / 0.2mm 超薄瓷贴面 / 医疗陪诊服务，请发我透明报价方案。`
+);
+
+const zhSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '新加坡、马来西亚或澳洲华人去广州做 0.2mm 瓷贴面多少钱？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '广州合作美学口腔中心 16 颗 0.2mm 超薄瓷贴面透明四档价为：铸瓷 ¥10,880（约 $1,520 USD）、铂金瓷 ¥17,800（约 $2,480 USD）、琥珀仿生瓷 ¥26,800（约 $3,720 USD）、御瓷釉 ¥36,800（约 $5,100 USD），相比新加坡或澳洲诊所普遍节省 65%–80%。',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '广州 6 天 5 晚中西医体检康养尊享之旅包含哪些医疗与酒店？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '包含佛山复星禅城医院 VIP 绿色通道西医精密体检协调与双语解读、中医名家把脉与火龙灸/针灸推拿理疗、定制药膳晚宴、5 晚广州白鹅潭福朋喜来登含双早、全程 VIP 专车与双语陪同，以及陈家祠、永庆坊、佛山祖庙醒狮与顺德清晖园岭南深度文旅。',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`海外华人赴广州高端体检、中医康养与 0.2mm 瓷贴面指南 (2026) | ${SITE.brandName}`}
+  description="专为新加坡、马来西亚、澳洲、美加海外华人打造的广州大湾区跨境医疗康养平台：佛山复星禅城医院 VIP 精密体检+中医康养 6 日游、0.2mm 超薄瓷贴面透明 4 档价（约 $1,520 起）、$399 双语医疗陪诊。"
+  canonicalPath="/zh"
+  lang="zh-Hans"
+  schema={zhSchema}
+  alternates={[
+    { hreflang: 'en', path: '/' },
+    { hreflang: 'zh', path: '/zh' },
+    { hreflang: 'ru', path: '/ru' },
+    { hreflang: 'x-default', path: '/' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="hero-bg">
+      <img src="/images/wellness/hero-guangzhou.webp" alt="广州珠江天际线跨境医疗康养" />
+    </div>
+    <div class="container" style="position:relative;z-index:2;">
+      <nav class="breadcrumb"><a href="/">English</a><span>/</span><span style="color:#f3d79b;">海外华人中文专区</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">🇸🇬 新加坡 · 🇲🇾 马来西亚 · 🇦🇺 澳洲 · 🇺🇸 北美华人专属直通</span>
+      <h1>回广州做高端 VIP 体检、中医康养与 0.2mm 瓷贴面</h1>
+      <p class="lead">
+        30 天免签 / 240 小时过境免签直飞广州白云机场（CAN）。对接全国 103 家三甲与 VIP 合作医院，透明报价、全程双语医疗翻译陪同、48 小时出书面方案，费用仅为新加坡/澳洲/欧美的 1/4。
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;">
+        <a class="btn btn-gold btn-lg" href="/zh/guangzhou-wellness">广州 6 天 5 晚体检康养 →</a>
+        <a class="btn btn-cta btn-lg" href="/zh/porcelain-veneers">0.2mm 瓷贴面 4 档透明价 →</a>
+        <a class="btn btn-wa btn-lg" href={waZh} target="_blank" rel="noopener">WhatsApp 免费咨询</a>
+        <button type="button" class="btn btn-outline-light btn-lg" data-open-modal="consult">微信扫码直连</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 两大核心王牌中文速览 -->
+  <section class="section section-ivory">
+    <div class="container">
+      <div class="sec-header-center">
+        <span class="eyebrow">大湾区两大核心王牌项目</span>
+        <h2>一次免签行程，搞定精密健康管理或高端微笑定制</h2>
+      </div>
+
+      <div class="grid-2">
+        <article class="card card-featured">
+          <div class="card-media">
+            <img src="/images/wellness/arrival-guangzhou.webp" alt="广州佛山顺德六天五晚康养尊享之旅" />
+            <span class="card-media-badge">★ 王牌 01 · 6 天 5 晚私家团</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title" style="font-size:24px;">广州 · 佛山 · 顺德 中西医精密体检与岭南康养尊享之旅</h2>
+            <p class="card-desc">佛山复星禅城医院 VIP 绿色通道免排队精密体检 + 资深中医名家把脉/火龙灸/针灸推拿 + 定制药膳晚宴 + 5 晚广州白鹅潭福朋喜来登 + 祖庙醒狮与顺德清晖园。</p>
+            <ul class="check-list" style="margin-bottom:18px;">
+              <li>半天完成全套西医深度检查，中英双语官方报告与医生一对一解读</li>
+              <li>前四天专注医疗调理，第四天下午起衔接私家专车岭南非遗与美食</li>
+              <li>参考特惠套餐 $2,899 USD/人起，也可按家庭人数与体检档位 48 小时定制</li>
+            </ul>
+            <a class="btn btn-primary" href="/zh/guangzhou-wellness">查看完整 6 日行程与明细 →</a>
+          </div>
+        </article>
+
+        <article class="card card-featured">
+          <div class="card-media">
+            <img src="/images/veneers/hero-smile.webp" alt="广州 0.2mm 超薄不磨牙瓷贴面" />
+            <span class="card-media-badge">★ 王牌 02 · 4–6 天单次赴穗完成</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title" style="font-size:24px;">0.2mm 超薄瓷贴面 · 全口 16 颗透明四档价</h2>
+            <p class="card-desc">比隐形眼镜更薄的 0.2mm 分层瓷贴面，注重保牙釉质与自然通透感，落地前先发笑容照免费初评，粘接前可现场试戴确认满意后再最终粘接。</p>
+            <ul class="check-list" style="margin-bottom:18px;">
+              <li>铸瓷 CNY 10,880 (~$1,520) ｜ 铂金瓷 CNY 17,800 (~$2,480) / 16 颗</li>
+              <li>仿生釉瓷 CNY 26,800 (~$3,720) ｜ 旗舰御瓷 CNY 36,800 (~$5,100) / 16 颗</li>
+              <li>比新加坡（SGD 19,000+）与澳洲/欧美同规格省 65%–80%</li>
+            </ul>
+            <a class="btn btn-cta" href="/zh/porcelain-veneers">查看材质价格与 4 款微笑设计 →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 真实视频与专家背书 -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <span class="eyebrow">真实就医视频与专家网络</span>
+          <h2>眼见为实：真实患者就医实拍 &amp; 8 位国际背景专家</h2>
+        </div>
+        <a class="btn btn-outline" href="/doctors">查看全部专家档案 →</a>
+      </div>
+
+      <div class="cinema-grid" style="margin-bottom:44px;">
+        {VIDEO_STORIES.map((v) => (
+          <article class="video-card">
+            <button
+              type="button"
+              class="video-stage"
+              data-video-trigger
+              data-vtype={v.type}
+              data-vtitle={v.title}
+              data-vsource={v.sourceLabel}
+              data-vsrc={v.videoSrc || ''}
+              data-vvtt={v.vttSrc || ''}
+              data-vposter={v.poster}
+              data-vyt={v.youtubeId || ''}
+              data-vmetric={v.metricHighlight}
+            >
+              {v.aspect === 'portrait' && <img class="video-stage-blur" src={v.poster} alt="" aria-hidden="true" loading="lazy" />}
+              <img class={`video-stage-poster ${v.aspect === 'portrait' ? 'is-portrait' : ''}`} src={v.poster} alt={v.title} loading="lazy" />
+              <span class="play-orb" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+              </span>
+              <div class="video-stage-meta"><span class="video-pill">{v.badge}</span></div>
+            </button>
+            <div class="video-body">
+              <h3>{v.title}</h3>
+              <p>{v.subtitle}</p>
+              <div class="video-metric"><span>✦ {v.metricHighlight}</span></div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="doc-grid-4">
+        {DOCTORS.slice(0, 4).map((doc) => (
+          <article class="doc-card">
+            <div class="doc-portrait">
+              <img src={doc.photo} alt={doc.name} loading="lazy" />
+              <div class="doc-cred">✦ {doc.credentialBadge}</div>
+            </div>
+            <div class="doc-body">
+              <div>
+                <div style="font-size:11.5px;font-weight:700;color:var(--teal);">{doc.specialty}</div>
+                <h3 style="font-size:18px;margin-top:4px;">{doc.name} {doc.nativeName || ''}</h3>
+                <div style="font-size:12.5px;color:var(--ink-soft);margin-top:4px;">{doc.hospital}</div>
+              </div>
+              <a class="btn btn-outline btn-sm" style="margin-top:12px;" href="/#match-form">预约协调 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 中文专属转化区 -->
+  <section class="section section-dark">
+    <div class="container" style="text-align:center;max-width:780px;">
+      <span class="eyebrow" style="justify-content:center;">15 分钟响应 · 48 小时出中英书面报价</span>
+      <h2 style="color:#fff;">海外直连微信或 WhatsApp，先免费拿透明明细再决定是否订机票</h2>
+      <p class="lead" style="margin-left:auto;margin-right:auto;">
+        支持新加坡、马来西亚、澳洲、欧美及全球华人远程评估：发送体检需求或自然光微笑照片，我们的专业协调顾问将为您提供医院匹配、免签核查与透明行程预算。
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px;">
+        <a class="btn btn-wa btn-lg" href={waZh} target="_blank" rel="noopener">WhatsApp 免费咨询 (+86 156 8051 8131)</a>
+        <button type="button" class="btn btn-gold btn-lg" data-open-modal="consult">打开微信 &amp; WhatsApp 二维码</button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, buildWhatsAppUrl } from '../../config/site';
+
+const waRu = buildWhatsAppUrl(
+  `Здравствуйте ${SITE.brandName}, хочу получить смету и даты на 6-дневный VIP чекап и ТКМ тур в Гуанчжоу (Four Points by Sheraton Bai'E Tan).`
+);
+
+const daysRu = [
+  { day: 'ДЕНЬ 01', title: 'Прилет в Гуанчжоу (CAN) · VIP-трансфер · Приветственный ужин', desc: 'Встреча с табличкой в аэропорту Байюнь, заселение в отель Four Points by Sheraton Guangzhou Bai’E Tan (набережная Жемчужной реки), кантонский приветственный ужин и инструктаж перед чекапом (после 22:00 натощак).' },
+  { day: 'ДЕНЬ 02', title: 'VIP-чекап в больнице Foshan Fosun Chancheng · Исторический Сигуань', desc: '08:00–12:00: комплексное обследование по VIP-коридору без очередей с медицинским переводчиком. После легкого обеда — Храм предков семьи Чэнь и исторический квартал Юнцинфан.' },
+  { day: 'ДЕНЬ 03', title: 'Мастер ТКМ · Диагностика по пульсу · Процедуры и лечебный ужин', desc: 'Утром — индивидуальная диагностика конституции у опытного врача ТКМ с учетом результатов анализов; днем — огненная моксотерапия, классическое иглоукалывание или массаж туйна; вечером — авторский лечебный банкет.' },
+  { day: 'ДЕНЬ 04', title: 'Совместная расшифровка отчета (Западная медицина + ТКМ) · Танец льва в Фошане', desc: 'Подробный разбор всех показателей и двуязычный отчет с планом профилактики. Во второй половине дня — Храм предков в Фошане, традиционное шоу Танца льва, зал Ип Мана и квартал Линнань Тяньди.' },
+  { day: 'ДЕНЬ 05', title: 'Классический сад Цинхуэй и гастрономия Шуньдэ', desc: 'Поездка в Шуньдэ (гастрономическая столица ЮНЕСКО): сад династии Мин Цинхуэй с цветными витражами, пешеходная улица Хуагай и аутентичные десерты.' },
+  { day: 'ДЕНЬ 06', title: 'Спокойное утро · Индивидуальный трансфер в аэропорт', desc: 'Завтрак в отеле, свободное время для покупки оздоровительного чая и сувениров, комфортный VIP-трансфер в аэропорт Гуанчжоу Байюнь (CAN) за 3 часа до рейса.' },
+];
+---
+
+<BaseLayout
+  title={`6-дневный VIP-чекап и тур ТКМ в Гуанчжоу (Фошань · Шуньдэ) | ${SITE.brandName}`}
+  description="Индивидуальный 6-дневный оздоровительный тур в Гуанчжоу: VIP-диагностика в Foshan Fosun Chancheng Hospital, лечение у мастера ТКМ, 5 ночей в Four Points by Sheraton Bai’E Tan и русско-английский переводчик."
+  canonicalPath="/ru/guangzhou-wellness"
+  lang="ru"
+  alternates={[
+    { hreflang: 'en', path: '/tours/guangzhou-wellness-6d' },
+    { hreflang: 'zh', path: '/zh/guangzhou-wellness' },
+    { hreflang: 'ru', path: '/ru/guangzhou-wellness' },
+    { hreflang: 'x-default', path: '/tours/guangzhou-wellness-6d' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="hero-bg"><img src="/images/wellness/arrival-guangzhou.webp" alt="6-дневный тур чекап и ТКМ в Гуанчжоу" /></div>
+    <div class="container" style="position:relative;z-index:2;">
+      <nav class="breadcrumb"><a href="/ru">Главная (RU)</a><span>/</span><span style="color:#f3d79b;">Тур Гуанчжоу 6 дней</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">★ 6 дней / 5 ночей · Индивидуальный формат</span>
+      <h1>Премиальный VIP-чекап, ТКМ и культура Линнань в Гуанчжоу</h1>
+      <p class="lead">Первые 4 дня посвящены глубокой западной диагностике и восстановлению ТКМ, далее — неспешное знакомство с наследием Фошаня и Шуньдэ с русско-английским сопровождением.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+        <a class="btn btn-wa btn-lg" href={waRu} target="_blank" rel="noopener">Получить смету за 48ч в WhatsApp →</a>
+        <button type="button" class="btn btn-gold btn-lg" data-open-modal="consult">QR-код WeChat / WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container" style="max-width:960px;">
+      <div style="display:grid;gap:16px;margin-bottom:32px;">
+        {daysRu.map((d) => (
+          <article class="card" style="padding:24px;">
+            <span class="badge badge-teal">{d.day}</span>
+            <h2 style="font-size:21px;margin:8px 0;">{d.title}</h2>
+            <p style="font-size:14.8px;color:var(--ink-70);line-height:1.72;">{d.desc}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="card" style="padding:26px;background:var(--ink);color:#fff;">
+        <h3 style="color:#f3d79b;margin-bottom:10px;">Оплата и визовая поддержка для гостей из России и СНГ</h3>
+        <p style="color:rgba(255,255,255,0.82);font-size:14.5px;line-height:1.7;">
+          Заранее консультируем по рабочим способам оплаты в Китае (карты UnionPay, обмен наличных, Alipay), предоставляем подтверждения отеля и медицинской программы для визы или 240-часового безвизового транзита через Гуанчжоу (CAN). Контакты: WhatsApp <strong>+86 156 8051 8131</strong>, Email <strong>124128787@qq.com</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

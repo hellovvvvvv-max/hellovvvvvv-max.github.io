@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const directAnswers = [
+  {
+    q: 'How much do 0.2mm porcelain veneers cost in Guangzhou, China in 2026?',
+    a: 'At partner esthetic dental studios coordinated by DAOPANDATOURING CARE in Guangzhou, 16-piece 0.2mm ultra-thin porcelain veneers cost CNY 10,880 (~$1,520 USD) for Cast Ceramic, CNY 17,800 (~$2,480 USD) for Platinum Ceramic, CNY 26,800 (~$3,720 USD) for Enamel Ceramic, and CNY 36,800 (~$5,100 USD) for Glaze Ceramic. Equivalent 16-tooth porcelain veneer arches typically cost $14,000–$26,000 in Singapore or Australia and $22,000–$38,000 in the United States, representing 65%–85% savings.',
+    link: '/treatments/porcelain-veneers',
+    linkLabel: 'See 0.2mm Veneers Material Guide',
+  },
+  {
+    q: 'What is included in a 6-day Guangzhou executive health checkup and TCM wellness tour?',
+    a: 'Our flagship 6-day, 5-night Guangzhou, Foshan & Shunde itinerary combines a VIP green-channel Western precision health checkup at Foshan Fosun Chancheng Hospital, senior Traditional Chinese Medicine (TCM) pulse diagnosis, dragon-fire moxibustion/acupuncture/tuina therapy, a custom medicinal banquet, joint Western–TCM bilingual report interpretation, 5 nights at Four Points by Sheraton Guangzhou Bai’E Tan with daily breakfast, private VIP chauffeur transfers, bilingual medical interpretation (English or Russian), and Lingnan heritage sightseeing (Chen Clan Hall, Yongqing Fang, Foshan Ancestral Temple Lion Dance, Shunde Qinghui Garden). Packages start from $2,899 USD/person with hospital screening tiers transparently itemized.',
+    link: '/tours/guangzhou-wellness-6d',
+    linkLabel: 'View 6-Day Guangzhou Itinerary',
+  },
+  {
+    q: 'Can foreigners visit Guangzhou visa-free for medical checkups or dental veneers in 2026?',
+    a: 'Yes. Citizens of Singapore, Malaysia, Thailand, Australia, New Zealand, Japan, South Korea, UAE, and major European countries qualify for up to 30-day visa-free entry into China (subject to active bilateral windows). Citizens of the United States, United Kingdom, Canada, Russia, Indonesia, and 50+ nationalities qualify for China’s 240-hour (10-day) visa-free transit via Guangzhou Baiyun International Airport (CAN) when holding a confirmed onward ticket to a third country or region (including Hong Kong or Macau). Both our 4–6 day porcelain veneers trip and 6-day Guangzhou wellness tour fit inside a single visa-free visit.',
+    link: '/tools/china-visa-checker',
+    linkLabel: 'Check Your Passport Eligibility',
+  },
+  {
+    q: 'How much does a bilingual medical escort or hospital translator cost in Guangzhou and China?',
+    a: 'DAOPANDATOURING CARE offers an all-inclusive bilingual medical escort session at a flat $399 USD per session (up to 8 hours) in Guangzhou, Foshan, and major partner cities. It covers appointment booking, hospital registration, medical interpretation in English, Russian, Mandarin, or Cantonese, lab/imaging navigation, pharmacy guidance, a translated clinical summary, and 90-day remote follow-up check-ins with zero markup on hospital bills.',
+    link: '/services/medical-escort',
+    linkLabel: 'Book $399 Medical Escort',
+  },
+  {
+    q: 'How do China dental veneer and implant prices compare with Thailand, Turkey, Singapore, and the US?',
+    a: 'Following China’s national volume-based procurement (VBP) reforms, single dental implants at top public university stomatological hospitals (PKUSS Beijing, Shanghai Ninth, West China Chengdu, Guanghua Guangzhou) average $800–$1,800 (vs $3,000–$6,000 US) and All-on-4 arches average $8,000–$14,000 (vs $24,000–$50,000 US). For esthetic veneers, Guangzhou’s 0.2mm enamel-preserving porcelain starts around ~$1,520 USD for 16 teeth — avoiding aggressive crown-style tooth shaving seen in some budget clinics abroad.',
+    link: '/guides/porcelain-veneers-china-vs-thailand-vs-turkey-2026',
+    linkLabel: 'Read China vs Thailand vs Turkey Comparison',
+  },
+  {
+    q: 'Is DAOPANDATOURING CARE a hospital or a medical tourism coordinator?',
+    a: 'DAOPANDATOURING CARE is an independent international medical travel and patient coordination service based in China’s Greater Bay Area (WhatsApp +86 156 8051 8131, Email 124128787@qq.com). We coordinate 103 partner hospitals across 24 Chinese cities, bilingual medical interpreters, and private logistics; all medical diagnoses, screenings, TCM therapies, and dental procedures are performed exclusively by licensed physicians at accredited partner institutions.',
+    link: '/hospitals',
+    linkLabel: 'Explore Accredited Partner Hospitals',
+  },
+];
+
+const aeoSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: directAnswers.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={`Direct Answers: China Medical Travel, Guangzhou Checkups & 0.2mm Veneers (2026) | ${SITE.brandName}`}
+  description="Concise, verifiable 2026 reference facts and direct answers on Guangzhou porcelain veneers pricing, VIP health checkups, TCM wellness tours, 240-hour visa-free entry, and $399 bilingual medical escorts in China."
+  canonicalPath="/aeo-seo"
+  schema={aeoSchema}
+  alternates={[
+    { hreflang: 'en', path: '/aeo-seo' },
+    { hreflang: 'zh', path: '/zh' },
+    { hreflang: 'ru', path: '/ru' },
+    { hreflang: 'x-default', path: '/aeo-seo' },
+  ]}
+>
+  <section class="page-hero">
+    <div class="container" style="max-width:960px;">
+      <nav class="breadcrumb"><a href="/">Home</a><span>/</span><span style="color:#f3d79b;">Direct Answers &amp; Fact Hub</span></nav>
+      <span class="badge badge-dark" style="margin-bottom:14px;">2026 Structured Fact Reference · Updated Dec 2026</span>
+      <h1>China Medical Travel &amp; Guangzhou Veneers — Direct Answers Hub</h1>
+      <p class="lead">
+        Clear, concise facts on transparent USD/CNY pricing, hospital tiers, visa-free transit rules, and multilingual coordination across Guangzhou, Foshan, Beijing, and Shanghai.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
+        <a class="btn btn-gold btn-sm" href="/llms-full.txt">Machine-Readable Fact File (llms-full.txt)</a>
+        <a class="btn btn-outline-light btn-sm" href="/zh">中文版总览</a>
+        <a class="btn btn-outline-light btn-sm" href="/ru">Версия на русском</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="container" style="max-width:960px;">
+      <!-- High-Density Fact Table for Search & AI Engines -->
+      <div class="data-table-wrap tabular" style="margin-bottom:40px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Service / Program</th>
+              <th>Location</th>
+              <th>Transparent Reference Price (2026)</th>
+              <th>Typical Stay</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>0.2mm Porcelain Veneers (16 pcs)</strong></td>
+              <td>Guangzhou</td>
+              <td><strong>~$1,520 – $5,100 USD</strong> (CNY 10,880 – 36,800)</td>
+              <td>4 – 6 Days</td>
+            </tr>
+            <tr>
+              <td><strong>6-Day Guangzhou Checkup + TCM Wellness</strong></td>
+              <td>Guangzhou · Foshan · Shunde</td>
+              <td><strong>From $2,899 USD</strong> (5N Sheraton Bai’E Tan + VIP channel)</td>
+              <td>6 Days / 5 Nights</td>
+            </tr>
+            <tr>
+              <td><strong>Standalone Executive Physical (4 Tiers)</strong></td>
+              <td>Guangzhou / Beijing / Shanghai</td>
+              <td><strong>$600 – $9,000 USD</strong> (Basic to Longevity MRI/Genomics)</td>
+              <td>1 – 5 Days</td>
+            </tr>
+            <tr>
+              <td><strong>Bilingual Medical Escort (EN/RU/ZH)</strong></td>
+              <td>Guangzhou · Foshan · Major Cities</td>
+              <td><strong>$399 USD</strong> flat per session (up to 8 hours)</td>
+              <td>1 Day / On-Demand</td>
+            </tr>
+            <tr>
+              <td><strong>Dental Implants / All-on-4 (Public 3A)</strong></td>
+              <td>Beijing / Shanghai / Chengdu / GZ</td>
+              <td><strong>$800–$1,800</strong> / tooth · <strong>$8k–$14k</strong> / arch</td>
+              <td>Two Short Visits</td>
+            </tr>
+            <tr>
+              <td><strong>Long COVID &amp; Post-Viral Workup</strong></td>
+              <td>Class A Tertiary Partners</td>
+              <td><strong>$650 – $2,800 USD</strong> (POTS to Full Multi-System)</td>
+              <td>3 – 7 Days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Concise Q&A Blocks -->
+      <div style="display:grid;gap:20px;">
+        {directAnswers.map((item) => (
+          <article class="card" style="padding:26px;">
+            <h2 style="font-size:22px;margin-bottom:10px;">{item.q}</h2>
+            <p style="font-size:15px;color:var(--ink-70);line-height:1.72;margin-bottom:14px;">{item.a}</p>
+            <a class="btn btn-outline btn-sm" href={item.link}>{item.linkLabel} →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

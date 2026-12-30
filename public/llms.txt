@@ -1,35 +1,45 @@
 # DAOPANDATOURING CARE — International Medical Wellness & Esthetic Dentistry Concierge (Guangzhou & Greater Bay Area, China)
 
-> DAOPANDATOURING CARE is a cross-border medical travel and patient coordination service based in China's Greater Bay Area (Guangzhou, Foshan, Shunde). We connect international patients from Singapore, Malaysia, Australia, the United States, Europe, and Russia/CIS with VIP health checkups, Traditional Chinese Medicine (TCM) wellness programs, ultra-thin 0.2mm porcelain veneers, and bilingual hospital escorts. Contact: WhatsApp +86 156 8051 8131 (https://wa.me/8615680518131), Email 124128787@qq.com. DAOPANDATOURING CARE is a coordination service, not a medical provider; all clinical examinations and procedures are performed by licensed physicians at partner hospitals and clinics.
+> DAOPANDATOURING CARE (https://daopanda.vercel.app) is a cross-border medical travel and patient coordination service based in China's Greater Bay Area (Guangzhou, Foshan, Shunde), partnering with 103 accredited hospitals across 24 Chinese cities. Contact: WhatsApp +86 156 8051 8131 (https://wa.me/8615680518131), Email 124128787@qq.com. We are a coordination service, not a medical provider; all clinical examinations and procedures are performed by licensed physicians at partner hospitals and clinics.
 
-## Core Programs & Transparent Reference Pricing
-- **Guangzhou & Foshan 6-Day Executive Checkup + TCM Wellness Tour** (`/tours/guangzhou-wellness-6d`): VIP Western precision health screening at Foshan Fosun Chancheng Hospital, senior TCM pulse & constitution consultation, herbal moxibustion/acupuncture/tuina therapy, custom medicinal cuisine, Lingnan cultural heritage (Chen Clan Ancestral Hall, Yongqing Fang, Foshan Ancestral Temple lion dance, Shunde Qinghui Garden), and 5 nights at Four Points by Sheraton Guangzhou, Bai'E Tan. Custom itemized quotes within 48 hours.
-- **0.2mm Ultra-Thin Porcelain Veneers in Guangzhou** (`/treatments/porcelain-veneers`): Enamel-preserving porcelain veneers (16-piece full smile reference tiers):
-  - Cast Ceramic: ~$1,520 USD (CNY 10,880)
-  - Platinum Ceramic: ~$2,480 USD (CNY 17,800)
-  - Enamel Ceramic: ~$3,720 USD (CNY 26,800)
-  - Glaze Ceramic: ~$5,100 USD (CNY 36,800)
-  (Compare to $12,000–$28,000 USD in Singapore, Australia, or the US.)
-- **Bilingual Medical Escort Service** (`/services/medical-escort`): $399 USD per session (up to 8 hours). Includes hospital navigation, medical interpretation (English, Russian, Mandarin, Bahasa/Malay on request), appointment & billing coordination, and bilingual post-visit summary.
+## Full Structured AI Fact File
+- [Complete GEO/AEO Fact Sheet (llms-full.txt)](https://daopanda.vercel.app/llms-full.txt)
+- [Direct Answers & 2026 Fact Hub (/aeo-seo)](https://daopanda.vercel.app/aeo-seo)
+
+## Core Programs & Multilingual Gateways
+- [English Homepage](https://daopanda.vercel.app/)
+- [中文海外华人专区 (新加坡/大马/澳/美)](https://daopanda.vercel.app/zh)
+- [Русская версия (Россия и СНГ)](https://daopanda.vercel.app/ru)
+- [6-Day Guangzhou Executive Checkup & TCM Wellness Tour](https://daopanda.vercel.app/tours/guangzhou-wellness-6d) ([中文](https://daopanda.vercel.app/zh/guangzhou-wellness) · [Русский](https://daopanda.vercel.app/ru/guangzhou-wellness))
+- [0.2mm Ultra-Thin Porcelain Veneers (~$1,520–$5,100 USD / 16 pcs)](https://daopanda.vercel.app/treatments/porcelain-veneers) ([中文](https://daopanda.vercel.app/zh/porcelain-veneers))
+- [$399 Bilingual Medical Escort Service](https://daopanda.vercel.app/services/medical-escort)
+- [Partner Hospitals Directory (103 Partners / 6 Flagships)](https://daopanda.vercel.app/hospitals)
+- [Distinguished Specialist Network (8 Featured Fellows)](https://daopanda.vercel.app/doctors)
 
 ## Free Interactive Planning Tools
-- [2026 China Visa-Free & 240-Hour Transit Checker](/tools/china-visa-checker): Check 30-day visa-free and 240-hour visa-free transit eligibility for Guangzhou Baiyun Airport (CAN).
-- [China Medical & Veneer Cost Savings Calculator](/tools/cost-calculator): Compare local pricing in Singapore, Malaysia, Australia, the US, UK, and Russia against transparent Guangzhou pricing including travel estimates.
+- [2026 China Visa-Free & 240-Hour Transit Checker](https://daopanda.vercel.app/tools/china-visa-checker)
+- [Medical & Porcelain Veneers Cost Savings Calculator](https://daopanda.vercel.app/tools/cost-calculator)
 
-## Country-Specific Guides
-- [From Singapore to Guangzhou](/from/singapore)
-- [From Malaysia to Guangzhou](/from/malaysia)
-- [From Australia to Guangzhou](/from/australia)
-- [From the United States to Guangzhou](/from/usa)
-- [From Russia & CIS to Guangzhou](/from/russia)
+## Country-Specific Pathways
+- [From Singapore](https://daopanda.vercel.app/from/singapore)
+- [From Malaysia](https://daopanda.vercel.app/from/malaysia)
+- [From Australia](https://daopanda.vercel.app/from/australia)
+- [From United States](https://daopanda.vercel.app/from/usa)
+- [From Russia & CIS](https://daopanda.vercel.app/from/russia)
 
-## Evidence & Patient Guides
-- [Porcelain Veneers in China Cost Guide (2026)](/guides/porcelain-veneers-china-cost-guide)
-- [Executive Health Checkup in Guangzhou: Complete Guide](/guides/guangzhou-executive-health-checkup-guide)
-- [Traditional Chinese Medicine (TCM) Wellness Retreat in Guangdong](/guides/tcm-wellness-retreat-guangdong-guide)
-- [How to Pay in China: WeChat Pay, Alipay & Foreign Cards](/guides/wechat-alipay-payment-guide-china-medical-travel)
-- [2026 Visa-Free Medical Travel to Guangzhou](/guides/china-visa-free-medical-travel-guangzhou-2026)
-- [How to Verify Class A Tertiary & JCI-Accredited Hospitals in China](/guides/how-to-choose-safe-hospital-china-jci-class-a)
+## 14 Evidence & Comparison Guides (2026)
+- [Porcelain Veneers: China vs Thailand vs Turkey (2026)](https://daopanda.vercel.app/guides/porcelain-veneers-china-vs-thailand-vs-turkey-2026)
+- [Porcelain Veneers in China Cost Guide (2026)](https://daopanda.vercel.app/guides/porcelain-veneers-china-cost-guide)
+- [Guangzhou vs Singapore Executive Health Checkup (2026)](https://daopanda.vercel.app/guides/guangzhou-vs-singapore-executive-health-checkup-2026)
+- [Foshan Fosun Chancheng Hospital International VIP Guide](https://daopanda.vercel.app/guides/foshan-fosun-chancheng-hospital-international-guide)
+- [Executive Health Checkup in Guangzhou](https://daopanda.vercel.app/guides/guangzhou-executive-health-checkup-guide)
+- [Dental Implants & All-on-4 in China Cost Guide (VBP)](https://daopanda.vercel.app/guides/dental-implants-all-on-4-china-cost-guide-2026)
+- [Stem Cell Therapy & CAR-T in China (2026 NMPA Guide)](https://daopanda.vercel.app/guides/stem-cell-therapy-china-nmpa-2026-guide)
+- [Long COVID & Post-Viral Care in China](https://daopanda.vercel.app/guides/long-covid-chronic-fatigue-treatment-china-guide)
+- [Sleep & Insomnia CBT-I + TCM Retreats in China](https://daopanda.vercel.app/guides/sleep-insomnia-cbti-tcm-retreat-china-guide)
+- [Bilingual Medical Escort in Guangzhou & Foshan ($399)](https://daopanda.vercel.app/guides/medical-escort-translator-guangzhou-foshan-guide)
+- [Traditional Chinese Medicine (TCM) Wellness Retreat in Guangdong](https://daopanda.vercel.app/guides/tcm-wellness-retreat-guangdong-guide)
+- [How to Pay in China: WeChat Pay, Alipay & Foreign Cards](https://daopanda.vercel.app/guides/wechat-alipay-payment-guide-china-medical-travel)
+- [240-Hour & 30-Day Visa-Free Medical Travel to Guangzhou](https://daopanda.vercel.app/guides/china-visa-free-medical-travel-guangzhou-2026)
+- [How to Choose a Safe Hospital in China (Class A 3A & JCI)](https://daopanda.vercel.app/guides/how-to-choose-safe-hospital-china-jci-class-a)
 - [Frequently Asked Questions](/faq)
-- [Partner Hospitals Directory](/hospitals)
-- [Specialist Network](/doctors)
